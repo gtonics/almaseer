@@ -1,0 +1,1 @@
+export default function SectionTitle({eyebrow,title,light=false}:{eyebrow:string,title:string,light?:boolean}){return <div className={light?'sectiontitle light':'sectiontitle'}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div>}
