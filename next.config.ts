@@ -60,8 +60,9 @@ const nextConfig: NextConfig = {
   },
 
   async rewrites() {
-    // Serve the default locale without a prefix.
-    const reserved = [...locales.map((l) => `${l}(?:/|$)`), 'api/', 'keystatic', '_next/', '.*\\.[a-z0-9]+$'].join('|');
+    // Serve the default locale without a prefix. Real files are matched before these rules run. Do not exclude
+    // addresses that end in a file extension: Vercel fetches page data for clicked links from addresses in ".rsc".
+    const reserved = [...locales.map((l) => `${l}(?:/|$)`), 'api/', 'keystatic', '_next/'].join('|');
     return [
       { source: '/', destination: `/${defaultLocale}` },
       { source: `/:path((?!${reserved}).*)`, destination: `/${defaultLocale}/:path` },
