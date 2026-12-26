@@ -26,7 +26,8 @@ export function LiveFilm({ film, position, play = true }: { film: MovingName; po
     let queue: string[] = [];
 
     const show = () => { video.style.opacity = '1'; };
-    const { rate = 1 }: { rate?: number } = films[film];
+    const chosen = films[film];
+    const rate = 'rate' in chosen ? chosen.rate : 1;
     const start = () => { video.playbackRate = rate; video.play().catch(() => { /* Autoplay may be refused, for example in battery saver. The still remains. */ }); };
     const apply = () => {
       if (!run || !wanted.current) { video.pause(); return; }
