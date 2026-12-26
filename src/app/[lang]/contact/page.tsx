@@ -32,16 +32,16 @@ export default async function Contact({ params }: PageProps<'/[lang]/contact'>) 
       </PageHeader>
 
       <section aria-label={d.contact.details} className="on-dark bg-blue text-white">
-        <dl className="wrap grid gap-x-14 gap-y-12 py-14 lg:grid-cols-12 lg:py-18">
-          <div className="lg:col-span-7">
+        <div className="wrap grid gap-x-14 gap-y-12 py-14 lg:grid-cols-12 lg:py-18">
+          <dl className="lg:col-span-7">
             <dt className="text-lead">{d.contact.phone}</dt>
             <dd className="mt-3">
               {[c.phonePrimary, c.phoneSecondary].filter(Boolean).map((n, i) => (
-                <a key={n} href={call(n)} className={`block w-fit whitespace-nowrap font-[560] tracking-[-0.03em] [font-stretch:112%] hover:text-lime ${i ? 'mt-3 text-[clamp(1.375rem,1rem+1.4vw,2.25rem)] leading-tight' : 'text-[clamp(2rem,0.9rem+3.9vw,4.5rem)] leading-none'}`}><bdi dir="ltr">{n}</bdi></a>
+                <a key={n} href={call(n)} className={`block w-fit whitespace-nowrap font-[560] tracking-[-0.03em] [font-stretch:112%] hover:text-lime ${i ? 'mt-3 text-[clamp(1.375rem,1rem+1.4vw,2.25rem)] leading-tight' : 'text-[clamp(1.75rem,0.9rem+4.4vw,4.5rem)] leading-none'}`}><bdi dir="ltr">{n}</bdi></a>
               ))}
             </dd>
-          </div>
-          <div className="space-y-9 lg:col-span-5">
+          </dl>
+          <dl className="space-y-9 lg:col-span-5">
             <div>
               <dt className="text-lead">{d.contact.email}</dt>
               <dd className="mt-1.5 text-section font-[560] tracking-[-0.022em]"><a href={`mailto:${c.email}`} className="link-line">{c.email}</a></dd>
@@ -53,8 +53,8 @@ export default async function Contact({ params }: PageProps<'/[lang]/contact'>) 
                 <OfficeStatus opensAt={c.opensAt} closesAt={c.closesAt} closedDay={c.closedDay} locale={lang} d={d.contact} />
               </dd>
             </div>
-          </div>
-        </dl>
+          </dl>
+        </div>
       </section>
 
       <section id="write" className="band bg-offwhite">
