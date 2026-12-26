@@ -20,7 +20,7 @@ function RollingYear({ year }: { year: string }) {
   );
 }
 
-/** Years on both sides of a line that grows downwards as each one arrives. Without scripts, everything is simply shown. */
+/** Years along a line that grows as each one arrives: across the page on a desktop, downwards on smaller screens. Without scripts, everything is simply shown. */
 export function HistoryTimeline({ heading, items }: { heading: string; items: readonly Milestone[] }) {
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -46,11 +46,11 @@ export function HistoryTimeline({ heading, items }: { heading: string; items: re
     <section id="history" className="bg-white pb-[clamp(4.5rem,3rem+6vw,8.5rem)] pt-6">
       <div className="wrap">
         <h2 className="text-title">{heading}</h2>
-        <ol ref={list} className="mt-8">
+        <ol ref={list} className="mt-8 lg:mt-16 lg:grid lg:grid-cols-5">
           {items.map((m) => (
-            <li key={m.title} className="history-row group relative grid items-center gap-y-3 py-6 ps-8 md:grid-cols-2 md:min-h-31 md:py-2.5 md:ps-0">
-              <h3 className="text-[clamp(4rem,2.6rem+3.6vw,6.25rem)] font-[560] leading-none tracking-normal md:pe-[clamp(2rem,5vw,5rem)] md:text-end md:group-even:order-2 md:group-even:pe-0 md:group-even:ps-[clamp(2rem,5vw,5rem)] md:group-even:text-start group-last:text-blue"><RollingYear year={m.title} /></h3>
-              <p className="history-text max-w-[34ch] text-lead text-slate md:ps-[clamp(2rem,5vw,5rem)] md:group-even:justify-self-end md:group-even:pe-[clamp(2rem,5vw,5rem)] md:group-even:ps-0 md:group-even:text-end">{m.text}</p>
+            <li key={m.title} className="history-row group relative grid items-center gap-y-3 py-6 ps-8 lg:block lg:p-0 md:max-lg:grid-cols-2 md:max-lg:min-h-31 md:max-lg:py-2.5 md:max-lg:ps-0">
+              <h3 className="text-[clamp(4rem,2.6rem+3.6vw,6.25rem)] lg:text-(length:--year) font-[560] leading-none tracking-normal md:max-lg:pe-[clamp(2rem,5vw,5rem)] md:max-lg:text-end md:max-lg:group-even:order-2 md:max-lg:group-even:pe-0 md:max-lg:group-even:ps-[clamp(2rem,5vw,5rem)] md:max-lg:group-even:text-start group-last:text-blue"><RollingYear year={m.title} /></h3>
+              <p className="history-text max-w-[34ch] text-lead text-slate lg:mt-12 lg:text-wrap lg:pe-7 lg:text-[clamp(1.0625rem,0.9rem+0.35vw,1.25rem)] md:max-lg:ps-[clamp(2rem,5vw,5rem)] md:max-lg:group-even:justify-self-end md:max-lg:group-even:pe-[clamp(2rem,5vw,5rem)] md:max-lg:group-even:ps-0 md:max-lg:group-even:text-end">{m.text}</p>
             </li>
           ))}
         </ol>
