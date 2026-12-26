@@ -1,4 +1,6 @@
-Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
+Modified version of Cairo 3.130. The letters U+0695, U+06B5, U+06C6, U+06CE and U+06D5, which only Kurdish uses, were added from Cairo's own outlines, and the files were reduced to the characters this site needs.
+
+Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

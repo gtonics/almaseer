@@ -16,7 +16,7 @@
   --color-leaf: #2f7a3e; /* accent for light backgrounds */
   --color-alert: #a8231c;
 
-  --font-sans: var(--font-archivo), var(--font-vazirmatn), 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-archivo), var(--font-cairo-arabic), 'Helvetica Neue', Arial, sans-serif;
 
   --text-display: clamp(2.5rem, 1.35rem + 4.6vw, 5.25rem);
   --text-display--line-height: 1.02;
@@ -27,7 +27,7 @@
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
   --text-lead--line-height: 1.5;
 
-  --breakpoint-nav: 78rem;
+  --breakpoint-nav: 82rem;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -168,7 +168,11 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) { .history-row::after, .history-text, .year b { transition: none; } }
 
 /* Arabic and Kurdish. Joined letters must not be spaced or squeezed, and their marks need taller lines than Latin capitals. */
+[dir='rtl'] { --font-sans: var(--font-cairo-latin), var(--font-cairo-arabic), 'Helvetica Neue', Arial, sans-serif; }
 [dir='rtl'] body { line-height: 1.75; }
 [dir='rtl'] :is(h1, h2, h3, p, a, span, li, button, label):not(.tabular-nums, [dir='ltr'] *) { letter-spacing: 0; }
 [dir='rtl'] :is(h1, h2, h3, [class*='leading-']):not(.tabular-nums, [dir='ltr'] *) { line-height: 1.32; }
 [dir='rtl'] :is(p, .text-lead):not([class*='leading-']) { line-height: 1.7; }
+/* Cairo is lighter than Archivo at the same number, so titles go up to bold. */
+[dir='rtl'] :is(h1, h2, h3, [class*='font-[560]']) { font-weight: 700; }
+[dir='rtl'] h2 > .tabular-nums { letter-spacing: -0.02em; }

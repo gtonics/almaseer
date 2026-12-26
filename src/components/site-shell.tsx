@@ -20,15 +20,16 @@ const archivo = localFont({
   declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
   display: 'swap',
 });
-/** Arabic letters, including the ones that only Kurdish uses. Browsers fetch it only on pages that show them. */
-const vazirmatn = localFont({
-  src: '../fonts/vazirmatn-arabic.woff2',
-  variable: '--font-vazirmatn',
-  weight: '100 900',
-  declarations: [{ prop: 'unicode-range', value: 'U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC' }],
+/** Cairo sets the Arabic and Kurdish pages. Ours has five Kurdish letters added: see src/fonts/CAIRO-LICENSE.txt. */
+const cairoArabic = localFont({
+  src: '../fonts/cairo-arabic.woff2',
+  variable: '--font-cairo-arabic',
+  weight: '200 1000',
+  declarations: [{ prop: 'unicode-range', value: 'U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC' }],
   display: 'swap',
   preload: false,
 });
+const cairoLatin = localFont({ src: '../fonts/cairo-latin.woff2', variable: '--font-cairo-latin', weight: '200 1000', display: 'swap', preload: false });
 
 export const siteMetadata: Metadata = { metadataBase: new URL(siteUrl), applicationName: 'Almaseer Insurance', formatDetection: { telephone: false } };
 export const siteViewport: Viewport = { themeColor: '#071a33' };
@@ -42,7 +43,7 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
   const whatsapp = company.whatsappEnabled && company.whatsappNumber.replace(/\D/g, '');
 
   return (
-    <html data-scroll-behavior="smooth" lang={tag} dir={dir} className={`${archivo.variable} ${vazirmatn.variable}`}>
+    <html data-scroll-behavior="smooth" lang={tag} dir={dir} className={`${archivo.variable} ${cairoArabic.variable} ${cairoLatin.variable}`}>
       <body>
         <a href="#main" className="absolute start-4 top-0 z-[60] -translate-y-[115%] bg-white px-5 py-3 font-semibold text-blue focus:translate-y-4">{d.skip}</a>
         <Header

@@ -7,7 +7,7 @@ export const homeLocales = ['ar', 'ku'] as const;
 export type Locale = (typeof locales)[number] | (typeof homeLocales)[number];
 export const defaultLocale = 'en' satisfies Locale;
 
-/** Each homepage as its language tab shows it. "tag" is what browsers read: "ckb" is Sorani Kurdish. */
+/** Each homepage as the language list shows it. "tag" is what browsers read: "ckb" is Sorani Kurdish. */
 export const languages: readonly { locale: Locale; name: string; tag: string; dir: 'ltr' | 'rtl' }[] = [
   { locale: 'en', name: 'English', tag: 'en', dir: 'ltr' },
   { locale: 'ar', name: 'العربية', tag: 'ar', dir: 'rtl' },
