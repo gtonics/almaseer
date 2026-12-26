@@ -3,7 +3,7 @@ import type { Redirect } from 'next/dist/lib/load-custom-routes';
 /** Old WordPress addresses, all served from "/" with a query string, mapped to the new pages. */
 const pageIds: Record<string, string> = {
   '4257': '/about', '6199': '/about#message', '4259': '/about#advisory', '2180': '/about', '1887': '/',
-  '6201': '/insurance-solutions', '8917': '/insurance-solutions', '4268': '/about#risk', '7322': '/claims',
+  '6201': '/insurance-solutions', '8917': '/insurance-solutions', '4268': '/iraqi-businesses#options', '7322': '/claims',
   '4261': '/key-facts#structure', '9580': '/key-facts#structure', '8960': '/key-facts#structure',
   '8962': '/key-facts#solvency', '8945': '/about#people', '5532': '/key-facts', '111': '/faqs',
   '5298': '/international-businesses', '5293': '/iraqi-businesses', '105': '/contact', '9528': '/insurance-solutions',
