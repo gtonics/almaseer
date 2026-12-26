@@ -276,6 +276,14 @@ export function contentFor<L extends string>(locale: L) {
           featureHeading: required('Oil & Gas highlight: heading', 'Shown on the homepage, Iraqi Businesses and International Businesses'),
           featureText: long('Oil & Gas highlight: text'),
           featureImage: short('Oil & Gas highlight: picture', 'Path in the public folder'),
+          featureLead: short('Oil & Gas highlight: line above the figures'),
+          featureFigures: fields.array(
+            fields.object({
+              value: fields.number({ label: 'Percent', validation: { isRequired: true, min: 0, max: 100 } }),
+              label: short('What it is a share of'),
+            }),
+            { label: 'Oil & Gas highlight: figures', itemLabel: (p) => `${p.fields.value.value ?? ''}% ${p.fields.label.value}` },
+          ),
           journeyHeading: required('Journey: heading'),
           journeyBody: long('Journey: text', 'Says that this is an example'),
           stages: fields.array(

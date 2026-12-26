@@ -78,7 +78,7 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
         </section>
       )}
 
-      <CtaBand locale={lang} section={cta} image="/images/scenes/pumpjack.jpg" label={d.cta.consultation} />
+      <CtaBand locale={lang} section={cta} image="/images/scenes/kirkuk-flare.jpg" label={d.cta.consultation} />
     </>
   );
 }

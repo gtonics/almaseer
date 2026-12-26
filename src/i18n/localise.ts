@@ -13,7 +13,7 @@ export type Translation = {
   company: { legalName: string; regulator: string; addressLines: readonly string[]; hoursDays: string; hoursTime: string; disclaimer: string };
   home: { heading: string; intro: string; seoTitle: string; seoDescription: string; sections: Record<string, SectionText> };
   story: {
-    doorsHeading: string; doorsBody: string; featureHeading: string; featureText: string; journeyHeading: string; journeyBody: string;
+    doorsHeading: string; doorsBody: string; featureHeading: string; featureText: string; featureLead: string; featureFigures: readonly { label: string }[]; journeyHeading: string; journeyBody: string;
     doors: readonly { name: string; text: string; points: readonly string[]; action: string }[];
     stages: readonly { place: string; title: string; text: string }[];
   };
@@ -42,10 +42,10 @@ export function overlay<T>(base: T, over: unknown): T {
 /** The same for lists of records that stay in the English order, such as the stages of the example project. */
 const overlayList = <T>(base: readonly T[], over: readonly unknown[] = []): T[] => base.map((b, i) => overlay(b, over[i]));
 
-type Story = { doors: readonly object[]; stages: readonly object[] };
+type Story = { doors: readonly object[]; stages: readonly object[]; featureFigures: readonly object[] };
 export function localiseStory<T extends Story>(l: Locale, story: T): T {
   const over = translations[l]?.story;
-  return over ? { ...story, ...over, doors: overlayList(story.doors, over.doors), stages: overlayList(story.stages, over.stages) } : story;
+  return over ? { ...story, ...over, doors: overlayList(story.doors, over.doors), stages: overlayList(story.stages, over.stages), featureFigures: overlayList(story.featureFigures, over.featureFigures) } : story;
 }
 
 type SectorWords = { name: string; summary: string; information: readonly string[]; branches: readonly { name: string; covers: readonly { title: string }[] }[]; inquiryFields: readonly { id: string; label: string; options: readonly string[] }[] };
