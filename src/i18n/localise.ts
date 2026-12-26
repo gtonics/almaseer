@@ -13,7 +13,7 @@ export type Translation = {
   company: { legalName: string; regulator: string; addressLines: readonly string[]; hoursDays: string; hoursTime: string; disclaimer: string };
   home: { heading: string; intro: string; seoTitle: string; seoDescription: string; sections: Record<string, SectionText> };
   story: {
-    doorsHeading: string; doorsBody: string; featureHeading: string; featureText: string; featureLead: string; featureFigures: readonly { label: string }[]; journeyHeading: string; journeyBody: string;
+    doorsHeading: string; doorsBody: string; featureHeading: string; featureText: string; featureLead: string; featureSource: string; featureFigures: readonly { label: string }[]; journeyHeading: string; journeyBody: string;
     doors: readonly { name: string; text: string; points: readonly string[]; action: string }[];
     stages: readonly { place: string; title: string; text: string }[];
   };

@@ -6,7 +6,7 @@ import { motionOn } from './live/motion';
 const DURATION = 1600;
 
 /** Shares of a whole, each counting up beside a line that fills to the same point. */
-export function ShareFigures({ lead, figures }: { lead: string; figures: readonly { value: number; label: string }[] }) {
+export function ShareFigures({ lead, source, figures }: { lead: string; source?: string; figures: readonly { value: number; label: string }[] }) {
   const ref = useRef<HTMLDivElement>(null);
   // Starts complete, so the figures are right before scripts load and wherever motion is off.
   const [progress, setProgress] = useState(1);
@@ -48,6 +48,7 @@ export function ShareFigures({ lead, figures }: { lead: string; figures: readonl
           </div>
         ))}
       </dl>
+      {source && <p className="mt-7 text-sm text-steel">{source}</p>}
     </div>
   );
 }

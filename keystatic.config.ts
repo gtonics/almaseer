@@ -276,6 +276,7 @@ export function contentFor<L extends string>(locale: L) {
           featureHeading: required('Oil & Gas highlight: heading', 'Shown on the homepage, Iraqi Businesses and International Businesses'),
           featureText: long('Oil & Gas highlight: text'),
           featureImage: short('Oil & Gas highlight: picture', 'Path in the public folder'),
+          featureSource: short('Oil & Gas highlight: source of the figures', 'Name the source and the year'),
           featureLead: short('Oil & Gas highlight: line above the figures'),
           featureFigures: fields.array(
             fields.object({

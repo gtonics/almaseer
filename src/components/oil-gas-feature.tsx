@@ -18,7 +18,7 @@ export async function OilGasFeature({ locale }: { locale: Locale }) {
       <div className="flex flex-col justify-center px-[clamp(1.25rem,5vw,6rem)] py-18 lg:col-span-7 lg:py-28">
         <h2 className="max-w-[17ch] rtl:max-w-[20ch] text-[clamp(2.5rem,1.4rem+3.4vw,4.75rem)] leading-[0.99] tracking-[-0.032em]">{story.featureHeading}</h2>
         <p className="mt-8 max-w-[50ch] text-lead text-steel">{story.featureText}</p>
-        {story.featureFigures.length > 0 && <div className="mt-12"><ShareFigures lead={story.featureLead} figures={story.featureFigures.map((f) => ({ value: f.value ?? 0, label: f.label }))} /></div>}
+        {story.featureFigures.length > 0 && <div className="mt-12"><ShareFigures source={story.featureSource} lead={story.featureLead} figures={story.featureFigures.map((f) => ({ value: f.value ?? 0, label: f.label }))} /></div>}
         <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
           <ButtonLink href={localePath(locale, `/insurance-solutions/energy#${branch.id}`)} tone="accent">{d.cta.oilGas}</ButtonLink>
           <TextLink href={localePath(locale, '/insurance-solutions/energy#inquiry')} className="text-lg">{d.cta.oilGasAsk}</TextLink>

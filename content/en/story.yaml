@@ -27,12 +27,13 @@ featureText: Oil & Gas is Almaseer Insurance’s major solution. Cover for opera
 featureImage: /images/scenes/pumpjack.jpg
 featureLead: 'Oil & Gas accounts for:'
 featureFigures:
-- value: 65
+- value: 53
   label: of Iraq’s GDP
-- value: 90
+- value: 88
   label: of government revenues
-- value: 94
-  label: of Iraq’s exports
+- value: 91
+  label: of Iraq’s goods exports
+featureSource: 'Source: World Bank, estimates for 2025. GDP in real terms.'
 journeyHeading: One project, insured from ship to switch-on
 journeyBody: 'An example: one gas turbine on its way to a power plant in Iraq.'
 stages:
