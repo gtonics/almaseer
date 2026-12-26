@@ -8,6 +8,8 @@ type Film = {
   files: readonly [string, string, string, string, string];
   /** Seconds that play before the loop. */
   to: number;
+  /** Playing speed, for a short film with a fast camera move. */
+  rate?: number;
 };
 
 /** Real 4K footage under the Pexels licence: free for commercial use, credit optional. See docs/FOOTAGE.md. */
@@ -19,7 +21,7 @@ export const films = {
   welder: { id: 32243438, still: 'pexels-photo-32243438', files: ['13751410_960_540_50fps', '13751411_1280_720_50fps', '13751412_1920_1080_50fps', '13751413_2560_1440_50fps', '13751414_3840_2160_50fps'], to: 6.8 },
   towers: { id: 13764227, still: 'pexels-photo-13764227', files: ['13764227-sd_960_540_24fps', '13764227-hd_1280_720_24fps', '13764227-hd_1920_1080_24fps', '13764227-uhd_2560_1440_24fps', '13764227-uhd_3840_2160_24fps'], to: 14 },
   hospital: { id: 8381605, still: 'pexels-photo-8381605', files: ['8381605-sd_960_540_25fps', '8381605-hd_1280_720_25fps', '8381605-hd_1920_1080_25fps', '8381605-uhd_2560_1440_25fps', '8381605-uhd_3840_2160_25fps'], to: 13 },
-  engineers: { id: 8964792, still: 'adult-analyzing-appoint-architect-8964792', files: ['8964792-sd_960_540_25fps', '8964792-hd_1280_720_25fps', '8964792-hd_1920_1080_25fps', '8964792-uhd_2560_1440_25fps', '8964792-uhd_3840_2160_25fps'], to: 14 },
+  engineers: { id: 8964792, still: 'adult-analyzing-appoint-architect-8964792', files: ['8964792-sd_960_540_25fps', '8964792-hd_1280_720_25fps', '8964792-hd_1920_1080_25fps', '8964792-uhd_2560_1440_25fps', '8964792-uhd_3840_2160_25fps'], to: 3.4, rate: 0.6 },
   aircraft: { id: 36248449, still: 'aeroplane-aircraft-airplane-airplanes-36248449', files: ['15372579_960_540_30fps', '15372580_1280_720_30fps', '15372581_1920_1080_30fps', '15372582_2560_1440_30fps', '15372583_3840_2160_30fps'], to: 6.8 },
   windfarm: { id: 9790229, still: '4-k-battery-california-clean-9790229', files: ['9790229-sd_960_540_30fps', '9790229-hd_1280_720_30fps', '9790229-hd_1920_1080_30fps', '9790229-uhd_2560_1440_30fps', '9790229-uhd_3840_2160_30fps'], to: 14 },
   ship: { id: 34043267, still: 'pexels-photo-34043267', files: ['14437632_960_540_30fps', '14437633_1280_720_30fps', '14437634_1920_1080_30fps', '14437635_2560_1440_30fps', '14437636_3840_2160_30fps'], to: 14 },
