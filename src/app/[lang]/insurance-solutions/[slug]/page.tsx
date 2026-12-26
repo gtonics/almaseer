@@ -4,6 +4,7 @@ import { FilmBand, Ledger } from '@/components/blocks';
 import { DocumentList } from '@/components/document-list';
 import { FaqList } from '@/components/faq-list';
 import { InquiryForm } from '@/components/inquiry-form';
+import { KeyFactsIndex } from '@/components/key-facts-index';
 import { PageHeader } from '@/components/page-header';
 import { SectionNav } from '@/components/section-nav';
 import { SectorBranch } from '@/components/sector-branch';
@@ -59,6 +60,7 @@ export default async function SectorPage({ params }: Props) {
       : [{ id: 'covers', label: d.sector.covers }, { id: 'who', label: d.sector.who }, { id: 'risks', label: d.sector.risks }]),
     { id: 'considerations', label: d.sector.considerations },
     ...(s.limits.show ? [{ id: 'limits', label: d.sector.limits }] : []),
+    ...(s.keyFacts.length ? [{ id: 'key-facts', label: d.keyFacts.heading }] : []),
     { id: 'questions', label: d.sector.faqs },
     { id: 'inquiry', label: d.sector.inquiry },
   ];
@@ -124,6 +126,8 @@ export default async function SectorPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {s.keyFacts.length > 0 && <KeyFactsIndex locale={lang} sector={slug} only={s.keyFacts} />}
 
       <SplitSection id="questions" heading={d.sector.faqs}><FaqList faqs={s.faqs} /></SplitSection>
       {docs.length > 0 && <SplitSection id="documents" heading={d.sector.documents} className="!pt-0"><DocumentList documents={docs} d={d.documents} /></SplitSection>}

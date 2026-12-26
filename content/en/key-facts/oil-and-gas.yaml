@@ -1,0 +1,62 @@
+name: Oil & Gas
+order: 1
+sector: energy
+branch: oil-and-gas
+intro: Cover on a serviced (fronted) or direct basis. Combine the main classes in one package, or buy
+  a single section on its own.
+sections:
+- heading: Cover we can provide
+  text: Construction can also be included in a package, but it is usually arranged separately unless it
+    is incidental.
+  points: []
+  rows:
+  - title: Material damage
+    text: All-risks cover for physical loss of or damage to buildings, ground facilities, plant and machinery,
+      minor works, stock and other property you declare, up to the policy limit or sum insured.
+  - title: Operators extra expense
+    text: The cost of regaining control of a well, redrilling and extra expense, and seepage, pollution,
+      clean-up and contamination.
+  - title: Third-party liability
+    text: Your legal liability to pay compensation to third parties under law or contract, on a primary
+      or excess basis, up to the limit of indemnity.
+  - title: Marine and inland transit
+    text: Equipment and goods moving to Iraq by sea, air or land, then from the port, airport or border
+      to their final destination.
+- heading: Extensions to operators extra expense
+  text: Available up to the policy limit or sum insured.
+  points:
+  - Deliberate well firing
+  - Making wells safe
+  - Care, custody or control
+  - Underground control
+  - Extended drilling and restoration costs
+  - Removal of wreck and debris
+  - Resulting plugging and abandonment expenses
+  rows: []
+- heading: Limits available
+  text: Limits and sub-limits depend on what the market or your contract requires, claims history, reinsurance
+    capacity and price.
+  points: []
+  rows:
+  - title: Material damage and operators extra expense
+    text: Arranged on a policy limit or total insured value basis.
+  - title: Third-party liability
+    text: Limits of USD 100m are not uncommon.
+  - title: Marine and transit
+    text: Depends on the most valuable single consignment or conveyance, and on market capacity.
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: Contact us first and we will tell you what we need for your placement.
+  points: []
+  rows:
+  - title: Serviced programme
+    text: The reinsurance and the pricing are already in place.
+  - title: Placed programme
+    text: We arrange the supporting reinsurance capacity.
+seoTitle: Oil & Gas Insurance Key Facts
+seoDescription: 'Oil and gas insurance in Iraq: material damage, operators extra expense, liability and
+  transit cover, limits, captives and information required.'

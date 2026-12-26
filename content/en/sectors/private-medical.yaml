@@ -88,6 +88,8 @@ support:
   - title: Larger groups
     text: Companies with more than 200 employees can discuss customised cover and limits.
 branches: []
+keyFacts:
+  - private-medical
 faqs:
   - question: Can you cover individuals?
     answer: >-

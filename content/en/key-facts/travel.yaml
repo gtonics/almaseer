@@ -1,0 +1,119 @@
+name: Travel
+order: 9
+sector: personal-accident-travel
+branch: ''
+intro: Cover for one traveller, or for everyone who travels for your company. A family member can be considered
+  on a business trip, with some sections limited.
+sections:
+- heading: Who is covered
+  text: Travellers aged 0 to 69 as standard. Older travellers can be considered with extra information.
+  points: []
+  rows:
+  - title: Considered
+    text: Security and mine clearance companies, journalists, photographers and professional sports teams,
+      subject to territory, the political situation and reinsurance.
+  - title: Never covered
+    text: Members of armed forces or militias, and anyone under an individual sanctions order.
+- heading: Where and how long
+  text: ''
+  points: []
+  rows:
+  - title: Regions
+    text: High-risk territories; Western Europe; a Schengen policy that meets the visa requirement for
+      Iraqi travellers; worldwide without North America; and worldwide with North America. High-risk territories
+      are only included in worldwide cover if you disclose them and pay the extra premium.
+  - title: Short trips
+    text: 7, 14, 21 or 28 days.
+  - title: Longer trips
+    text: 1, 2, 3 or 6 months, or a year.
+  - title: Multi-trip
+    text: Many trips in 12 months, with no single trip over 30 or 60 days.
+  - title: Trips to the USA
+    text: Do not include benefits required by the Affordable Care Act.
+- heading: What a package can include
+  text: ''
+  points:
+  - Medical expenses and repatriation
+  - Personal accident
+  - Evacuation after political unrest or natural disaster
+  - Crisis management
+  - Cancellation and curtailment
+  - Missed departure and delay
+  - Personal liability
+  - Hospital benefit
+  - Baggage, money and personal effects
+  - Replacement of an employee
+  - Business equipment, samples and documents
+  rows: []
+- heading: Extensions
+  text: Subject to full underwriting.
+  points:
+  - Manual work during the trip
+  - Trade samples and business electronics
+  - Holiday added to a business trip
+  - Spouse and dependants
+  - High-risk sports
+  - Pre-existing conditions
+  rows: []
+- heading: Main exclusions
+  text: Your quotation includes the full list.
+  points:
+  - The excess
+  - Treatment not caused by an accident or illness during the trip
+  - Cosmetic surgery, unless needed after an accident
+  - Self-inflicted injury, or being under the influence of alcohol or drugs
+  - Ignoring advice from the helpline
+  - High-risk sports and pre-existing conditions, unless accepted in writing
+  - Claims related to pregnancy
+  - Property left unattended, unless locked away
+  - Loss of property, money, passport or cards not reported within 24 hours
+  - Active part in war or terrorism
+  - Malicious use of pathogens, chemicals, or nuclear or radioactive material
+  rows: []
+- heading: Limits available
+  text: Most sections are optional. Amounts differ between a package and a bespoke policy.
+  points: []
+  rows:
+  - title: Emergency medical, evacuation and repatriation
+    text: USD 25,000 to more than USD 1m
+  - title: Personal accident
+    text: USD 25,000 to USD 250,000 in a travel policy, and more than USD 1m based on earnings
+  - title: Political or natural disaster evacuation
+    text: USD 50,000 to USD 1m per incident
+  - title: Crisis management
+    text: Consultancy USD 50,000 to USD 250,000. Extra expenses USD 10,000 to USD 50,000.
+  - title: Personal liability
+    text: USD 250,000 to USD 1m
+  - title: Hospital benefit
+    text: USD 50 to USD 100 a day in a package. USD 500 to USD 1,500 in a bespoke policy.
+  - title: Cancellation, missed departure and delay
+    text: Up to USD 1,500
+  - title: Baggage and money
+    text: USD 1,500 to USD 7,500 in a package. USD 500 to USD 2,000 in a bespoke policy.
+- heading: High-risk territories
+  text: The list can change at short notice, so check with us before you buy. Your own country may ban
+    travel to some of these places, and sanctions law may apply.
+  points: []
+  rows:
+  - title: Current list
+    text: Syria, Libya, Yemen, Afghanistan, Iraq, Somalia, South Sudan, Sudan, Ukraine, Pakistan, Lebanon,
+      Nigeria, Egypt, Turkey, Burundi, DRC, Mali, Central African Republic, Ethiopia, Colombia, Chad,
+      Cameroon, Israel/PA, Kenya, Algeria, Thailand, Niger and Russia.
+- heading: Information required
+  text: Pre-existing conditions are excluded unless you declare them and we accept them in writing.
+  points:
+  - 'For companies: company name and address, with details of directors and shareholders for sanctions
+    and anti-money-laundering checks'
+  - Travel dates, or the start date for annual cover
+  - 'A schedule of travellers: name, age, passport or ID, occupation and pre-existing conditions'
+  - Every country you will visit or pass through
+  - Five years of claims history, confirmed by your previous insurer for company or annual policies
+  rows: []
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+seoTitle: Travel Insurance Key Facts
+seoDescription: 'Business and personal travel insurance from Iraq: regions, trip lengths, cover, exclusions,
+  limits and information required.'

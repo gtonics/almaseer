@@ -1,0 +1,97 @@
+name: Marine and Inland Transit
+order: 7
+sector: transportation
+branch: ''
+intro: Cover for physical loss of or damage to goods carried by air, sea or land.
+sections:
+- heading: Period of cover
+  text: ''
+  points: []
+  rows:
+  - title: Single trip
+    text: For one-off movements.
+  - title: Annual open cover
+    text: For regular importers and exporters.
+  - title: Project cover
+    text: For the length of a project, including critical plant and machinery and goods built into the
+      works.
+- heading: How goods are valued
+  text: ''
+  points: []
+  rows:
+  - title: Inland purchases and sales
+    text: Invoice cost to the buyer. This includes goods sold FOB, C&F or on similar terms.
+  - title: Imports and exports
+    text: Invoice cost, or CIF plus 10%, plus duty if incurred.
+  - title: Unsold goods in storage
+    text: CIF plus 10%, plus duty if incurred.
+  - title: Sold goods in storage
+    text: Invoice cost to the buyer.
+  - title: Returned goods
+    text: The lower of invoice cost and market value at the time of loss.
+  - title: Other goods
+    text: Market value at the time of loss.
+- heading: Trade terms
+  text: ''
+  points: []
+  rows:
+  - title: FOB
+    text: Sets whether seller or buyer bears the loss if goods are damaged in shipping. Under “FOB shipping
+      point”, the buyer is at risk once the seller ships.
+  - title: C&F, also called CFR
+    text: The seller arranges sea carriage to the destination port and gives the buyer the documents to
+      collect the goods.
+  - title: CIF
+    text: The seller pays cost, insurance and freight while cargo is in transit. It applies only to transport
+      by water.
+- heading: Perils covered
+  text: Policies follow the Institute Cargo Clauses, which have three levels. They apply to air and land
+    as well as sea.
+  points: []
+  rows:
+  - title: Basic
+    text: A restricted list, including fire, explosion, sinking, capsizing, derailment, collision and
+      emergency discharge of cargo.
+  - title: Wider
+    text: The basic list plus earthquake, volcanic eruption, damage from rain, sea or river water, and
+      packages lost overboard or during loading.
+  - title: All risks
+    text: The widest cover for loss or damage. It adds breakage, chipping, denting, theft, non-delivery
+      and all water damage.
+- heading: Extra cover
+  text: ''
+  points: []
+  rows:
+  - title: Common extensions
+    text: Exhibitions, temporary storage and installation.
+  - title: Delay in start-up
+    text: For projects where late critical machinery causes extra costs that can be measured.
+  - title: War, strikes, riot and civil commotion
+    text: Not covered as standard. They can be added for an extra premium, but this is not guaranteed
+      and can be withdrawn on notice.
+- heading: Limits available
+  text: Limits depend on the type and value of goods, for each consignment and in total. Apply early,
+    because building the limit you need can take time. War, terrorism and strikes cover may be restricted
+    because of the political situation in Iraq.
+  points: []
+  rows: []
+- heading: Information required
+  text: We or our reinsurers may ask for more before we can indicate a price or the extent of cover.
+  points:
+  - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+    checks
+  - A short information form, which we will send you
+  - 'For cover tied to a contract: the full contract, or as much detail as you can share'
+  - Project overview, timescale and shipment profile
+  - The cover and limits you need
+  - Details of the principal and anyone to be named as joint insured
+  - Claims in the past five years, or incidents that could have led to one
+  rows: []
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+seoTitle: Marine and Inland Transit Insurance Key Facts
+seoDescription: 'Marine cargo and inland transit insurance for Iraq: periods of cover, valuation, trade
+  terms, perils, limits and information required.'

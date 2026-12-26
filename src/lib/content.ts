@@ -37,6 +37,10 @@ export const getSectors = cache(async (l: Locale) => {
     }))
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 });
+export const getKeyFacts = cache(async (l: Locale) => {
+  const all = await readerFor(l).collections.keyFacts.all();
+  return all.map(({ slug, entry }) => ({ slug, ...entry })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+});
 export type Sector = Awaited<ReturnType<typeof getSectors>>[number];
 
 export const getSector = cache(async (l: Locale, slug: string) =>

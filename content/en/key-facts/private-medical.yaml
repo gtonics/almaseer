@@ -1,0 +1,77 @@
+name: Private Medical Insurance
+order: 11
+sector: private-medical
+branch: ''
+intro: Group healthcare for companies, state-owned entities, NGOs, ministries and government bodies. We
+  cannot cover private individuals.
+sections:
+- heading: Who can join
+  text: ''
+  points: []
+  rows:
+  - title: Group size
+    text: At least five primary insureds. All eligible employees must be enrolled.
+  - title: Employees
+    text: Actively at work and full-time, at least 20 hours a week, on the start date. Contractors and
+      consultants are excluded. We may ask for payroll records.
+  - title: Dependants
+    text: Either all are enrolled, or they join by choice with a health statement, which we underwrite
+      and may decline.
+  - title: Medical history
+    text: Disregarded while the group has more than 20 primary insureds.
+- heading: Age limits
+  text: ''
+  points: []
+  rows:
+  - title: New members
+    text: Up to 65.
+  - title: Renewals
+    text: Up to 74. Cover ends after the policy period in which the member turns 75.
+  - title: Dependent children
+    text: Up to 18, or 24 for students.
+- heading: Waiting periods
+  text: They vary with the plan, territory and group size. They can be waived for people moving from a
+    similar plan with no gap and proof of at least 12 months’ cover, but not for people who join mid-year.
+  points: []
+  rows:
+  - title: 6 months
+    text: Dental.
+  - title: 11 months
+    text: Psychiatric care, adult check-ups, compassionate trip home, chronic conditions and maternity.
+  - title: 22 months
+    text: HIV/AIDS.
+- heading: Major exclusions
+  text: ''
+  points:
+  - Charges above usual and customary levels
+  - Cosmetic and elective surgery
+  - Addictive conditions
+  - Professional or hazardous sports
+  rows: []
+- heading: Limits available
+  text: In-patient care, intensive care and diagnostics are paid in full on many plans. Other benefits
+    have their own caps. Several out-patient benefits carry a 20% co-payment.
+  points: []
+  rows:
+  - title: Global plan, per person
+    text: USD 1m to USD 3m. Groups over 200 can discuss customised limits.
+  - title: Iraq plan, per person
+    text: USD 80,000 to USD 500,000, including Acıbadem hospitals in Turkey
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: Allow at least 14 days for our best terms. We cannot support a request for a quotation within
+    48 hours.
+  points:
+  - A census of employees and dependants in our standard format, before cover is bound
+  - The territories you need
+  - The overall limit per employee
+  - 'For an existing scheme: current cover and five years of claims history, or the full period of the
+    plan if shorter'
+  rows: []
+seoTitle: Private Medical Insurance Key Facts
+seoDescription: 'Group medical insurance in Iraq: who can join, age limits, waiting periods, exclusions,
+  limits and information required.'

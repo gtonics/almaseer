@@ -1,0 +1,78 @@
+name: Motor Fleet
+order: 6
+sector: transportation
+branch: ''
+intro: One policy for your vehicles across Iraq, subject to how they are used and where they are kept.
+sections:
+- heading: Why insure as a fleet
+  text: ''
+  points:
+  - Larger fleets can get more competitive premiums
+  - You declare added and removed vehicles every quarter, half-year or year, depending on size
+  - No need to keep updating driver details
+  - Cover can be mixed and matched between vehicles
+  - Discounts for vehicles with trackers
+  - Windscreen cover as an optional extra
+  - Full claims data for fleet managers, from our own loss engineering and claims department
+  rows: []
+- heading: Who and what we cover
+  text: High-risk occupations are considered, including vehicles that carry hazardous goods.
+  points: []
+  rows:
+  - title: Occupations
+    text: From shop owners to oilfield principals, contractors and security companies.
+  - title: Use
+    text: Your own business, including social and domestic use; carrying your own goods; haulage for others;
+      and passenger transport, including private hire and approved taxi companies.
+  - title: Vehicles
+    text: Cars and pickups, vans and lorries, cranes and low-loaders, construction plant registered for
+      the road, specialist vehicles such as mobile drilling rigs, and armoured vehicles.
+  - title: High values
+    text: Mobile cranes and specialist oilfield vehicles often exceed USD 1m. Mobile laboratories are
+      often better placed under a combined motor and plant policy.
+- heading: Drivers
+  text: Cover can be limited to named drivers or open to any licensed driver.
+  points: []
+  rows:
+  - title: New business
+    text: Drivers up to age 69.
+  - title: Existing business
+    text: Up to age 75 in exceptional cases, with a satisfactory medical questionnaire.
+- heading: Cover options
+  text: With accidental damage cover, medical expenses for driver and passengers and a death benefit are
+    included as standard.
+  points:
+  - Accidental damage only
+  - Accidental damage, fire and theft
+  - Third-party only, alone or combined with the above
+  - Accidental damage for vehicles seven years old or more can be considered
+  - Off-road use, subject to policy restrictions
+  rows: []
+- heading: Limits available
+  text: ''
+  points: []
+  rows:
+  - title: Accidental damage
+    text: Up to USD 1m per vehicle. Higher limits can be quoted with detailed information. An accumulation
+      limit applies to the policy.
+  - title: Third-party property damage, injury or death
+    text: USD 50,000 to USD 1m per incident. Higher limits are normally added to a liability programme
+      as contingent motor cover, which costs less.
+  - title: Medical expenses
+    text: USD 500 as standard, and up to USD 10,000 per person for an extra premium.
+  - title: Death benefit
+    text: USD 2,500 per person as standard, and up to 5 times salary. Death must result directly from
+      the insured accident.
+- heading: Claims history
+  text: We need written confirmation of claims under earlier motor policies for the past five years. For
+    large fleets it may be needed before cover is bound.
+  points: []
+  rows: []
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+seoTitle: Motor Fleet Insurance Key Facts
+seoDescription: 'Motor fleet insurance in Iraq: vehicles, uses and drivers covered, cover options, limits
+  and claims history required.'

@@ -101,6 +101,9 @@ support:
       Vehicles are added or removed by periodic declaration, with no need to keep updating driver
       details.
 branches: []
+keyFacts:
+  - motor-fleet
+  - marine-and-inland-transit
 faqs:
   - question: Can I cover contractors’ plant under a fleet policy?
     answer: Yes, if the vehicle is licensed for use on the public highway, for example a mobile crane.

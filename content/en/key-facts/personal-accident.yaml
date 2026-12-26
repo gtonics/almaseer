@@ -1,0 +1,92 @@
+name: Personal Accident
+order: 8
+sector: personal-accident-travel
+branch: ''
+intro: Cover you can shape around one key person, the whole workforce or anything in between. It is often
+  arranged to meet a duty in a contract.
+sections:
+- heading: Who is covered
+  text: Normally employees. It can extend to temporary consultants and, in exceptional cases, give limited
+    cover for dependants.
+  points: []
+  rows:
+  - title: Standard ages
+    text: 16 to 65.
+  - title: Up to age 69
+    text: With additional information, for people in full-time employment.
+  - title: Dependants aged 2 to 16
+    text: Can be considered. All dependants must be included, with no option to choose.
+  - title: Occupations
+    text: High-risk trades can be considered, including security and mine clearance. Members of armed
+      forces are never covered.
+- heading: Basis of cover
+  text: ''
+  points: []
+  rows:
+  - title: Capital benefit
+    text: Death only.
+  - title: Capital and other benefits
+    text: Death, plus loss of limb, sight or hearing. A sliding scale can pay a percentage according to
+      the injury.
+  - title: Passive war and terrorism
+    text: Optional, for an extra premium. For people who took no active part, outside their home country
+      or a country named in the policy.
+  - title: Medical expenses
+    text: Optional, for an extra premium.
+  - title: Death by natural causes
+    text: Optional, by the year, in addition to the accident benefit. Exclusions vary with the number
+      of people covered.
+- heading: When cover applies
+  text: Annual, short-period and multi-year project policies can all be considered.
+  points: []
+  rows:
+  - title: 24 hours
+    text: At any time, at work or not.
+  - title: Occupational accidents
+    text: During usual work. Ask us whether your policy includes the journey to and from work, because
+      the options differ.
+- heading: Where cover applies
+  text: The standard policy covers the Republic of Iraq. Other territories or worldwide cover are available.
+  points: []
+  rows: []
+- heading: High-risk territories
+  text: The list can change at short notice, so check with us before you buy. Your own country may ban
+    travel to some of these places, and sanctions law may apply.
+  points: []
+  rows:
+  - title: Current list
+    text: Syria, Libya, Yemen, Afghanistan, Iraq, Somalia, South Sudan, Sudan, Ukraine, Pakistan, Lebanon,
+      Nigeria, Egypt, Turkey, Burundi, DRC, Mali, Central African Republic, Ethiopia, Colombia, Chad,
+      Cameroon, Israel/PA, Kenya, Algeria, Thailand, Niger and Russia.
+- heading: Limits available
+  text: Limits can be customised, and are normally up to the amounts below.
+  points: []
+  rows:
+  - title: Death and capital sums
+    text: 7 times salary, or 5 times for local nationals
+  - title: Weekly benefit
+    text: 75% of weekly wage
+  - title: Maximum for one incident
+    text: Normally USD 500,000 to USD 10m, depending on the benefits and number of people. Higher limits
+      are possible in specific circumstances.
+  - title: Medical expenses
+    text: USD 10,000 to more than USD 1m per person. Repatriation is normally included in this limit.
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: We or our reinsurers may ask for more before we can indicate a price or the extent of cover.
+  points:
+  - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+    checks
+  - 'A schedule of the people to be covered: full name, age, salary and occupation'
+  - The dates cover should apply
+  - The limits you need
+  - Five years of claims, or incidents that could have been claims
+  - 'For a project: the contract or works specification, or as much detail as you can share'
+  rows: []
+seoTitle: Personal Accident Insurance Key Facts
+seoDescription: 'Personal accident insurance in Iraq: who is covered, benefits, territories, limits and
+  information required.'

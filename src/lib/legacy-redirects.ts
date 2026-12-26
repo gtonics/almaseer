@@ -18,10 +18,13 @@ const sectors: Record<string, string> = {
   'research-and-development': s('research-development'),
 };
 
+const k = (slug: string) => `/key-facts/${slug}`;
+
+/** The old Key Facts articles. */
 const posts: Record<string, string> = {
-  '8861': s('transportation'), '6082': s('transportation'), '8812': s('personal-accident-travel'),
-  '6598': s('personal-accident-travel'), '7472': s('commercial-property'), '6433': s('private-medical'),
-  '6088': s('liability'), '5912': s('energy'), '5645': s('energy'), '5660': s('construction'), '5652': s('construction'),
+  '5645': k('oil-and-gas'), '5912': k('renewable-energy'), '5652': k('construction'), '5660': k('contractors-plant-and-machinery'),
+  '6088': k('liability'), '8861': k('motor-fleet'), '6082': k('marine-and-inland-transit'), '6598': k('personal-accident'),
+  '8812': k('travel'), '7472': k('commercial-property'), '6433': k('private-medical'),
 };
 
 const from = (key: string, map: Record<string, string>): Redirect[] =>

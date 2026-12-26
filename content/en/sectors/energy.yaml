@@ -144,6 +144,17 @@ branches:
         value: Up to £250m total insured value, £75m estimated maximum loss
       - label: Third-party liability
         value: £25m
+keyFacts:
+  - oil-and-gas
+  - renewable-energy
+  - construction
+  - liability
+  - motor-fleet
+  - personal-accident
+  - travel
+  - private-medical
+  - contractors-plant-and-machinery
+  - marine-and-inland-transit
 faqs:
   - question: What can you cover for a renewable energy company?
     answer: >-

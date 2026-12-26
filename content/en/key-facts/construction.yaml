@@ -1,0 +1,100 @@
+name: Construction
+order: 3
+sector: construction
+branch: ''
+intro: Contractors all risks (CAR) and erection all risks (EAR) cover, on its own or within an energy
+  policy. Standalone cover is normally based on the Munich Re wording.
+sections:
+- heading: The difference between CAR and EAR
+  text: ''
+  points: []
+  rows:
+  - title: Contractors all risks
+    text: Civil engineering and building work. Built mainly on site and mainly in concrete, with no testing
+      and values that vary as work progresses.
+  - title: Erection all risks
+    text: Installing machinery and equipment. Made in factories and assembled on site, mainly in metal,
+      with testing and a high concentration of value.
+- heading: Material damage under CAR
+  text: ''
+  points:
+  - Contract works, permanent and temporary, including the contract price and items supplied by the principal
+  - Construction plant and equipment
+  - Specified construction machinery
+  - Clearance of debris
+  rows: []
+- heading: Material damage under EAR
+  text: ''
+  points:
+  - Items to be erected, freight, customs duties and fees, and the cost of erection
+  - Property on the site that belongs to the principal or is in its care, custody or control
+  - Civil engineering work
+  - Clearance of debris
+  rows: []
+- heading: Third-party liability
+  text: Your legal liability, arising from the contract site, for death or injury to third parties other
+    than your own employees and for damage to their property.
+  points: []
+  rows: []
+- heading: Key extensions
+  text: CAR and EAR have many clauses and endorsements, so cover can be shaped to the contract.
+  points: []
+  rows:
+  - title: Delay in start-up
+    text: Normally includes debt servicing, loss of fixed costs and increased cost of working.
+  - title: Advance loss of profits
+    text: Lost profit when an insured event delays completion. It can be very restricted by territory
+      and reinsurance capacity.
+  - title: Testing and commissioning
+    text: Loss of or damage to the works caused by testing and commissioning. The extent varies.
+  - title: Phased handover
+    text: For projects built in blocks or phases.
+  - title: Interim operations
+    text: For sites that partly operate while still being built, subject to underwriting.
+  - title: Principal’s surrounding property
+    text: A sub-limit can be considered.
+  - title: Inland transit
+    text: Added to the CAR policy, or arranged as separate marine and transit cover for the project.
+- heading: Who arranges the cover
+  text: ''
+  points: []
+  rows:
+  - title: Principal-controlled
+    text: The project owner is the insured, and cover extends to contractors, subcontractors and other
+      professionals if needed. It suits large projects and owners who want control of the cost and extent
+      of cover. It also avoids gaps left by contractors, such as inadequate values, high deductibles,
+      unexpected exclusions or no cover at all.
+  - title: Contractor-arranged
+    text: The contract requires the contractor to arrange cover, and usually sets the wording, perils,
+      limits, deductibles and who is covered. The principal often has to approve it before work starts.
+- heading: Limits available
+  text: Capacity depends on the type of project, the contractor’s experience, the limits required and
+    the length of the policy.
+  points: []
+  rows:
+  - title: Range
+    text: From USD 100,000 for small decorating or refurbishment contracts to more than USD 1bn for multi-year
+      projects.
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: Company details are the minimum for a very rough, non-binding indication. A quotation that can
+    be accepted depends on the project and is discussed case by case. We or our reinsurers may ask for
+    more before we can indicate a price or the extent of cover.
+  points:
+  - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+    checks
+  - The full contract or works specification, or as much detail as you can share
+  - Project overview and timescale
+  - Statement of work
+  - Project plan or Gantt chart
+  - Project financials
+  - The cover and limits you need
+  - Details of the principal and lenders, if you are not the principal
+  rows: []
+seoTitle: 'Construction Insurance Key Facts: CAR and EAR'
+seoDescription: 'Construction insurance in Iraq: CAR and EAR compared, material damage, liability, extensions,
+  limits and information required.'

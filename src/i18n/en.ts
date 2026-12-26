@@ -80,6 +80,13 @@ export const en = {
     related: 'Related solutions',
     onThisPage: 'On this page',
   },
+  keyFacts: {
+    heading: 'Key facts',
+    text: 'The information and technical details you need to know about your insurance.',
+    suffix: 'key facts',
+    contents: 'In this document',
+    see: 'See the full page:',
+  },
   search: {
     label: 'Search insurance solutions',
     placeholder: 'Try “crane” or “cargo”',

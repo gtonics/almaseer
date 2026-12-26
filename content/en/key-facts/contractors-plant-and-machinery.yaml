@@ -1,0 +1,56 @@
+name: Contractors Plant and Machinery
+order: 4
+sector: construction
+branch: ''
+intro: Standalone cover for plant used on several sites, where a contract asks for it, or where no contract
+  works cover is needed.
+sections:
+- heading: Material damage
+  text: Based on the Munich Re form. It covers owned plant and machinery, including spares, on a commercial
+    all-risks basis.
+  points: []
+  rows: []
+- heading: Extensions
+  text: Added by endorsement. All depend on underwriting information and are not guaranteed.
+  points:
+  - Water well drilling rigs and equipment
+  - Oil, gas and geothermal drilling rigs and equipment
+  - Inland transit
+  - Underground machinery and equipment
+  - Air freight
+  - Overtime, night work and express freight
+  - Strike, riot and civil commotion
+  rows: []
+- heading: Limits available
+  text: Limits are flexible, and the total depends on available reinsurance.
+  points: []
+  rows:
+  - title: Projects insured
+    text: Maximum exposure above USD 75m
+  - title: Single items
+    text: Values above USD 2.5m
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: We or our reinsurers may ask for more before we can indicate a price or the extent of cover.
+  points:
+  - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+    checks
+  - 'For cover tied to a contract: the full contract or works specification, or as much detail as you
+    can share'
+  - A plant list with description, manufacturer, year, replacement cost as new, and location if cover
+    is not limited to the site
+  - The VIN or registration number of each item. We need this to bind cover, not to quote
+  - Project overview and timescale
+  - The cover and limits you need
+  - Details of the principal and any joint insureds, if you are not the principal
+  - Claims in the past five years
+  - 'For fleets that change monthly: a deployment chart showing the type and number of items on site.
+    We have a template'
+  rows: []
+seoTitle: Contractors Plant and Machinery Key Facts
+seoDescription: 'CPM insurance in Iraq: material damage on the Munich Re form, extensions, limits and
+  the plant details we need to quote.'

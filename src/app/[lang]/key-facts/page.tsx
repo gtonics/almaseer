@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FactGrid, Staircase } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
 import { DocumentList } from '@/components/document-list';
+import { KeyFactsIndex } from '@/components/key-facts-index';
 import { PageHeader } from '@/components/page-header';
 import { Points, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
@@ -30,6 +31,8 @@ export default async function KeyFacts({ params }: PageProps<'/[lang]/key-facts'
   return (
     <>
       <PageHeader locale={lang} crumbs={[{ name: d.nav.keyFacts, path: '/key-facts' }]} heading={p.heading} intro={p.intro} image={p.image} />
+
+      <KeyFactsIndex locale={lang} />
 
       {regulatory && (
         <section id="regulatory" className="band">

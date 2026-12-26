@@ -1,0 +1,75 @@
+name: Commercial Property
+order: 10
+sector: commercial-property
+branch: ''
+intro: Cover for accidental loss of or damage to commercial premises. The decision rests on the physical
+  risk and the quality of the information you give us.
+sections:
+- heading: Occupations and premises
+  text: Occupation is not strictly limited, but arms and munitions are excluded.
+  points: []
+  rows:
+  - title: Buildings
+    text: Modern and built from non-flammable materials. Buildings made mostly of flammable materials,
+      or of non-standard construction, are not considered.
+  - title: Composite panels
+    text: You must disclose any composite cladding panel, with its manufacturer and a data sheet of its
+      exact composition.
+  - title: Processes
+    text: We need detail on electrical installations and high-risk processes, and how you control them.
+- heading: Cover available
+  text: Normally written under the Munich Re LM7 wording.
+  points: []
+  rows:
+  - title: Main perils
+    text: Fire, lightning, aircraft, explosion, earthquake, storm and flood.
+  - title: Main exclusions
+    text: These include wear and tear, war, terrorism and political risks, cyber risks, employee dishonesty
+      and deliberate acts. Each quotation lists any others.
+  - title: General extensions
+    text: Many are available, from fire brigade charges to the cost of preparing a claim.
+  - title: Business interruption
+    text: Offered if the general risk is acceptable, on a gross profit or gross revenue basis. It is not
+      automatic, and we need your audited accounts.
+- heading: Underwriting guidelines
+  text: ''
+  points:
+  - The property must be in good repair, with no defects that increase the risk
+  - You must have an insurable interest, by ownership or by contract
+  - 'We need full COPE data: construction, occupation, protection and exposure. For shared buildings,
+    we need it for the other occupants and neighbours too'
+  - Some high-risk occupations or buildings need a full survey by a company we approve. You pay the initial
+    cost, and it may be needed before we can quote
+  rows: []
+- heading: Limits available
+  text: Limits depend on the quality of the risk and available reinsurance.
+  points: []
+  rows:
+  - title: Basis
+    text: Total insured value, or a loss limit.
+  - title: Natural catastrophe and some extensions
+    text: Capped in total for the year or the policy period.
+  - title: Large limits
+    text: Can be written in layers, with primary and excess programmes both considered.
+- heading: Deductibles
+  text: These vary with the risk, the processes, the values and the location. A percentage with a minimum
+    amount is common, and natural catastrophe always carries a percentage.
+  points: []
+  rows: []
+- heading: Claims history
+  text: We need written confirmation of all property claims in the past five years. If you had no cover,
+    tell us about incidents that could have led to a claim, or confirm that there were none.
+  points: []
+  rows: []
+- heading: Information required
+  text: Property reinsurance can be hard to obtain, so please contact us first to discuss what you need.
+  points: []
+  rows: []
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+seoTitle: Commercial Property Insurance Key Facts
+seoDescription: 'Commercial property insurance in Iraq: premises, perils, exclusions, business interruption,
+  limits, deductibles and information required.'

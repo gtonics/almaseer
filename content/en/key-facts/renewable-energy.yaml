@@ -1,0 +1,77 @@
+name: Renewable Energy
+order: 2
+sector: energy
+branch: renewable-energy
+intro: Solar projects are still new in Iraq and drawing interest. We work with specialist reinsurers to
+  cover them, from construction through to operation.
+sections:
+- heading: Cover during construction
+  text: ''
+  points: []
+  rows:
+  - title: Construction or erection all risks
+    text: The contract total, contract works, free-issue material, contractors plant and machinery including
+      specified equipment, and debris removal.
+  - title: Delay in start-up
+    text: Varies with the project. It normally includes debt servicing, loss of fixed costs and increased
+      cost of working.
+  - title: Advance loss of profits
+    text: Lost profit when an insured event delays completion. This cover can be very restricted by territory
+      and reinsurance capacity.
+  - title: Testing and commissioning
+    text: Loss of or damage to the works caused by testing and commissioning. The extent of cover varies.
+  - title: Marine cargo and inland transit
+    text: Equipment and goods shipped to Iraq by sea, air or land, then moved to their final destination.
+  - title: Phased handover
+    text: For projects built in blocks or separate phases.
+  - title: Interim operations
+    text: For sites that partly operate while still being built, until full handover.
+- heading: Cover once operating
+  text: ''
+  points: []
+  rows:
+  - title: Operational all risks
+    text: Property damage, machinery breakdown and business interruption for completed sites.
+  - title: Third-party liability
+    text: Legal liability to third parties under law or contract, during construction and operation, on
+      a primary or excess basis up to the limit of indemnity.
+- heading: Limits available
+  text: Limits can be increased with additional reinsurance support.
+  points: []
+  rows:
+  - title: Construction or erection all risks
+    text: £250m total insured value, £75m estimated maximum loss
+  - title: Operational all risks
+    text: £250m total insured value, £75m estimated maximum loss
+  - title: Third-party liability
+    text: £25m
+  - title: Marine and transit
+    text: Usually up to USD 20m for one consignment or conveyance. Higher limits can be considered.
+- heading: Solar panel standards
+  text: Panel design qualification and type approval must meet recognised European or international standards,
+    such as IEC 61215 for crystalline silicon and IEC 61646 for thin-film panels. Without this confirmation
+    we cannot give an indication or a quotation.
+  points: []
+  rows: []
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: A completed proposal form with the items below lets us indicate a price. A binding quotation needs
+    every document we ask for, unless we agree to waive some. We or our reinsurers may ask for more before
+    we can indicate a price or the extent of cover.
+  points:
+  - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+    checks
+  - The full contract, or as much detail of it as you can share
+  - Statement of work
+  - Project plan or Gantt chart
+  - Project financials
+  - The cover you need
+  - Details of the principal and lenders, if you are not the principal
+  rows: []
+seoTitle: Renewable Energy Insurance Key Facts
+seoDescription: 'Solar energy insurance in Iraq: construction, start-up delay, operational and liability
+  cover, limits, panel standards and information required.'

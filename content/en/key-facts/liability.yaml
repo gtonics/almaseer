@@ -1,0 +1,97 @@
+name: Liability
+order: 5
+sector: liability
+branch: ''
+intro: Cover by the year or by project, on a primary or excess basis. Our main wordings are PC94a for
+  combined liability and LSW244 for excess liability on a claims-made basis.
+sections:
+- heading: Types of cover
+  text: ''
+  points: []
+  rows:
+  - title: Public liability
+    text: Legal liability for death or injury to third parties, other than your own employees, and for
+      damage to their property.
+  - title: Sudden and unforeseen pollution
+    text: An extension to public liability, not sold alone. It covers pollution from a sudden, specific
+      and identifiable event during the policy period, if you took reasonable precautions.
+  - title: Product liability
+    text: Death, injury or property damage caused by products you supply. Suppliers of equipment such
+      as lifts may be asked for it, sometimes instead of professional indemnity.
+  - title: Employers liability
+    text: Death or injury to employees caused by your negligence as an employer. Written with or without
+      workers’ compensation.
+  - title: Workers’ compensation
+    text: 'Available on request. It pays set benefits after a workplace accident, whoever was at fault:
+      one times salary, subject to a cap, with a weekly maximum and a limit on the payment period.'
+  - title: Contingent motor
+    text: Liability from the use of motor vehicles, above a primary policy. In Iraq the primary cover
+      comes from the government fuel-levy scheme. That scheme does not apply in the Kurdistan Region,
+      where separate third-party motor cover must be bought.
+  - title: Professional indemnity
+    text: Professional negligence, such as failing to use reasonable skill in design. Architects, engineers,
+      consultants and contractors with design responsibility usually need it. Written on a claims-made
+      basis with an aggregate limit.
+- heading: What our wordings include
+  text: Policy periods run from less than a year to multi-year projects.
+  points: []
+  rows:
+  - title: Joint insured
+    text: We need the names of everyone to be included. Joint insureds are not responsible for paying
+      the premium.
+  - title: Indemnity to principal and waiver of subrogation
+    text: We need the principal’s wording.
+  - title: Cross liabilities
+    text: For public liability only. We need a copy of the contract.
+  - title: Notice
+    text: 30 days’ notice of cancellation, alteration or non-renewal.
+- heading: Reinsurance and claims
+  text: Where possible we use reinsurers rated AA+, with capacity that may reach USD 125m. Otherwise we
+    use reinsurers rated A- or better. Our team has handled large energy and pharmaceutical claims, and
+    works with major international loss adjusters in Iraq.
+  points: []
+  rows: []
+- heading: Limits available
+  text: Limits apply to each loss or in the aggregate, and can be layered.
+  points: []
+  rows:
+  - title: Public liability, oil operators
+    text: USD 2.5m to more than USD 100m
+  - title: Public liability, contractors
+    text: USD 100,000 to more than USD 25m
+  - title: Public liability, general work
+    text: USD 100,000 to more than USD 10m
+  - title: Pollution
+    text: USD 100,000 to more than USD 50m, within the public liability limit and in the aggregate
+  - title: Product liability
+    text: USD 100,000 to more than USD 25m, in the aggregate
+  - title: Employers liability
+    text: USD 25,000 to more than USD 10m
+  - title: Professional indemnity
+    text: USD 100,000 to more than USD 25m. Typical oil-sector limits in Iraq go up to USD 10m.
+- heading: Are your limits high enough?
+  text: The limit your contract asks for does not cap your liability. If a claim is larger than your policy
+    limit, you pay the difference. Weigh your own risk against the limit you buy.
+  points: []
+  rows: []
+- heading: Use of captives
+  text: We are used to working with captives and will discuss how yours could take part, based on your
+    needs.
+  points: []
+  rows: []
+- heading: Information required
+  text: The first item is the minimum for a very rough, non-binding indication. We or our reinsurers may
+    ask for more before we can indicate a price or the extent of cover.
+  points:
+  - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+    checks
+  - The full contract or works specification, or as much detail as you can share
+  - Project overview, timescale and statement of work
+  - Project financials, or annual turnover, projected wages and staff numbers
+  - The cover and limits you need
+  - Details of the principal and anyone else to be named as joint insured
+  - Confirmation of incidents or claims in the past five years, or that there were none
+  rows: []
+seoTitle: Liability Insurance Key Facts
+seoDescription: 'Liability insurance in Iraq: public, product, employers, professional indemnity and pollution
+  cover, wordings, limits and information required.'

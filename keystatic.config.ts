@@ -101,6 +101,11 @@ export function contentFor<L extends string>(locale: L) {
               itemLabel: (p) => p.fields.name.value,
             },
           ),
+          keyFacts: fields.array(fields.relationship({ label: 'Key facts page', collection: 'keyFacts' }), {
+            label: 'Key facts',
+            description: 'Shown above the questions, in this order. Leave empty to hide the section.',
+            itemLabel: (p) => p.value ?? 'Choose a page',
+          }),
           faqs,
           inquiryFields: fields.array(
             fields.object({
@@ -128,6 +133,25 @@ export function contentFor<L extends string>(locale: L) {
           }),
           ...seo,
           keywords: long('Search words', 'Extra words that should find this page in the site search'),
+        },
+      }),
+      keyFacts: collection({
+        label: 'Key facts',
+        slugField: 'name',
+        path: `${base}/key-facts/*`,
+        columns: ['order'],
+        format: { data: 'yaml' },
+        schema: {
+          name: fields.slug({ name: { label: 'Name' } }),
+          order: fields.integer({ label: 'Order', defaultValue: 99 }),
+          sector: fields.relationship({ label: 'Insurance sector', collection: 'sectors', validation: { isRequired: true } }),
+          branch: short('Branch', 'Only for a sector with branches, for example oil-and-gas'),
+          intro: long('Introduction'),
+          sections: fields.array(
+            fields.object({ heading: required('Heading'), text: long('Text'), points: lines('Points'), rows: textItems('Terms and explanations') }),
+            { label: 'Sections', itemLabel: (p) => p.fields.heading.value },
+          ),
+          ...seo,
         },
       }),
       pages: collection({
@@ -291,7 +315,7 @@ export default config({
   ui: {
     brand: { name: 'Almaseer Insurance' },
     navigation: {
-      Content: ['pages', 'sectors', 'documents'],
+      Content: ['pages', 'sectors', 'keyFacts', 'documents'],
       Company: ['company', 'facts', 'story', 'market', 'people', 'generalFaqs'],
     },
   },

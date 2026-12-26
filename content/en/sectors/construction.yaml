@@ -98,6 +98,12 @@ support:
       Used when installing machinery and equipment. Made in factories and assembled on site, mostly
       in metal, with testing and a high concentration of value.
 branches: []
+keyFacts:
+  - construction
+  - contractors-plant-and-machinery
+  - liability
+  - marine-and-inland-transit
+  - motor-fleet
 faqs:
   - question: What if my build takes longer than planned?
     answer: >-
