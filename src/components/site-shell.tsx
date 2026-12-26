@@ -28,8 +28,10 @@ const cairoArabic = localFont({
   declarations: [{ prop: 'unicode-range', value: 'U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC' }],
   display: 'swap',
   preload: false,
+  // Next.js would add Arial as a stand-in here. Arial has Arabic letters, so it would replace Cairo.
+  adjustFontFallback: false,
 });
-const cairoLatin = localFont({ src: '../fonts/cairo-latin.woff2', variable: '--font-cairo-latin', weight: '200 1000', display: 'swap', preload: false });
+const cairoLatin = localFont({ src: '../fonts/cairo-latin.woff2', variable: '--font-cairo-latin', weight: '200 1000', display: 'swap', preload: false, adjustFontFallback: false });
 
 export const siteMetadata: Metadata = { metadataBase: new URL(siteUrl), applicationName: 'Almaseer Insurance', formatDetection: { telephone: false } };
 export const siteViewport: Viewport = { themeColor: '#071a33' };
