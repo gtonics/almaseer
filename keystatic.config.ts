@@ -201,18 +201,18 @@ export function contentFor<L extends string>(locale: L) {
         path: `${base}/story`,
         format: { data: 'yaml' },
         schema: {
-          contractHeading: required('Contract: heading'),
-          contractBody: long('Contract: text'),
-          contractNote: required('Contract: note', 'Says that the wording is a sample'),
-          clauses: fields.array(
+          doorsHeading: required('Who we insure: heading'),
+          doorsBody: long('Who we insure: text'),
+          doors: fields.array(
             fields.object({
-              text: long('Clause'),
-              phrase: short('Words to highlight', 'Must appear in the clause exactly as written here'),
-              meaning: long('What it means'),
-              cover: short('What answers it'),
-              sector: short('Sector to link to', 'For example liability. Leave empty for no link'),
+              name: short('Name'),
+              text: long('Text'),
+              points: fields.array(short('Point'), { label: 'Points', itemLabel: (p) => p.value }),
+              action: short('Button'),
+              path: short('Page to open', 'For example /iraqi-businesses'),
+              image: short('Picture', 'Path in the public folder'),
             }),
-            { label: 'Clauses', itemLabel: (p) => p.fields.phrase.value },
+            { label: 'Who we insure', itemLabel: (p) => p.fields.name.value },
           ),
           journeyHeading: required('Journey: heading'),
           journeyBody: long('Journey: text', 'Says that this is an example'),

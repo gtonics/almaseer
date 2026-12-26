@@ -38,7 +38,6 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
         <SplitSection large id="contract" className="bg-offwhite" heading={contract.heading}>
           <Prose text={contract.body} className="text-lead text-slate" />
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-lg">
-            <TextLink href={to('/#contract')} className="text-blue">{d.cta.sample}</TextLink>
             <TextLink href={to('/services#risk-management')} className="text-blue">{d.cta.riskWays}</TextLink>
           </div>
         </SplitSection>

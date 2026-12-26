@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ContractReader } from '@/components/contract-reader';
+import { AudienceDoors } from '@/components/audience-doors';
 import { CoverLayers } from '@/components/cover-layers';
 import { GuideSection } from '@/components/guide-section';
 import { Hero } from '@/components/hero';
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
 }
 
 /**
- * The page follows one contract: what it asks for, the project it covers, who stands behind the cover, what happens
- * after a loss, and what to know before buying. The last section asks for that contract.
+ * The page moves from who Al Maseer insures, to one project it covers, who stands behind the cover, what happens after a
+ * loss, and what to know before buying.
  */
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const lang = (await params).lang as Locale;
@@ -46,14 +46,12 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <TextLink href="#sectors" className="text-lg">{d.cta.findCover}</TextLink>
       </Hero>
 
-      <section id="contract" className="band bg-offwhite">
-        <div className="wrap">
-          <div className="mb-14 grid items-end gap-x-14 gap-y-6 lg:mb-20 lg:grid-cols-12">
-            <h2 className="max-w-[12ch] text-title lg:col-span-7">{story.contractHeading}</h2>
-            <p className="max-w-[46ch] text-lead text-slate lg:col-span-5">{story.contractBody}</p>
-          </div>
-          <ContractReader d={d.home} note={story.contractNote} clauses={story.clauses.map((c) => ({ ...c, href: c.sector ? sectorPath(c.sector) : null }))} />
+      <section id="who" className="bg-white">
+        <div className="wrap grid items-end gap-x-14 gap-y-5 pb-12 pt-18 lg:grid-cols-12 lg:pb-16 lg:pt-28">
+          <h2 className="max-w-[15ch] text-title lg:col-span-7">{story.doorsHeading}</h2>
+          <p className="max-w-[40ch] text-lead text-slate lg:col-span-5">{story.doorsBody}</p>
         </div>
+        <AudienceDoors doors={story.doors.map((x) => ({ ...x, href: to(x.path), film: filmFor(x.image) }))} />
       </section>
 
       <ProjectJourney heading={story.journeyHeading} body={story.journeyBody} d={d.home}

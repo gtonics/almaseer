@@ -26,7 +26,7 @@ export default async function Services({ params }: PageProps<'/[lang]/services'>
   const [overview, risk, contract, surveys, claims, working, cta] = ['overview', 'risk-management', 'contract-review', 'surveys', 'claims', 'working', 'cta'].map(p.section);
   const image = (slug: string) => sectors.find((s) => s.slug === slug)?.image ?? '';
   const panels = [
-    { section: contract, image: image('transportation'), href: '/#contract', label: d.cta.sample },
+    { section: contract, image: image('transportation'), href: '/contact', label: d.cta.askContract },
     { section: surveys, image: image('energy'), href: '/contact', label: d.cta.askSurvey },
     { section: claims, image: claimsPage.image ?? '', href: '/claims', label: d.cta.claims },
   ];
