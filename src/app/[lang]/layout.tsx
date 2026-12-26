@@ -50,7 +50,7 @@ export default async function Layout({ children, params }: LayoutProps<'/[lang]'
             { href: to('/key-facts'), label: d.nav.keyFacts },
           ]}
           secondary={[{ href: to('/claims'), label: d.nav.claims }, { href: to('/faqs'), label: d.nav.faqs }]}
-          sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary }))}
+          sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, branches: s.branches.map((b) => ({ href: to(`/insurance-solutions/${s.slug}#${b.id}`), label: b.name })) }))}
         />
         <main id="main" tabIndex={-1} className="outline-none">
           <PageTransition>{children}</PageTransition>

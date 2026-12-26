@@ -6,8 +6,9 @@ import { FaqList } from '@/components/faq-list';
 import { InquiryForm } from '@/components/inquiry-form';
 import { PageHeader } from '@/components/page-header';
 import { SectionNav } from '@/components/section-nav';
+import { SectorBranch } from '@/components/sector-branch';
 import { SectorIndex } from '@/components/sector-index';
-import { ButtonLink, JsonLd, Points, SplitSection } from '@/components/ui';
+import { ButtonLink, JsonLd, Points, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, locales, type Locale } from '@/i18n/config';
 import { getCompany, getDocuments, getSector, getSectors, toSectorOption } from '@/lib/content';
@@ -19,7 +20,6 @@ type Props = PageProps<'/[lang]/insurance-solutions/[slug]'>;
 
 /** A second film behind the risks, so that no page shows its opening film twice. Sectors without a true match get none. */
 const bands: Record<string, string> = {
-  energy: '/images/scenes/pumpjack.jpg',
   construction: '/images/sectors/liability/image.jpg',
   liability: '/images/sectors/construction/image.jpg',
   transportation: '/images/pages/insurance-solutions/image.jpg',
@@ -51,10 +51,12 @@ export default async function SectorPage({ params }: Props) {
   const docs = documents.filter((x) => s.documents.includes(x.slug));
   const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined);
 
+  const split = s.branches.length > 0;
+
   const contents = [
-    { id: 'covers', label: d.sector.covers },
-    { id: 'who', label: d.sector.who },
-    { id: 'risks', label: d.sector.risks },
+    ...(split
+      ? s.branches.map((b) => ({ id: b.id, label: b.name }))
+      : [{ id: 'covers', label: d.sector.covers }, { id: 'who', label: d.sector.who }, { id: 'risks', label: d.sector.risks }]),
     { id: 'considerations', label: d.sector.considerations },
     ...(s.limits.show ? [{ id: 'limits', label: d.sector.limits }] : []),
     { id: 'questions', label: d.sector.faqs },
@@ -66,6 +68,7 @@ export default async function SectorPage({ params }: Props) {
       <PageHeader locale={lang} size="tall" heading={s.headline} intro={s.summary} image={s.image} position={s.imagePosition}
         crumbs={[{ name: d.nav.solutions, path: '/insurance-solutions' }, { name: s.name, path: `/insurance-solutions/${slug}` }]}>
         <ButtonLink href="#inquiry" tone="accent">{d.cta.discuss}</ButtonLink>
+        {s.branches.map((b) => <TextLink key={b.id} href={`#${b.id}`} className="text-lg">{b.name}</TextLink>)}
       </PageHeader>
 
       <SectionNav label={d.sector.onThisPage} items={contents} />
@@ -74,6 +77,10 @@ export default async function SectorPage({ params }: Props) {
         <p className="wrap"><span className="block max-w-[44ch] text-[clamp(1.5rem,1.1rem+1.7vw,2.625rem)] font-medium leading-[1.24] tracking-[-0.015em]">{s.intro}</span></p>
       </section>
 
+      {split ? (
+        <div className="mt-[clamp(4.5rem,3rem+6vw,8.5rem)]">{s.branches.map((b) => <SectorBranch key={b.id} branch={b} d={d.sector} />)}</div>
+      ) : (
+        <>
       <section id="covers" className="band">
         <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} /></div>
       </section>
@@ -95,6 +102,8 @@ export default async function SectorPage({ params }: Props) {
           </ul>
         </div>
       </FilmBand>
+        </>
+      )}
 
       <section id="considerations" className="band">
         <div className="wrap">

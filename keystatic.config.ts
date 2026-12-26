@@ -80,6 +80,27 @@ export function contentFor<L extends string>(locale: L) {
             { label: 'Indicative limits' },
           ),
           support: textItems('Supporting information'),
+          branches: fields.array(
+            fields.object({
+              id: required('ID', 'Used in links, for example renewable-energy'),
+              name: required('Name'),
+              text: long('Introduction'),
+              image: short('Picture', 'Path in the public folder'),
+              covers: textItems('What it covers'),
+              audiences: lines('Who it is for'),
+              risks: lines('Risks to think about'),
+              notes: textItems('Good to know'),
+              limits: fields.array(fields.object({ label: required('Cover'), value: required('Range') }), {
+                label: 'Indicative limits',
+                itemLabel: (p) => p.fields.label.value,
+              }),
+            }),
+            {
+              label: 'Branches',
+              description: 'Splits a sector in two or more, such as Oil & Gas and Renewable Energy. Covers, risks and limits are then entered here',
+              itemLabel: (p) => p.fields.name.value,
+            },
+          ),
           faqs,
           inquiryFields: fields.array(
             fields.object({

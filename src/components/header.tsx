@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/i18n';
 import { usePath } from '@/lib/use-path';
 
-type NavSector = { href: string; name: string; summary: string };
+type NavSector = { href: string; name: string; summary: string; branches: readonly NavItem[] };
 type NavItem = { href: string; label: string };
 
 type Props = {
@@ -86,6 +86,8 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
   return (
     <header
       ref={header}
+      // Links to a section of the page you are on do not change the path, so close on the click itself.
+      onClick={(e) => { if ((e.target as Element).closest('a')) { clearTimeout(timer.current); setMega(false); setMobile(false); } }}
       onBlur={(e) => { if (!header.current?.contains(e.relatedTarget as Node)) setMega(false); }}
       style={{ viewTransitionName: 'site-header' }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-300 ${light ? 'bg-white text-ink shadow-[0_1px_0_var(--color-mist)]' : 'on-dark text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-44 before:bg-linear-to-b before:from-midnight/90 before:via-midnight/65 before:via-40% before:to-transparent'}`}
@@ -119,6 +121,11 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
                           <span className="block text-[1.0625rem] font-semibold leading-snug transition-colors group-hover:text-blue group-aria-[current=page]:text-blue">{s.name}</span>
                           <span className="mt-1.5 block text-sm leading-relaxed text-slate">{s.summary}</span>
                         </Link>
+                        {s.branches.length > 0 && (
+                          <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5">
+                            {s.branches.map((b) => <li key={b.href}><TextNav href={b.href}>{b.label}</TextNav></li>)}
+                          </ul>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -151,7 +158,9 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
                 </summary>
                 <ul className="pb-4 text-base font-medium">
                   <li><Link href={solutions} className="flex min-h-11 items-center text-blue">{d.nav.allSolutions}</Link></li>
-                  {sectors.map((s) => <li key={s.href}><Link href={s.href} aria-current={isActive(s.href) ? 'page' : undefined} className="flex min-h-11 items-center aria-[current=page]:text-blue">{s.name}</Link></li>)}
+                  {sectors.map((s) => <li key={s.href}><Link href={s.href} aria-current={isActive(s.href) ? 'page' : undefined} className="flex min-h-11 items-center aria-[current=page]:text-blue">{s.name}</Link>
+                    {s.branches.length > 0 && <ul className="border-s-2 border-mist ps-4 font-normal">{s.branches.map((b) => <li key={b.href}><Link href={b.href} className="flex min-h-11 items-center">{b.label}</Link></li>)}</ul>}
+                  </li>)}
                 </ul>
               </details>
             </li>

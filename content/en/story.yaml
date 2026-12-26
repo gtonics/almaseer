@@ -18,7 +18,7 @@ doors:
       - We work with your brokers and reinsurers
     action: For international businesses
     path: /international-businesses
-    image: /images/sectors/personal-accident-travel/image.jpg
+    image: /images/pages/insurance-solutions/image.jpg
 journeyHeading: One project, insured from ship to switch-on
 journeyBody: 'An example: one gas turbine on its way to a power plant in Iraq.'
 stages:
