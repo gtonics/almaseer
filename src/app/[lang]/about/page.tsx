@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
-import { HistoryPanels } from '@/components/history-panels';
+import { HistoryTimeline } from '@/components/history-timeline';
 import { MarketMap } from '@/components/live/market-map';
 import { PageHeader } from '@/components/page-header';
 import { Prose, SplitSection, TextLink } from '@/components/ui';
@@ -30,7 +30,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
 
       {overview && <SplitSection large id="overview" heading={overview.heading}><Prose text={overview.body} className="text-lead text-slate" /></SplitSection>}
 
-      {history && <HistoryPanels heading={history.heading} items={history.items} />}
+      {history && <HistoryTimeline heading={history.heading} items={history.items} />}
 
       {message && (
         <section id="message" className="on-dark band bg-blue text-white">
