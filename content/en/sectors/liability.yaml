@@ -160,6 +160,7 @@ inquiryFields:
     type: text
     options: []
 documents:
+  - key-facts-car-ear
   - key-facts-liability
 related:
   - construction

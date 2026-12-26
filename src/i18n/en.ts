@@ -84,6 +84,7 @@ export const en = {
     heading: 'Key facts',
     text: 'The information and technical details you need to know about your insurance.',
     suffix: 'key facts',
+    download: 'Download PDF',
     contents: 'In this document',
     see: 'See the full page:',
   },

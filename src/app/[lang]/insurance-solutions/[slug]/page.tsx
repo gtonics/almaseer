@@ -49,7 +49,10 @@ export default async function SectorPage({ params }: Props) {
   const [all, documents, company] = await Promise.all([getSectors(lang), getDocuments(lang), getCompany(lang)]);
   const d = t(lang);
   const to = (p: string) => localePath(lang, p);
-  const docs = documents.filter((x) => s.documents.includes(x.slug));
+  const mine = documents.filter((x) => s.documents.includes(x.slug));
+  const inKeyFacts = (x: { category: string }) => s.keyFacts.length > 0 && x.category === 'key-facts';
+  const factDocs = mine.filter(inKeyFacts);
+  const docs = mine.filter((x) => !inKeyFacts(x));
   const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
   const split = s.branches.length > 0;
@@ -127,7 +130,7 @@ export default async function SectorPage({ params }: Props) {
         </section>
       )}
 
-      {s.keyFacts.length > 0 && <KeyFactsIndex locale={lang} sector={slug} only={s.keyFacts} />}
+      {s.keyFacts.length > 0 && <KeyFactsIndex locale={lang} sector={slug} only={s.keyFacts} documents={factDocs} />}
 
       <SplitSection id="questions" heading={d.sector.faqs}><FaqList faqs={s.faqs} /></SplitSection>
       {docs.length > 0 && <SplitSection id="documents" heading={d.sector.documents} className="!pt-0"><DocumentList documents={docs} d={d.documents} /></SplitSection>}
