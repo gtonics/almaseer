@@ -132,3 +132,15 @@ summary::-webkit-details-marker { display: none; }
 @media print {
   header nav, footer, form, iframe { display: none; }
 }
+
+/* Slider for the size of a loss. The track fills up to the thumb. */
+.loss-range {
+  appearance: none;
+  height: 2.75rem;
+  background: linear-gradient(var(--color-lime), var(--color-lime)) 0 50% / var(--at) 0.375rem no-repeat, linear-gradient(var(--color-steel), var(--color-steel)) 0 50% / 100% 0.125rem no-repeat;
+  cursor: grab;
+  &:active { cursor: grabbing; }
+  &::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 2.25rem; border: 0; border-radius: 0; background: var(--color-white); }
+  &::-moz-range-thumb { width: 1.75rem; height: 2.25rem; border: 0; border-radius: 0; background: var(--color-white); }
+}
+[dir='rtl'] .loss-range { background-position: 100% 50%; }

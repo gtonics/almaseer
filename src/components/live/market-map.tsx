@@ -16,7 +16,7 @@ const columns = Math.max(...land.map((r) => r.length));
 const place = (lon: number, lat: number) => [(lon - landOrigin.lon) / landOrigin.step / (columns - 1), (landOrigin.lat - lat) / landOrigin.step / (land.length - 1)];
 
 /** Baghdad and the reinsurance centres Al Maseer works with. Risk travels out along each route and capacity returns. */
-export function MarketMap({ label, strong }: { label: string; strong: boolean }) {
+export function MarketMap({ label, strong, className = 'max-w-xl' }: { label: string; strong: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const emphasis = useRef(strong);
   useEffect(() => { emphasis.current = strong; }, [strong]);
@@ -98,5 +98,5 @@ export function MarketMap({ label, strong }: { label: string; strong: boolean })
     return () => { cancel(); remove(); };
   }, []);
 
-  return <canvas ref={ref} role="img" aria-label={label} className="aspect-[2/1] w-full max-w-xl font-sans" />;
+  return <canvas ref={ref} role="img" aria-label={label} className={`block aspect-[2/1] w-full font-sans ${className}`} />;
 }

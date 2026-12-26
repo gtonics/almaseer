@@ -100,7 +100,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
             ))}
             <TextLink href={localePath(lang, '/key-facts')} className="inline-block text-lg">{d.cta.keyFacts}</TextLink>
           </div>
-          <div className="lg:col-span-6 [&>canvas]:max-w-none"><MarketMap label={d.map.label} strong /></div>
+          <div className="lg:col-span-6"><MarketMap label={d.map.label} strong className="max-w-none" /></div>
         </div>
       </section>
 

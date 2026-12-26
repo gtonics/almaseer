@@ -60,9 +60,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         stages={story.stages.map((s) => ({ ...s, href: sectorPath(s.sector), film: filmFor(s.image) }))} />
 
       {market.show && (
-        <MarketShare share={market.share ?? 0} heading={market.heading} text={market.text} source={market.source} d={d.market}>
-          <TextLink href={to('/key-facts')} className="text-lg">{d.cta.keyFacts}</TextLink>
-        </MarketShare>
+        <MarketShare share={market.share ?? 0} heading={market.heading} text={market.text} source={market.source} d={d.market} />
       )}
 
       {solutions && (
@@ -76,7 +74,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           <div className="wrap">
             <h2 className="max-w-[16ch] text-title">{expertise.heading}</h2>
             <p className="mb-14 mt-6 max-w-[50ch] text-lead text-steel lg:mb-18">{expertise.body}</p>
-            <CoverLayers mapLabel={d.map.label} layers={layers.items} label={expertise.heading} />
+            <CoverLayers mapLabel={d.map.label} layers={layers.items} d={d.layers} />
             <TextLink href={to('/international-businesses')} className="mt-12 inline-block text-lg">{d.cta.international}</TextLink>
           </div>
         </section>

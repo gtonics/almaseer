@@ -47,7 +47,7 @@ sections:
   - id: layers
     heading: From local policy to global capacity
     body: >-
-      Select a layer to see what it does. The structure of your own programme will
+      Make the loss bigger and see which layer responds. The structure of your own programme will
       depend on the risk, the contract and available capacity.
     items:
       - title: Reinsurance

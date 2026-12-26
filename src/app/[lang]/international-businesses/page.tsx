@@ -59,10 +59,10 @@ export default async function InternationalBusinesses({ params }: PageProps<'/[l
         <section id="layers" className="on-dark relative isolate overflow-clip band bg-midnight text-white">
           <LiveField />
           <div className="wrap">
-            <div className="mb-14 grid items-end gap-x-12 gap-y-5 lg:grid-cols-12">
-              <h2 className="text-title lg:col-span-7">{layers.heading}</h2><p className="text-lead text-steel lg:col-span-5">{layers.body}</p>
+            <div className="mb-14 grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
+              <h2 className="text-title lg:col-span-6">{layers.heading}</h2><p className="text-lead text-steel lg:col-span-6">{layers.body}</p>
             </div>
-            <CoverLayers mapLabel={d.map.label} layers={layers.items} label={layers.heading} />
+            <CoverLayers mapLabel={d.map.label} layers={layers.items} d={d.layers} />
           </div>
         </section>
       )}

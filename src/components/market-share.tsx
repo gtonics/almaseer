@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { baghdad, firstRowShifted, iraq } from './live/iraq';
+import { LiveField } from './live/live-field';
 import { motionOn } from './live/motion';
 import type { Dictionary } from '@/i18n';
 
@@ -10,7 +11,7 @@ const ROW = STEP * 0.866;
 const DURATION = 1800;
 
 /** The whole market as a dot map of Iraq, with this company's share lit outward from Baghdad. */
-export function MarketShare({ share, heading, text, source, d, children }: { share: number; heading: string; text: string; source: string; d: Dictionary['market']; children?: ReactNode }) {
+export function MarketShare({ share, heading, text, source, d }: { share: number; heading: string; text: string; source: string; d: Dictionary['market'] }) {
   const ref = useRef<HTMLElement>(null);
   // Starts complete, so the figure is right before scripts load and wherever motion is off.
   const [progress, setProgress] = useState(1);
@@ -54,29 +55,29 @@ export function MarketShare({ share, heading, text, source, d, children }: { sha
   const format = (n: number) => `${n.toFixed(2)}%`;
 
   return (
-    <section ref={ref} id="market-share" className="overflow-clip bg-lime text-midnight [&_:focus-visible]:outline-midnight">
-      <div className="wrap grid gap-x-12 gap-y-14 py-16 md:py-24 lg:grid-cols-12 lg:items-end">
-        <h2 className="lg:col-span-12">
-          <span className="sr-only">{format(share)} </span>
-          <span aria-hidden="true" className="-ms-[0.05em] block whitespace-nowrap text-[min(27.5vw,27rem)] leading-[0.8] tracking-[-0.06em] tabular-nums">{format(share)}</span>
-          <span className="mt-[0.7em] block text-title">{heading}</span>
-        </h2>
+    <section ref={ref} id="market-share" className="on-dark band relative isolate overflow-clip bg-midnight text-white">
+      <LiveField />
+      <div className="wrap grid items-center gap-x-12 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="max-w-[44ch] text-lead">{text}</p>
-          <p className="mt-6 max-w-[60ch]">{source}</p>
-          <div className="mt-8">{children}</div>
+          <h2>
+            <span className="sr-only">{format(share)} </span>
+            <span aria-hidden="true" className="block text-[clamp(4.5rem,2.5rem+9vw,10rem)] leading-[0.92] tracking-[-0.045em] tabular-nums">{format(share * progress)}</span>
+            <span className="mt-4 block text-title">{heading}</span>
+          </h2>
+          <p className="mt-7 max-w-[52ch] text-lead text-steel">{text}</p>
+          <p className="mt-8 text-sm text-steel">{source}</p>
         </div>
-        <figure className="grid items-end gap-x-8 gap-y-7 sm:grid-cols-[1fr_12rem] lg:col-span-6">
-          <svg viewBox={`-6 -6 ${width + 12} ${height + 12}`} role="img" aria-label={`${d.label} ${format(share)}.`} className="block w-full max-w-md">
-            {dots.map((p, i) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r={i < shown ? 4.4 : 2.5} className={`transition-[fill,r] duration-300 ${i < shown ? 'fill-midnight' : 'fill-midnight/32'}`} />)}
-            <circle cx={centre.x} cy={centre.y} r="8" fill="none" strokeWidth="0.8" className="ping-slow stroke-midnight opacity-0" />
+        <figure className="lg:col-span-5 lg:col-start-8">
+          <svg viewBox={`-6 -6 ${width + 12} ${height + 12}`} role="img" aria-label={`${d.label} ${format(share)}.`} className="mx-auto block w-full max-w-md lg:max-w-none">
+            {dots.map((p, i) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r={i < shown ? 3.9 : 2.6} className={`transition-[fill,r] duration-300 ${i < shown ? 'fill-lime' : 'fill-steel/45'}`} />)}
+            <circle cx={centre.x} cy={centre.y} r="8" fill="none" strokeWidth="0.8" className="ping-slow stroke-lime opacity-0" />
           </svg>
-          <figcaption>
-            <ul className="space-y-1.5 font-semibold">
-              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3.5 shrink-0 rounded-full bg-midnight" />{d.ours} {format(share)}</li>
-              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="mx-0.5 size-2.5 shrink-0 rounded-full bg-midnight/40" />{d.rest} {format(100 - share)}</li>
+          <figcaption className="mt-7">
+            <ul className="flex flex-wrap gap-x-7 gap-y-2 font-medium">
+              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-full bg-lime" />{d.ours} {format(share)}</li>
+              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-full bg-steel/60" />{d.rest} {format(100 - share)}</li>
             </ul>
-            <p className="mt-3 text-base">{d.note}</p>
+            <p className="mt-3 max-w-[48ch] text-sm text-steel">{d.note}</p>
           </figcaption>
         </figure>
       </div>

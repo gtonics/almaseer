@@ -195,6 +195,17 @@ export const en = {
     label: 'Dot map of Iraq standing for the whole insurance market. Al Maseer’s share is highlighted:',
     fact: 'Market share',
   },
+  layers: {
+    question: 'How large is the loss?',
+    small: 'Small',
+    large: 'Very large',
+    states: [
+      'You carry this loss yourself, within your deductible.',
+      'Your primary policy responds, with reinsurers behind it.',
+      'The primary limit is used up, so excess cover responds.',
+    ],
+    note: 'An illustration. The sizes are not to scale.',
+  },
   map: { label: 'Map: Baghdad, with routes to reinsurance markets in London, Dubai and Singapore' },
   consent: { text: 'We would like to use Google Analytics cookies to see how this website is used.', accept: 'Allow', decline: 'Decline' },
 };
