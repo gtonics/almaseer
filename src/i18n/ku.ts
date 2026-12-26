@@ -6,7 +6,7 @@ export const ku: Translation = {
     skip: 'بڕۆ بۆ ناوەڕۆکی سەرەکی',
     nav: {
       label: 'پێڕستی سەرەکی', home: 'سەرەتا', about: 'دەربارە', solutions: 'چارەسەرەکانی بیمە', iraqi: 'کۆمپانیا عێراقییەکان', international: 'کۆمپانیا نێودەوڵەتییەکان',
-      keyFacts: 'زانیاریی سەرەکی', services: 'خزمەتگوزارییەکان', governance: 'حوکمڕانیی کۆمپانیا', governanceShort: 'حوکمڕانی', contact: 'پەیوەندی', claims: 'داواکارییەکانی قەرەبوو',
+      keyFacts: 'زانیاریی سەرەکی', services: 'خزمەتگوزاری', governance: 'حوکمڕانیی کۆمپانیا', governanceShort: 'حوکمڕانی', contact: 'پەیوەندی', claims: 'قەرەبوو',
       faqs: 'پرسیارە باوەکان', legal: 'یاسایی و ڕێکخستن', open: 'پێڕست بکەرەوە', close: 'پێڕست دابخە', allSolutions: 'هەموو چارەسەرەکانی بیمە', findTeam: 'تیمی گونجاو بدۆزەرەوە',
       language: 'زمان', english: 'لاپەڕەکانی ناوەوە لە ئێستادا تەنها بە زمانی ئینگلیزی بەردەستن.',
     },

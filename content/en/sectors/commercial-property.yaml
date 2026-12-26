@@ -70,9 +70,12 @@ support:
 - title: Property you do not own
   text: Where you are contractually obliged to insure, Almaseer Insurance includes a clause on ownership
     and claims handling to avoid disputes over settlement.
-- title: Claims
-  text: Almaseer Insurance handles small and large property losses, directly and alongside international
-    loss adjusters.
+claims:
+  items:
+  - title: Property losses
+    text: >-
+      Almaseer Insurance handles small and large property losses, directly and alongside international loss adjusters.
+  adjusters: true
 branches: []
 keyFacts:
 - commercial-property

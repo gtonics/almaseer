@@ -84,6 +84,15 @@ support:
 - title: Main exclusions
   text: These include cosmetic surgery, undeclared pre-existing conditions, unattended property, and active
     participation in war. Your quotation includes a specimen wording with the exclusions that apply.
+claims:
+  items:
+  - title: Handled in Baghdad
+    text: >-
+      Most local accident and travel claims can be dealt with in house.
+  - title: Report travel losses quickly
+    text: >-
+      Lost property, money, passports and cards must be reported within 24 hours to be covered.
+  adjusters: true
 branches: []
 keyFacts:
 - personal-accident

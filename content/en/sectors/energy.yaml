@@ -37,6 +37,12 @@ limits:
   show: false
   rows: []
 support: []
+claims:
+  items:
+  - title: Experience with energy claims
+    text: >-
+      The Almaseer Insurance team has handled large energy claims, and works with major international loss adjusters in Iraq.
+  adjusters: true
 branches:
 - id: oil-and-gas
   name: Oil & Gas

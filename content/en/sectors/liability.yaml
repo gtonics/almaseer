@@ -89,9 +89,12 @@ support:
     LSW244, amended by endorsement for risks in Iraq.
 - title: Policy period
   text: Cover can run for less than a year, or over several years for projects and draw-down contracts.
-- title: Large-loss experience
-  text: The team has handled large liability claims in sectors from energy to pharmaceuticals and works
-    with the major international loss adjusters active in the region.
+claims:
+  items:
+  - title: Large-loss experience
+    text: >-
+      The team has handled large liability claims in sectors from energy to pharmaceuticals and works with the major international loss adjusters active in the region.
+  adjusters: true
 branches: []
 keyFacts:
 - liability

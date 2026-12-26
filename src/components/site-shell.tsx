@@ -55,12 +55,13 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
           before={[{ href: to('/'), label: d.nav.home }, { href: to('/about'), label: d.nav.about }]}
           after={[
             { href: to('/services'), label: d.nav.services },
+            { href: to('/claims'), label: d.nav.claims },
             { href: to('/iraqi-businesses'), label: d.nav.iraqi },
             { href: to('/international-businesses'), label: d.nav.international },
             { href: to('/corporate-governance'), label: d.nav.governanceShort },
             { href: to('/key-facts'), label: d.nav.keyFacts },
           ]}
-          secondary={[{ href: to('/claims'), label: d.nav.claims }, { href: to('/faqs'), label: d.nav.faqs }]}
+          secondary={[{ href: to('/faqs'), label: d.nav.faqs }]}
           sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, branches: s.branches.map((b) => ({ href: to(`/insurance-solutions/${s.slug}#${b.id}`), label: b.name })) }))}
         />
         <main id="main" tabIndex={-1} className="outline-none">

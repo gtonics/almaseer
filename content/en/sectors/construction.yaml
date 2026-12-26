@@ -81,6 +81,12 @@ support:
 - title: Erection all risks
   text: Used when installing machinery and equipment. Made in factories and assembled on site, mostly
     in metal, with testing and a high concentration of value.
+claims:
+  items:
+  - title: Construction losses
+    text: >-
+      Almaseer Insurance’s senior team and advisers have handled complex construction losses from both the direct and the reinsurance side.
+  adjusters: true
 branches: []
 keyFacts:
 - construction

@@ -77,13 +77,16 @@ limits:
   - label: Motor medical expenses
     value: USD 500 as standard, up to USD 10,000 per person
 support:
-- title: In-house motor claims
-  text: Almaseer Insurance’s motor engineer and claims team work with main dealers and independent repairers
-    across Iraq, including qualified repairers of armoured vehicles.
 - title: Repairs
   text: Repairs come with a 12-month guarantee and a damage report with before and after photographs.
 - title: Simple fleet administration
   text: Vehicles are added or removed by periodic declaration, with no need to keep updating driver details.
+claims:
+  items:
+  - title: Motor
+    text: >-
+      Almaseer Insurance’s motor engineer and claims team work with main dealers and independent repairers across Iraq, including qualified repairers of armoured vehicles.
+  adjusters: true
 branches: []
 keyFacts:
 - motor-fleet

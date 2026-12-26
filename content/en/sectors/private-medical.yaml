@@ -69,13 +69,19 @@ limits:
   - label: Global plan, per person
     value: USD 1m to USD 3m
 support:
-- title: Claims help in three languages
-  text: Almaseer Insurance’s claims assistance unit in Baghdad works in Arabic, English and Kurdish, and
-    includes an in-house medical practitioner.
 - title: Iraq-only plans
   text: These can include treatment in Turkey through the Acıbadem hospital group.
 - title: Larger groups
   text: Companies with more than 200 employees can discuss customised cover and limits.
+claims:
+  items:
+  - title: Help in three languages
+    text: >-
+      Almaseer Insurance’s claims assistance unit in Baghdad works in Arabic, English and Kurdish, and includes an in-house medical practitioner.
+  - title: How claims are paid
+    text: >-
+      By bank payment, by cheque, or for Iraqi nationals through a certified cash transfer agency. Where a provider bills Almaseer Insurance directly, it settles the bill, less any co-payment.
+  adjusters: false
 branches: []
 keyFacts:
 - private-medical

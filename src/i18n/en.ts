@@ -72,6 +72,8 @@ export const en = {
     limits: 'Indicative limits',
     limitsNote:
       'Examples of limits Almaseer Insurance has been able to provide. They are not an offer. Availability depends on underwriting and reinsurance capacity at the time.',
+    claims: 'Claims',
+    reduceClaim: 'What can reduce a claim',
     support: 'Good to know',
     information: 'What to have ready',
     informationIntro: 'The more of this you can share at the start, the sooner Almaseer Insurance can respond. Send what you have.',

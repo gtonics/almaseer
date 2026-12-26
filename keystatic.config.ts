@@ -80,6 +80,13 @@ export function contentFor<L extends string>(locale: L) {
             { label: 'Indicative limits' },
           ),
           support: textItems('Supporting information'),
+          claims: fields.object(
+            {
+              items: textItems('How claims for this cover are handled'),
+              adjusters: fields.checkbox({ label: 'Mention independent loss adjusters', defaultValue: true }),
+            },
+            { label: 'Claims', description: 'The rest of this section is shared by all sectors. Edit it under Pages, Claims' },
+          ),
           branches: fields.array(
             fields.object({
               id: required('ID', 'Used in links, for example renewable-energy'),

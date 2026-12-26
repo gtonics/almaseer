@@ -78,7 +78,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
   const light = solid || mega || mobile;
   const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));
   const item = (href: string) =>
-    `relative flex h-full items-center whitespace-nowrap px-2.5 rtl:px-2 text-[0.9375rem] font-medium after:absolute after:inset-x-2.5 rtl:after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
+    `relative flex h-full items-center whitespace-nowrap px-2 text-[0.9375rem] font-medium after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
   const link = (n: NavItem) => (
     <li key={n.href} className="h-full">
       <Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className={item(n.href)}>{n.label}</Link>

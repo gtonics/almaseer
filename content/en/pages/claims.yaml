@@ -20,10 +20,35 @@ sections:
       USD 500 normally needs no pre-approval.
   - title: Accident, travel, smaller property and liability
     text: Most local losses can be dealt with in house.
+- id: cover
+  heading: Make sure the cover is right before a loss
+  body: Insurance transfers a risk, such as fire, from your company to an insurer, subject to the policy’s
+    terms, conditions and exceptions. If the cover does not match the risk, a claim can be withheld or reduced.
+  items:
+  - title: Non-disclosure
+    text: You did not tell the insurer something important about the risk.
+  - title: Average
+    text: You insured for less than the full value, so the payment is reduced in proportion.
+  - title: Indemnity
+    text: The policy pays for the loss you suffered, and not more than that.
+- id: solutions
+  heading: If you need to claim
+  body: Tell Almaseer Insurance as soon as you can after a loss. You do not need every detail to start.
+  items:
+  - title: Large or complex losses
+    text: Almaseer Insurance and its reinsurers nominate independent loss adjusters. They work with you to
+      calculate the loss in line with the policy terms and conditions.
+  - title: Get the cover right first
+    text: If the cover does not match the risk, or something important was not disclosed, a claim can be
+      withheld or reduced.
 - id: complex
   heading: Large and complex losses
   body: 'Almaseer Insurance’s senior team and advisers have handled complex losses from both the direct
     and the reinsurance side, across property, business interruption, construction and marine.
+
+
+    For these losses Almaseer Insurance and its reinsurers nominate independent loss adjusters, who work
+    with you to calculate the loss in line with the policy terms and conditions.
 
 
     For international programmes we understand how claims cut-through and settlement clauses work in practice.

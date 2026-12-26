@@ -53,6 +53,9 @@ support:
 - title: Industry-wide solutions
   text: If an industry can buy a solution together, it can become affordable for everyone in it. Almaseer
     Insurance looks for those opportunities as well as individual policies.
+claims:
+  items: []
+  adjusters: true
 branches: []
 keyFacts: []
 faqs:
