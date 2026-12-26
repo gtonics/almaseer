@@ -4,17 +4,23 @@ import { useEffect, useRef } from 'react';
 import { addLive, whenIdle } from './engine';
 import { land, landOrigin } from './land';
 
-type City = { lon: number; lat: number; side: 'left' | 'right' };
+/** `drop` moves a name down, clear of the routes. */
+type City = { lon: number; lat: number; side: 'left' | 'right'; drop?: number };
 
 /** The names come from src/i18n, in this order: Baghdad, London, Dubai, Singapore. */
 const home: City = { lon: 44.4, lat: 33.3, side: 'left' };
 const markets: City[] = [
-  { lon: -0.1, lat: 51.5, side: 'right' },
-  { lon: 55.3, lat: 25.2, side: 'right' },
+  { lon: -0.1, lat: 51.5, side: 'left' },
+  { lon: 55.3, lat: 25.2, side: 'right', drop: 8 },
   { lon: 103.8, lat: 1.4, side: 'left' },
 ];
-const columns = Math.max(...land.map((r) => r.length));
-const place = (lon: number, lat: number) => [(lon - landOrigin.lon) / landOrigin.step / (columns - 1), (landOrigin.lat - lat) / landOrigin.step / (land.length - 1)];
+/** Position as a share of the canvas, which shows 160 degrees across and 97 down. */
+const place = (lon: number, lat: number) => [0.52 + (lon - 50) / 160, 0.5 - (lat - 27) / 97];
+/** How clearly land shows: full around the routes, then fading to nothing before any edge of the canvas. */
+const clarity = (lon: number, lat: number) => {
+  const a = 1 - Math.min(1, Math.max(0, (Math.hypot((lon - 50) / 78, (lat - 28) / 47) - 0.42) / 0.58));
+  return a * a * (3 - 2 * a);
+};
 
 /** Baghdad and the reinsurance centres Almaseer Insurance works with. Risk travels out along each route and capacity returns. */
 export function MarketMap({ label, strong, cities, className = 'max-w-xl' }: { label: string; strong: boolean; cities: readonly string[]; className?: string }) {
@@ -32,21 +38,22 @@ export function MarketMap({ label, strong, cities, className = 'max-w-xl' }: { l
     const base = document.createElement('canvas');
     const paint = (c: CanvasRenderingContext2D, w: number, h: number, t: number, scale: number) => {
       level += ((emphasis.current ? 1 : 0) - level) * 0.12;
-      const pad = 10 * scale;
-      const at = (lon: number, lat: number) => { const [x, y] = place(lon, lat); return [pad + x * (w - pad * 2), pad + y * (h - pad * 2)]; };
+      const at = (lon: number, lat: number) => { const [x, y] = place(lon, lat); return [x * w, y * h]; };
       if (base.width !== w || base.height !== h) {
         base.width = w;
         base.height = h;
         const dots = base.getContext('2d')!;
-        dots.fillStyle = 'rgba(169,187,207,0.42)';
+        const radius = 1.35 * scale * Math.min(1.1, Math.max(0.6, w / scale / 760));
         land.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === '#') {
-          const [x, y] = at(landOrigin.lon + i * landOrigin.step, landOrigin.lat - j * landOrigin.step);
-          dots.fillRect(x - 0.8 * scale, y - 0.8 * scale, 1.6 * scale, 1.6 * scale);
+          const lon = landOrigin.lon + (i + (j % 2) / 2) * landOrigin.step, lat = landOrigin.lat - j * landOrigin.step;
+          const [x, y] = at(lon, lat);
+          dots.fillStyle = `rgba(169,187,207,${0.62 * clarity(lon, lat)})`;
+          dots.beginPath(); dots.arc(x, y, radius, 0, 7); dots.fill();
         } });
       }
       c.drawImage(base, 0, 0);
       const [bx, by] = at(home.lon, home.lat);
-      c.font = `600 ${13 * scale}px ${family}`;
+      c.font = `600 ${(w / scale > 480 ? 16 : 13) * scale}px ${family}`;
       c.textBaseline = 'middle';
       markets.forEach((m, k) => {
         const [mx, my] = at(m.lon, m.lat);
@@ -81,7 +88,7 @@ export function MarketMap({ label, strong, cities, className = 'max-w-xl' }: { l
         c.fillStyle = '#fff';
         c.textAlign = m.side === 'left' ? 'right' : 'left';
         c.shadowColor = '#071a33'; c.shadowBlur = 5 * scale;
-        c.fillText(names.current[k], x + (m.side === 'left' ? -11 : 11) * scale, y + (k ? 0 : 2 * scale));
+        c.fillText(names.current[k], x + (m.side === 'left' ? -11 : 11) * scale, y + (m.drop ?? 0) * scale);
         c.shadowBlur = 0;
       });
       return true;
@@ -100,5 +107,5 @@ export function MarketMap({ label, strong, cities, className = 'max-w-xl' }: { l
     return () => { cancel(); remove(); };
   }, []);
 
-  return <canvas ref={ref} role="img" aria-label={label} className={`block aspect-[2/1] w-full font-sans ${className}`} />;
+  return <canvas ref={ref} role="img" aria-label={label} className={`block aspect-[8/5] w-full font-sans ${className}`} />;
 }
