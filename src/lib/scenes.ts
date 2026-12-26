@@ -10,6 +10,12 @@ import type { FilmName } from '@/components/live/films';
  * picture. The new picture is shown on its own.
  */
 const stills: Record<string, FilmName> = {
+  'b0d23f77ccf1399d91073af2ba4b5d5d4e21c025': 'contractWorks',
+  '099938b77ec839cd8612e7f49bdae131c3cc3376': 'steelErection',
+  'de8bd979a2662bdc18d3a045d5fe36f4126239c1': 'roadsideSite',
+  '2c47e5d72063a2a7e4a0c807a3611eff7bd0ebcd': 'plant',
+  'e0d1b8c893bf19d6b7fe1a7936cf6faddbb3ecbb': 'completion',
+  '292270fddda3a808050e8db6b44ded8edaafb9d0': 'commissioning',
   'b18c55d2f6251c4bf661769bcd41c06ee4a45950': 'refinery',
   'b6985eb088071cacfad91db7ad007b3116193c46': 'cranes',
   'f8405230f98e66c3d76fdb141642388a46925477': 'yard',

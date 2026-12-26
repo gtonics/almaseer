@@ -32,11 +32,17 @@ export const films = {
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-/** Photographs of Iraq in high resolution, also from Pexels. There is no film of these scenes, so they drift slowly instead. */
+/** Photographs in high resolution, also from Pexels. They drift slowly instead of playing. */
 export const photos = {
   centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
   flare: { id: 13247379, still: 'pexels-photo-13247379' },
   baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
+  contractWorks: { id: 41195807, still: 'pexels-photo-41195807' },
+  steelErection: { id: 29274538, still: 'pexels-photo-29274538' },
+  roadsideSite: { id: 29197533, still: 'pexels-photo-29197533' },
+  plant: { id: 25559745, still: 'pexels-photo-25559745' },
+  completion: { id: 15532135, still: 'pexels-photo-15532135' },
+  commissioning: { id: 20065002, still: 'pexels-photo-20065002' },
 } as const;
 
 export type MovingName = keyof typeof films;

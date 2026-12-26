@@ -64,7 +64,16 @@ export function contentFor<L extends string>(locale: L) {
           headline: required('Page heading'),
           intro: long('Introduction'),
           audienceLead: long('Who it is for'),
-          covers: textItems('What the solution covers'),
+          audienceImage: short('Who it is for: picture', 'Path in the public folder. With a picture, the section uses the new design'),
+          covers: fields.array(
+            fields.object({
+              title: required('Title'),
+              text: long('Text'),
+              extension: fields.checkbox({ label: 'Extension', description: 'Listed apart from the main covers', defaultValue: false }),
+              image: short('Picture', 'Path in the public folder. When every cover has one, the section uses the new design'),
+            }),
+            { label: 'What the solution covers', itemLabel: (p) => p.fields.title.value },
+          ),
           risks: lines('Relevant business risks'),
           considerations: textItems('Key considerations'),
           audiences: lines('Industries and businesses that may benefit'),

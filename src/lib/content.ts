@@ -32,7 +32,7 @@ export const getSectors = cache(async (l: Locale) => {
     .map(({ slug, entry }) => ({
       slug, ...entry, image: entry.image ?? '/images/sectors/energy/image.jpg',
       // A sector split into branches still answers searches for everything its branches hold.
-      covers: [...entry.covers, ...entry.branches.flatMap((b) => b.covers)],
+      covers: [...entry.covers, ...entry.branches.flatMap((b) => b.covers.map((c) => ({ ...c, extension: false, image: '' })))],
       audiences: [...entry.audiences, ...entry.branches.flatMap((b) => b.audiences)],
     }))
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));

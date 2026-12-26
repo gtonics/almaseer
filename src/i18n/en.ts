@@ -65,6 +65,9 @@ export const en = {
   sector: {
     who: 'Who it is for',
     covers: 'What it covers',
+    mainCovers: 'Main covers',
+    extensions: 'Extensions we can consider',
+    whoElse: 'Not on this list? We can still look at your project.',
     risks: 'Risks to think about',
     considerations: 'What to consider',
     limits: 'Indicative limits',
