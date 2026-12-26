@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
 import { MarketMap } from '@/components/live/market-map';
@@ -47,12 +48,25 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
 
       {message && (
         <section id="message" className="on-dark band bg-blue text-white">
-          <figure className="wrap">
-            <h2 className="text-lead font-semibold tracking-normal">{message.heading}</h2>
-            <blockquote className="mt-8 max-w-[34ch] text-[clamp(1.75rem,1.2rem+2.5vw,3.75rem)] font-[560] leading-[1.14] tracking-[-0.022em] [font-stretch:110%]"><Prose text={message.body} className="space-y-[0.7em]" /></blockquote>
-            {message.items.map((i) => (
-              <figcaption key={i.title} className="mt-10 text-lead"><span className="block font-semibold">{i.title}</span>{i.text}</figcaption>
-            ))}
+          <figure className="wrap grid items-center gap-x-14 gap-y-12 lg:grid-cols-12 xl:gap-x-20">
+            {message.image && (
+              <div className="relative aspect-3/4 w-full max-w-88 overflow-hidden bg-mist lg:col-span-4 lg:max-w-none">
+                <Image src={message.image} alt={message.items[0]?.title ?? ''} fill sizes="(min-width: 64rem) 28rem, 22rem" quality={80} className="object-cover object-top" />
+              </div>
+            )}
+            <div className={message.image ? 'lg:col-span-8' : 'lg:col-span-12'}>
+              <h2 className="text-lead font-semibold tracking-normal">{message.heading}</h2>
+              <blockquote className="mt-6 lg:mt-8">
+                {message.body.split(/\n\s*\n/).filter(Boolean).map((text, i) => (
+                  <p key={text.slice(0, 40)} className={i === 0
+                    ? 'max-w-[30ch] text-[clamp(1.625rem,1.15rem+1.9vw,2.875rem)] font-[560] leading-[1.16] tracking-[-0.02em] [font-stretch:110%]'
+                    : 'mt-7 max-w-[48ch] text-[clamp(1.1875rem,1.1rem+0.5vw,1.5rem)] leading-normal'}>{text}</p>
+                ))}
+              </blockquote>
+              {message.items.map((i) => (
+                <figcaption key={i.title} className="mt-9 border-s-[3px] border-lime ps-5 text-lead lg:mt-11"><span className="block font-semibold">{i.title}</span>{i.text}</figcaption>
+              ))}
+            </div>
           </figure>
         </section>
       )}

@@ -179,6 +179,7 @@ export function contentFor<L extends string>(locale: L) {
               id: fields.text({ label: 'Section ID', description: 'Used by the page layout. Do not change.' }),
               heading: short('Heading'),
               body: long('Text', 'Leave an empty line between paragraphs'),
+              image: short('Picture', 'Path in the public folder. Used by the Chairman’s message'),
               items: textItems('Items'),
             }),
             { label: 'Sections', itemLabel: (p) => p.fields.heading.value || p.fields.id.value },
