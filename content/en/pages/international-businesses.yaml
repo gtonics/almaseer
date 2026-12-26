@@ -1,114 +1,100 @@
 title: International Businesses
 heading: Admitted insurance in Iraq, aligned with your global programme
-intro: >-
-  Almaseer Insurance issues locally admitted policies for multinationals, investors and contractors, and
-  works directly with your risk managers, brokers and reinsurers.
+intro: Almaseer Insurance issues locally admitted policies for multinationals, investors and contractors,
+  and works directly with your risk managers, brokers and reinsurers.
 image: /images/pages/international-businesses/image.jpg
 seoTitle: Insurance for International Companies Operating in Iraq
-seoDescription: >-
-  Locally admitted insurance in Iraq for multinationals, investors and contractors: fronting,
-  DIC/DIL solutions, reinsurance and contract compliance.
+seoDescription: 'Locally admitted insurance in Iraq for multinationals, investors and contractors: fronting,
+  DIC/DIL solutions, reinsurance and contract compliance.'
 sections:
-  - id: problem
-    heading: Local compliance without losing control
-    body: >-
-      Arranging insurance for operations in Iraq is a complex process, and some companies are
-      tempted to avoid it. That leaves a gap between the global policy and what a local contract,
-      principal or authority will accept.
+- id: problem
+  heading: Local compliance without losing control
+  body: 'Arranging insurance for operations in Iraq is a complex process, and some companies are tempted
+    to avoid it. That leaves a gap between the global policy and what a local contract, principal or authority
+    will accept.
 
 
-      We close that gap. We issue the local policy, manage the local requirements, and keep your
-      global team and broker informed.
-    items: []
-  - id: services
-    heading: How we work with your programme
-    body: ''
-    items:
-      - title: Admitted local policies
-        text: Policies issued in Iraq by a licensed Iraqi insurer.
-      - title: Serviced and direct programmes
-        text: >-
-          We can front a programme where reinsurance is already placed, or arrange the reinsurance
-          ourselves.
-      - title: DIC and DIL solutions
-        text: >-
-          Local solutions for risks outside your global arrangement, including difference in
-          conditions and difference in limits.
-      - title: Captive participation
-        text: We are used to captives taking part in programmes and will discuss how yours could.
-      - title: Contract clauses
-        text: >-
-          Joint insured, indemnity to principal, waiver of subrogation and notice clauses, in forms
-          used with major oil operators.
-      - title: Claims on the ground
-        text: >-
-          We liaise with local entities, ministries and subcontractors, and work alongside
-          international loss adjusters.
-  - id: layers
-    heading: From local policy to global capacity
-    body: >-
-      Make the loss bigger and see which layer responds. The structure of your own programme will
-      depend on the risk, the contract and available capacity.
-    items:
-      - title: Reinsurance
-        text: >-
-          The international markets behind the policy. Almaseer Insurance keeps a share of the risk and places
-          the rest with reinsurers, with relationships in London, Dubai and Singapore.
-      - title: Excess cover
-        text: Sits above the primary policy and responds once its limit has been used up.
-      - title: Primary cover
-        text: >-
-          The policy that responds first to a loss. Issued in Iraq by Almaseer Insurance, in wording that is
-          legal for use here.
-      - title: Your deductible
-        text: The part of each loss you agree to carry yourself.
-  - id: regulatory
-    heading: What your team will want to know
-    body: ''
-    items:
-      - title: Regulator
-        text: The Iraqi Insurance Diwan, established under Law No. 10 of 2005.
-      - title: Reinsurance security
-        text: >-
-          We use recognised reinsurance markets, normally rated S&P A- or equivalent, or higher.
-          Contract security requirements are considered case by case.
-      - title: Compliance
-        text: >-
-          Sanctions, anti-money-laundering, anti-bribery and modern slavery policies are published
-          and available to download.
-      - title: Governance
-        text: >-
-          A three lines of defence model separates those who take risk, those who control it and
-          those who provide assurance.
-      - title: Premium currencies
-        text: Iraqi dinar, US dollar and euro.
-      - title: Timescales
-        text: Larger or more complex risks usually need at least 14 days.
-  - id: expertise
-    heading: Experience your risk managers will recognise
-    body: >-
-      Our internationally trained team has more than 100 years of experience between them. They have
-      worked with many of the world’s largest companies on their insurance and claims, and
-      understand the need for quick answers on claims, surveys and policy wording.
-    items: []
-  - id: note
-    heading: Our role
-    body: >-
-      Almaseer Insurance is an insurance company, not a tax consultant, legal adviser or insurance broker. We
-      give guidance in good faith, and you should verify it with your own advisers.
-    items: []
-  - id: cta
-    heading: Planning operations in Iraq?
-    body: >-
-      Tell us about the project, the principal and any programme already in place. We will reply with the information we need to respond.
-    items: []
-  - id: gap
-    heading: A simplified illustration. Your own programme will depend on the contract.
-    body: What a local contract, principal or authority will accept
-    items:
-      - title: Global policy alone
-        text: Your global policy
-      - title: A gap
-        text: What it leaves out in Iraq
-      - title: With a local policy
-        text: Local policy from Almaseer Insurance
+    Almaseer Insurance closes that gap. We issue the local policy, manage the local requirements, and
+    keep your global team and broker informed.'
+  items: []
+- id: services
+  heading: How Almaseer Insurance works with your programme
+  body: ''
+  items:
+  - title: Admitted local policies
+    text: Policies issued in Iraq by a licensed Iraqi insurer.
+  - title: Serviced and direct programmes
+    text: Almaseer Insurance can front a programme where reinsurance is already placed, or arrange the
+      reinsurance itself.
+  - title: DIC and DIL solutions
+    text: Local solutions for risks outside your global arrangement, including difference in conditions
+      and difference in limits.
+  - title: Captive participation
+    text: Almaseer Insurance is used to captives taking part in programmes and will discuss how yours
+      could.
+  - title: Contract clauses
+    text: Joint insured, indemnity to principal, waiver of subrogation and notice clauses, in forms used
+      with major oil operators.
+  - title: Claims on the ground
+    text: Almaseer Insurance liaises with local entities, ministries and subcontractors, and works alongside
+      international loss adjusters.
+- id: layers
+  heading: From local policy to global capacity
+  body: Make the loss bigger and see which layer responds. The structure of your own programme will depend
+    on the risk, the contract and available capacity.
+  items:
+  - title: Reinsurance
+    text: The international markets behind the policy. Almaseer Insurance keeps a share of the risk and
+      places the rest with reinsurers, with relationships in London, Dubai and Singapore.
+  - title: Excess cover
+    text: Sits above the primary policy and responds once its limit has been used up.
+  - title: Primary cover
+    text: The policy that responds first to a loss. Issued in Iraq by Almaseer Insurance, in wording that
+      is legal for use here.
+  - title: Your deductible
+    text: The part of each loss you agree to carry yourself.
+- id: regulatory
+  heading: What your team will want to know
+  body: ''
+  items:
+  - title: Regulator
+    text: The Iraqi Insurance Diwan, established under Law No. 10 of 2005.
+  - title: Reinsurance security
+    text: Almaseer Insurance uses recognised reinsurance markets, normally rated S&P A- or equivalent,
+      or higher. Contract security requirements are considered case by case.
+  - title: Compliance
+    text: Sanctions, anti-money-laundering, anti-bribery and modern slavery policies are published and
+      available to download.
+  - title: Governance
+    text: A three lines of defence model separates those who take risk, those who control it and those
+      who provide assurance.
+  - title: Premium currencies
+    text: Iraqi dinar, US dollar and euro.
+  - title: Timescales
+    text: Larger or more complex risks usually need at least 14 days.
+- id: expertise
+  heading: Experience your risk managers will recognise
+  body: Almaseer Insurance’s internationally trained team has more than 100 years of experience between
+    them. They have worked with many of the world’s largest companies on their insurance and claims, and
+    understand the need for quick answers on claims, surveys and policy wording.
+  items: []
+- id: note
+  heading: Our role
+  body: Almaseer Insurance is an insurance company, not a tax consultant, legal adviser or insurance broker.
+    We give guidance in good faith, and you should verify it with your own advisers.
+  items: []
+- id: cta
+  heading: Planning operations in Iraq?
+  body: Tell us about the project, the principal and any programme already in place. Almaseer Insurance
+    will reply with the information we need to respond.
+  items: []
+- id: gap
+  heading: A simplified illustration. Your own programme will depend on the contract.
+  body: What a local contract, principal or authority will accept
+  items:
+  - title: Global policy alone
+    text: Your global policy
+  - title: A gap
+    text: What it leaves out in Iraq
+  - title: With a local policy
+    text: Local policy from Almaseer Insurance

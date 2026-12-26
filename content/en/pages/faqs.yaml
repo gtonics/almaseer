@@ -1,13 +1,11 @@
 title: FAQs
-heading: Questions clients ask us
+heading: Questions clients ask Almaseer Insurance
 intro: Search every answer, or browse by sector.
 seoTitle: Insurance FAQs for Companies in Iraq
-seoDescription: >-
-  Answers to common questions on insurance in Iraq: quotations, contracts, reinsurance, claims,
-  currencies, surveys and cover by sector.
+seoDescription: 'Answers to common questions on insurance in Iraq: quotations, contracts, reinsurance,
+  claims, currencies, surveys and cover by sector.'
 sections:
-  - id: cta
-    heading: Still have a question?
-    body: >-
-      Our team in Baghdad will answer it, or tell you what we need to know first.
-    items: []
+- id: cta
+  heading: Still have a question?
+  body: The Almaseer Insurance team in Baghdad will answer it, or tell you what we need to know first.
+  items: []

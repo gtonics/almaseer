@@ -1,46 +1,43 @@
 title: Home
 heading: Insurance for the industries that build Iraq
-intro: >-
-  Almaseer Insurance is a licensed insurer in Baghdad. We cover the projects, plant and people behind Iraq’s
-  oil and gas, construction and transport.
+intro: Almaseer Insurance is a licensed insurer in Baghdad. We cover the projects, plant and people behind
+  Iraq’s oil and gas, construction and transport.
 seoTitle: Almaseer Insurance | Corporate and Industrial Insurance in Iraq
-seoDescription: >-
-  Baghdad-based general insurer for oil and gas, construction, liability, property, transport and medical
-  risks, serving Iraqi and international companies.
+seoDescription: Baghdad-based general insurer for oil and gas, construction, liability, property, transport
+  and medical risks, serving Iraqi and international companies.
 sections:
-  - id: solutions
-    heading: Eight sectors, one insurer
-    body: ''
-    items: []
-  - id: expertise
-    heading: No insurer carries a large risk alone
-    body: >-
-      Cover is built in layers. Your policy is issued in Baghdad, with international reinsurers behind
-      it.
-    items: []
-  - id: claims
-    heading: When something goes wrong, you deal with Baghdad
-    body: >-
-      Local claims are handled in house. For large losses we work alongside international loss
-      adjusters and reinsurers.
-    items:
-      - title: 12 months
-        text: guarantee on authorised motor repairs
-      - title: Under USD 500
-        text: out-patient treatment that normally needs no pre-approval
-  - id: limits
-    heading: What we will tell you before you buy
-    body: ''
-    items:
-      - title: Cover starts when we confirm it in writing.
-        text: Not when we quote, and not when you ask for it.
-      - title: Good cover takes time.
-        text: Larger or more complex risks usually need at least 14 days.
-      - title: War and strikes are not standard.
-        text: They can be added for goods in transit, but can also be withdrawn on notice.
-      - title: We are your insurer, not your broker.
-        text: We explain our own products. We cannot give independent advice.
-  - id: cta
-    heading: Bring us the contract
-    body: Send the insurance clauses you have been asked to meet. We will tell you what they mean for your cover.
-    items: []
+- id: solutions
+  heading: Eight sectors, one insurer
+  body: ''
+  items: []
+- id: expertise
+  heading: No insurer carries a large risk alone
+  body: Cover is built in layers. Your policy is issued in Baghdad, with international reinsurers behind
+    it.
+  items: []
+- id: claims
+  heading: When something goes wrong, you deal with Baghdad
+  body: Local claims are handled in house. For large losses Almaseer Insurance works alongside international
+    loss adjusters and reinsurers.
+  items:
+  - title: 12 months
+    text: guarantee on authorised motor repairs
+  - title: Under USD 500
+    text: out-patient treatment that normally needs no pre-approval
+- id: limits
+  heading: What Almaseer Insurance tells you before you buy
+  body: ''
+  items:
+  - title: Cover starts when Almaseer Insurance confirms it in writing.
+    text: Not when you receive a quotation, and not when you ask for cover.
+  - title: Good cover takes time.
+    text: Larger or more complex risks usually need at least 14 days.
+  - title: War and strikes are not standard.
+    text: They can be added for goods in transit, but can also be withdrawn on notice.
+  - title: Almaseer Insurance is your insurer, not your broker.
+    text: It explains its own products, but cannot give independent advice.
+- id: cta
+  heading: Bring us the contract
+  body: Send the insurance clauses you have been asked to meet. Almaseer Insurance will tell you what
+    they mean for your cover.
+  items: []

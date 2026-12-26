@@ -2,8 +2,8 @@ name: Private Medical Insurance
 order: 11
 sector: private-medical
 branch: ''
-intro: Group healthcare for companies, state-owned entities, NGOs, ministries and government bodies. We
-  cannot cover private individuals.
+intro: Group healthcare for companies, state-owned entities, NGOs, ministries and government bodies. Almaseer
+  Insurance cannot cover private individuals.
 sections:
 - heading: Who can join
   text: ''
@@ -13,10 +13,10 @@ sections:
     text: At least five primary insureds. All eligible employees must be enrolled.
   - title: Employees
     text: Actively at work and full-time, at least 20 hours a week, on the start date. Contractors and
-      consultants are excluded. We may ask for payroll records.
+      consultants are excluded. Almaseer Insurance may ask for payroll records.
   - title: Dependants
-    text: Either all are enrolled, or they join by choice with a health statement, which we underwrite
-      and may decline.
+    text: Either all are enrolled, or they join by choice with a health statement, which Almaseer Insurance
+      underwrites and may decline.
   - title: Medical history
     text: Disregarded while the group has more than 20 primary insureds.
 - heading: Age limits
@@ -58,13 +58,13 @@ sections:
   - title: Iraq plan, per person
     text: USD 80,000 to USD 500,000, including Acıbadem hospitals in Turkey
 - heading: Use of captives
-  text: We are used to working with captives and will discuss how yours could take part, based on your
-    needs.
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part,
+    based on your needs.
   points: []
   rows: []
 - heading: Information required
-  text: Allow at least 14 days for our best terms. We cannot support a request for a quotation within
-    48 hours.
+  text: Allow at least 14 days for Almaseer Insurance’s best terms. We cannot support a request for a
+    quotation within 48 hours.
   points:
   - A census of employees and dependants in our standard format, before cover is bound
   - The territories you need

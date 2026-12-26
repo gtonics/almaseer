@@ -5,136 +5,115 @@ image: /images/sectors/commercial-property/image.jpg
 imagePosition: 50% 50%
 summary: Cover for buildings and contents you own, or are contractually obliged to insure.
 headline: Commercial property insurance for buildings, contents and the business inside
-intro: >-
-  Fire, storm or accidental damage can stop a business as well as damage a building. We insure
-  commercial buildings and their contents, whether you own the property or a contract makes you
+intro: Fire, storm or accidental damage can stop a business as well as damage a building. Almaseer Insurance
+  insures commercial buildings and their contents, whether you own the property or a contract makes you
   responsible for it.
-audienceLead: >-
-  Owners of commercial property, and companies required to insure property they use under a
-  contract.
+audienceLead: Owners of commercial property, and companies required to insure property they use under
+  a contract.
 covers:
-  - title: Accidental loss or damage
-    text: >-
-      Loss of or damage to insured property under the Munich Re LM7 wording, subject to the policy
-      exclusions.
-  - title: Main perils
-    text: Fire, lightning, aircraft and explosion, plus earthquake, storm and flood.
-  - title: Business interruption
-    text: >-
-      Can be considered alongside property cover, based on gross profit or gross revenue. It is not
-      automatic, and is not available on its own.
-  - title: General extensions
-    text: >-
-      Options range from fire brigade charges to claims preparation costs, agreed when you request a
-      quotation.
+- title: Accidental loss or damage
+  text: Loss of or damage to insured property under the Munich Re LM7 wording, subject to the policy exclusions.
+- title: Main perils
+  text: Fire, lightning, aircraft and explosion, plus earthquake, storm and flood.
+- title: Business interruption
+  text: Can be considered alongside property cover, based on gross profit or gross revenue. It is not
+    automatic, and is not available on its own.
+- title: General extensions
+  text: Options range from fire brigade charges to claims preparation costs, agreed when you request a
+    quotation.
 risks:
-  - Fire spreading from a neighbouring occupier
-  - Combustible composite panels
-  - Natural catastrophe
-  - Income lost while premises are repaired
-  - Disputes over who is paid when you do not own the property
+- Fire spreading from a neighbouring occupier
+- Combustible composite panels
+- Natural catastrophe
+- Income lost while premises are repaired
+- Disputes over who is paid when you do not own the property
 considerations:
-  - title: Construction
-    text: >-
-      We cover buildings of standard, non-combustible construction in a good state of repair. If
-      composite panels are used we need the manufacturer’s data sheet.
-  - title: Survey
-    text: >-
-      Some occupations and property types need a survey before we can quote. The insured meets the
-      initial cost, and a survey does not guarantee cover.
-  - title: Deductibles
-    text: >-
-      Often a percentage with a minimum amount. A percentage deductible always applies to natural
-      catastrophe perils.
-  - title: Main exclusions
-    text: >-
-      These include wear and tear, war, terrorism and political risks, cyber risks, employee
-      dishonesty and deliberate acts. Others may apply, and your quotation will state them.
-  - title: What we cannot insure
-    text: >-
-      Any risk involving arms or munitions, and buildings made mainly of flammable materials. Stock
-      in transit and vehicles on the road have their own policies.
-  - title: Captives
-    text: >-
-      Almaseer Insurance is used to working with captives and will discuss how yours could take part in the
-      programme.
+- title: Construction
+  text: Almaseer Insurance covers buildings of standard, non-combustible construction in a good state
+    of repair. If composite panels are used we need the manufacturer’s data sheet.
+- title: Survey
+  text: Some occupations and property types need a survey before Almaseer Insurance can quote. The insured
+    meets the initial cost, and a survey does not guarantee cover.
+- title: Deductibles
+  text: Often a percentage with a minimum amount. A percentage deductible always applies to natural catastrophe
+    perils.
+- title: Main exclusions
+  text: These include wear and tear, war, terrorism and political risks, cyber risks, employee dishonesty
+    and deliberate acts. Others may apply, and your quotation will state them.
+- title: What cannot be insured
+  text: Any risk involving arms or munitions, and buildings made mainly of flammable materials. Stock
+    in transit and vehicles on the road have their own policies.
+- title: Captives
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part
+    in the programme.
 audiences:
-  - Office and retail property owners
-  - Factories and warehouses
-  - Hotels and hospitality
-  - Contractors insuring a principal’s premises
-  - Tenants with a duty to insure
-  - Investors and lenders with an insurable interest
+- Office and retail property owners
+- Factories and warehouses
+- Hotels and hospitality
+- Contractors insuring a principal’s premises
+- Tenants with a duty to insure
+- Investors and lenders with an insurable interest
 information:
-  - Construction, occupation, protection and exposure (COPE) details
-  - The same details for other occupants and adjacent buildings
-  - Information on electrical installations and any high-risk processes
-  - Panel type, manufacturer and data sheet, where used
-  - Values at risk
-  - Written confirmation of claims over the past five years
+- Construction, occupation, protection and exposure (COPE) details
+- The same details for other occupants and adjacent buildings
+- Information on electrical installations and any high-risk processes
+- Panel type, manufacturer and data sheet, where used
+- Values at risk
+- Written confirmation of claims over the past five years
 limits:
   show: false
   rows: []
 support:
-  - title: Operator contract conditions
-    text: >-
-      Our policies can include joint insured, indemnity to principal, waiver of subrogation and 30
-      days’ notice clauses.
-  - title: Property you do not own
-    text: >-
-      Where you are contractually obliged to insure, we include a clause on ownership and claims
-      handling to avoid disputes over settlement.
-  - title: Claims
-    text: >-
-      We handle small and large property losses, directly and alongside international loss
-      adjusters.
+- title: Operator contract conditions
+  text: Almaseer Insurance policies can include joint insured, indemnity to principal, waiver of subrogation
+    and 30 days’ notice clauses.
+- title: Property you do not own
+  text: Where you are contractually obliged to insure, Almaseer Insurance includes a clause on ownership
+    and claims handling to avoid disputes over settlement.
+- title: Claims
+  text: Almaseer Insurance handles small and large property losses, directly and alongside international
+    loss adjusters.
 branches: []
 keyFacts:
-  - commercial-property
+- commercial-property
 faqs:
-  - question: Why can you not quote for my property without a survey?
-    answer: >-
-      Depending on occupation, plant, stock, processes and values at risk, we may need a survey to
-      secure reinsurance. If so, we will tell you and explain your options.
-  - question: Why do you ask about surrounding buildings?
-    answer: >-
-      The condition and construction of nearby buildings, and hazards such as fuel tanks, affect the
-      risk to yours.
-  - question: Why do you ask about other tenants?
-    answer: >-
-      A neighbour may run industrial processes or store flammable stock beside your office. Shared
-      occupancy can affect whether we can provide cover, and we will tell you as early as possible
-      if it does.
-  - question: Can business interruption be covered?
-    answer: >-
-      Sometimes. We need detailed financial information and details of your contingency plans as a
-      minimum, and it cannot be bought on its own.
-  - question: Can other interests be noted on the policy?
-    answer: Yes, provided the party has an insurable interest in the property.
-  - question: Can you arrange risk surveys?
-    answer: >-
-      Yes. We arrange surveys of the risks we cover. Our survey partners work across the MENA region
-      for both the petrochemical and retail sectors, to internationally accepted standards.
+- question: Why can you not quote for my property without a survey?
+  answer: Depending on occupation, plant, stock, processes and values at risk, Almaseer Insurance may
+    need a survey to secure reinsurance. If so, we will tell you and explain your options.
+- question: Why do you ask about surrounding buildings?
+  answer: The condition and construction of nearby buildings, and hazards such as fuel tanks, affect the
+    risk to yours.
+- question: Why do you ask about other tenants?
+  answer: A neighbour may run industrial processes or store flammable stock beside your office. Shared
+    occupancy can affect whether Almaseer Insurance can provide cover, and we will tell you as early as
+    possible if it does.
+- question: Can business interruption be covered?
+  answer: Sometimes. Almaseer Insurance needs detailed financial information and details of your contingency
+    plans as a minimum, and it cannot be bought on its own.
+- question: Can other interests be noted on the policy?
+  answer: Yes, provided the party has an insurable interest in the property.
+- question: Can you arrange risk surveys?
+  answer: Yes. Almaseer Insurance arranges surveys of the risks we cover. Our survey partners work across
+    the MENA region for both the petrochemical and retail sectors, to internationally accepted standards.
 inquiryFields:
-  - id: occupation
-    label: How the premises are used
-    type: text
-    options: []
-  - id: value
-    label: Approximate total value
-    type: text
-    options: []
-  - id: location
-    label: Property location
-    type: text
-    options: []
+- id: occupation
+  label: How the premises are used
+  type: text
+  options: []
+- id: value
+  label: Approximate total value
+  type: text
+  options: []
+- id: location
+  label: Property location
+  type: text
+  options: []
 documents: []
 related:
-  - liability
-  - construction
-  - transportation
+- liability
+- construction
+- transportation
 seoTitle: Commercial Property Insurance in Iraq
-seoDescription: >-
-  Commercial property insurance in Iraq for buildings and contents, with options for business
+seoDescription: Commercial property insurance in Iraq for buildings and contents, with options for business
   interruption and operator contract clauses.
 keywords: building contents fire flood earthquake business interruption office factory warehouse hotel

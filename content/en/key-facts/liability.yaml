@@ -2,8 +2,8 @@ name: Liability
 order: 5
 sector: liability
 branch: ''
-intro: Cover by the year or by project, on a primary or excess basis. Our main wordings are PC94a for
-  combined liability and LSW244 for excess liability on a claims-made basis.
+intro: Cover by the year or by project, on a primary or excess basis. Almaseer Insurance’s main wordings
+  are PC94a for combined liability and LSW244 for excess liability on a claims-made basis.
 sections:
 - heading: Types of cover
   text: ''
@@ -37,18 +37,18 @@ sections:
   points: []
   rows:
   - title: Joint insured
-    text: We need the names of everyone to be included. Joint insureds are not responsible for paying
-      the premium.
+    text: Almaseer Insurance needs the names of everyone to be included. Joint insureds are not responsible
+      for paying the premium.
   - title: Indemnity to principal and waiver of subrogation
-    text: We need the principal’s wording.
+    text: Almaseer Insurance needs the principal’s wording.
   - title: Cross liabilities
-    text: For public liability only. We need a copy of the contract.
+    text: For public liability only. Almaseer Insurance needs a copy of the contract.
   - title: Notice
     text: 30 days’ notice of cancellation, alteration or non-renewal.
 - heading: Reinsurance and claims
-  text: Where possible we use reinsurers rated AA+, with capacity that may reach USD 125m. Otherwise we
-    use reinsurers rated A- or better. Our team has handled large energy and pharmaceutical claims, and
-    works with major international loss adjusters in Iraq.
+  text: Where possible Almaseer Insurance uses reinsurers rated AA+, with capacity that may reach USD
+    125m. Otherwise we use reinsurers rated A- or better. Our team has handled large energy and pharmaceutical
+    claims, and works with major international loss adjusters in Iraq.
   points: []
   rows: []
 - heading: Limits available
@@ -75,13 +75,13 @@ sections:
   points: []
   rows: []
 - heading: Use of captives
-  text: We are used to working with captives and will discuss how yours could take part, based on your
-    needs.
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part,
+    based on your needs.
   points: []
   rows: []
 - heading: Information required
-  text: The first item is the minimum for a very rough, non-binding indication. We or our reinsurers may
-    ask for more before we can indicate a price or the extent of cover.
+  text: The first item is the minimum for a very rough, non-binding indication. Almaseer Insurance or
+    its reinsurers may ask for more before we can indicate a price or the extent of cover.
   points:
   - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
     checks

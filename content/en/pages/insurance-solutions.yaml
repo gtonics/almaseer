@@ -1,38 +1,33 @@
 title: Insurance Solutions
 heading: Find the right cover for your risk
-intro: >-
-  Search by risk, industry or type of cover, or answer three short questions to reach the right
-  team.
+intro: Search by risk, industry or type of cover, or answer three short questions to reach the right team.
 image: /images/pages/insurance-solutions/image.jpg
 seoTitle: Insurance Solutions for Companies in Iraq
-seoDescription: >-
-  Oil and gas, construction, liability, property, transport, travel and medical insurance for companies
-  in Iraq. Search by risk or find the right team.
+seoDescription: Oil and gas, construction, liability, property, transport, travel and medical insurance
+  for companies in Iraq. Search by risk or find the right team.
 sections:
-  - id: guide
-    heading: Not sure where to start?
-    body: >-
-      Answer three questions and we will point you to the right team, with a list of what to have
-      ready. This is a guide to our departments. It does not give insurance advice or a quotation.
-    items: []
-  - id: process
-    heading: What happens after you inquire
-    body: ''
-    items:
-      - title: We review your inquiry
-        text: The right team looks at what you need and tells you what information is missing.
-      - title: We assess the risk
-        text: We ask questions, review the contract, and arrange a survey if one is needed.
-      - title: We speak to reinsurers
-        text: >-
-          For larger risks we agree terms with our reinsurers. Complex cases usually need at least
-          14 days.
-      - title: You receive terms
-        text: A quotation is open for a set number of days and may be subject to conditions.
-      - title: We confirm cover in writing
-        text: Cover begins only when we confirm in writing that we are on risk.
-  - id: cta
-    heading: Is your risk not listed?
-    body: >-
-      Describe it to us. We will tell you whether we can help, and what we need to know first.
-    items: []
+- id: guide
+  heading: Not sure where to start?
+  body: Answer three questions and Almaseer Insurance will point you to the right team, with a list of
+    what to have ready. This is a guide to our departments. It does not give insurance advice or a quotation.
+  items: []
+- id: process
+  heading: What happens after you inquire
+  body: ''
+  items:
+  - title: We review your inquiry
+    text: The right team looks at what you need and tells you what information is missing.
+  - title: We assess the risk
+    text: Almaseer Insurance asks questions, reviews the contract, and arranges a survey if one is needed.
+  - title: We speak to reinsurers
+    text: For larger risks Almaseer Insurance agrees terms with its reinsurers. Complex cases usually
+      need at least 14 days.
+  - title: You receive terms
+    text: A quotation is open for a set number of days and may be subject to conditions.
+  - title: We confirm cover in writing
+    text: Cover begins only when Almaseer Insurance confirms in writing that it is on risk.
+- id: cta
+  heading: Is your risk not listed?
+  body: Describe it to Almaseer Insurance. We will tell you whether we can help, and what we need to know
+    first.
+  items: []

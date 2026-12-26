@@ -1,34 +1,28 @@
 faqs:
-  - question: Are you regulated?
-    answer: >-
-      Yes. We are a licensed insurance and reinsurance company, regulated by the Iraqi Insurance
-      Diwan, which renews our licence each year.
-  - question: Why do you ask for details of directors and shareholders?
-    answer: >-
-      To run sanctions and anti-money-laundering checks, which Iraqi and international rules
-      require. Our reinsurers ask us for the same information, and without it we could not obtain
-      reinsurance or offer you cover.
+- question: Are you regulated?
+  answer: Yes. Almaseer Insurance is a licensed insurance and reinsurance company, regulated by the Iraqi
+    Insurance Diwan, which renews our licence each year.
+- question: Why do you ask for details of directors and shareholders?
+  answer: 'To run sanctions and anti-money-laundering checks, which Iraqi and international rules require.
+    Reinsurers ask Almaseer Insurance for the same information, and without it we could not obtain reinsurance
+    or offer you cover.
 
 
-      We sometimes ask for more because many people and companies share a name with someone on a
-      sanctions list.
-  - question: Why do you need a copy of my contract?
-    answer: >-
-      The contract, statement of work and project plan tell us what you are doing. That is central
-      to underwriting and usually contains the material facts you have a duty to disclose. It also
-      shows us which risks are being passed to you.
-  - question: My contract is confidential. What can you do?
-    answer: >-
-      We are prepared to sign a non-disclosure agreement that sets out what we do with your
-      information and who sees it.
-  - question: Why do you ask for claims experience?
-    answer: >-
-      It is an important part of underwriting. Leaving it out does not get you better terms: without
-      it, we and our reinsurers must rely on industry data and will be cautious. In some cases we
-      cannot offer terms at all.
-  - question: Which currencies can I pay in?
-    answer: Iraqi dinar, US dollar and euro. We do not accept other currencies, or cryptocurrency.
-  - question: Do you share client details?
-    answer: >-
-      Only for underwriting and claims purposes with other insurers and reinsurers, as set out in
-      our policies, or where the law requires or allows it.
+    We sometimes ask for more because many people and companies share a name with someone on a sanctions
+    list.'
+- question: Why do you need a copy of my contract?
+  answer: The contract, statement of work and project plan tell Almaseer Insurance what you are doing.
+    That is central to underwriting and usually contains the material facts you have a duty to disclose.
+    It also shows us which risks are being passed to you.
+- question: My contract is confidential. What can you do?
+  answer: Almaseer Insurance is prepared to sign a non-disclosure agreement that sets out what we do with
+    your information and who sees it.
+- question: Why do you ask for claims experience?
+  answer: 'It is an important part of underwriting. Leaving it out does not get you better terms: without
+    it, Almaseer Insurance and its reinsurers must rely on industry data and will be cautious. In some
+    cases we cannot offer terms at all.'
+- question: Which currencies can I pay in?
+  answer: Iraqi dinar, US dollar and euro. Almaseer Insurance does not accept other currencies, or cryptocurrency.
+- question: Do you share client details?
+  answer: Only for underwriting and claims purposes with other insurers and reinsurers, as set out in
+    Almaseer Insurance’s policies, or where the law requires or allows it.

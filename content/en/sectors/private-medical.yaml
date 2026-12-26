@@ -5,151 +5,131 @@ image: /images/sectors/private-medical/image.jpg
 imagePosition: 82% 40%
 summary: Group healthcare for employers in Iraq, from Iraq-only plans to worldwide cover.
 headline: Group medical insurance built around healthcare in Iraq
-intro: >-
-  Hospital networks in Iraq are concentrated in a few cities, which leaves people elsewhere paying a
-  penalty for using the nearest facility. Our plans take a different approach: no restrictive lists
-  of hospitals, clinics, doctors or pharmacies in Iraq.
-audienceLead: >-
-  Companies, state-owned entities, ministries and NGOs that want private healthcare for employees
+intro: 'Hospital networks in Iraq are concentrated in a few cities, which leaves people elsewhere paying
+  a penalty for using the nearest facility. Almaseer Insurance plans take a different approach: no restrictive
+  lists of hospitals, clinics, doctors or pharmacies in Iraq.'
+audienceLead: Companies, state-owned entities, ministries and NGOs that want private healthcare for employees
   and, optionally, their families.
 covers:
-  - title: In-patient and day care
-    text: >-
-      Hospital accommodation, surgery, intensive care, diagnostics and medicines, within the plan
-      limits and subject to pre-approval guidelines.
-  - title: Cancer treatment
-    text: Consultations, tests, radiotherapy and chemotherapy, in or out of hospital.
-  - title: Out-patient care
-    text: >-
-      Consultations, prescriptions, tests and scans, up to plan limits. The Basic plan has reduced
-      out-patient benefits.
-  - title: Emergency evacuation
-    text: Evacuation when suitable care cannot be arranged locally, and repatriation.
-  - title: Maternity and newborn care
-    text: Available on certain plans after a waiting period.
-  - title: Dental, chronic conditions and screening
-    text: Available on certain plans, with limits, co-payments and waiting periods.
+- title: In-patient and day care
+  text: Hospital accommodation, surgery, intensive care, diagnostics and medicines, within the plan limits
+    and subject to pre-approval guidelines.
+- title: Cancer treatment
+  text: Consultations, tests, radiotherapy and chemotherapy, in or out of hospital.
+- title: Out-patient care
+  text: Consultations, prescriptions, tests and scans, up to plan limits. The Basic plan has reduced out-patient
+    benefits.
+- title: Emergency evacuation
+  text: Evacuation when suitable care cannot be arranged locally, and repatriation.
+- title: Maternity and newborn care
+  text: Available on certain plans after a waiting period.
+- title: Dental, chronic conditions and screening
+  text: Available on certain plans, with limits, co-payments and waiting periods.
 risks:
-  - Limited access to care at remote sites
-  - Losing staff to employers with better benefits
-  - Unplanned medical costs for employees and families
-  - Long preauthorisation delays
+- Limited access to care at remote sites
+- Losing staff to employers with better benefits
+- Unplanned medical costs for employees and families
+- Long preauthorisation delays
 considerations:
-  - title: Who can join
-    text: >-
-      Groups only. The minimum is five employees, and larger groups are preferred. We cannot cover
-      private individuals.
-  - title: Freedom to choose
-    text: >-
-      Members can use any facility in their chosen area if they follow the pre-approval guidelines.
-      In the USA, a network provider must be used for non-emergency care.
-  - title: Out-patient claims
-    text: >-
-      Out-patient treatment below USD 500 does not normally need preauthorisation and is reimbursed,
-      less any co-payment.
-  - title: Waiting periods
-    text: >-
-      Some benefits, including maternity, dental, chronic conditions and health screening, only
-      begin after a waiting period.
-  - title: Pre-existing conditions
-    text: >-
-      Normally not covered. We can consider them in certain circumstances, for example depending on
-      group size.
-  - title: Captives
-    text: >-
-      Almaseer Insurance is used to working with captives and will discuss how yours could take part in the
-      programme.
+- title: Who can join
+  text: Groups only. The minimum is five employees, and larger groups are preferred. Almaseer Insurance
+    cannot cover private individuals.
+- title: Freedom to choose
+  text: Members can use any facility in their chosen area if they follow the pre-approval guidelines.
+    In the USA, a network provider must be used for non-emergency care.
+- title: Out-patient claims
+  text: Out-patient treatment below USD 500 does not normally need preauthorisation and is reimbursed,
+    less any co-payment.
+- title: Waiting periods
+  text: Some benefits, including maternity, dental, chronic conditions and health screening, only begin
+    after a waiting period.
+- title: Pre-existing conditions
+  text: Normally not covered. Almaseer Insurance can consider them in certain circumstances, for example
+    depending on group size.
+- title: Captives
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part
+    in the programme.
 audiences:
-  - Private and public companies
-  - State-owned entities
-  - Ministries and government bodies
-  - NGOs
-  - International employers with staff in Iraq
+- Private and public companies
+- State-owned entities
+- Ministries and government bodies
+- NGOs
+- International employers with staff in Iraq
 information:
-  - An employee census, including dependants if they are to be covered
-  - The territories you need
-  - The overall limit per employee
-  - 'For an existing scheme: current plan details and five years of claims experience'
-  - At least 14 days for our best terms
+- An employee census, including dependants if they are to be covered
+- The territories you need
+- The overall limit per employee
+- 'For an existing scheme: current plan details and five years of claims experience'
+- At least 14 days for the best terms
 limits:
   show: true
   rows:
-    - label: Iraq plan, per person
-      value: USD 80,000 to USD 500,000
-    - label: Global plan, per person
-      value: USD 1m to USD 3m
+  - label: Iraq plan, per person
+    value: USD 80,000 to USD 500,000
+  - label: Global plan, per person
+    value: USD 1m to USD 3m
 support:
-  - title: Claims help in three languages
-    text: >-
-      Our claims assistance unit in Baghdad works in Arabic, English and Kurdish, and includes an
-      in-house medical practitioner.
-  - title: Iraq-only plans
-    text: These can include treatment in Turkey through the Acıbadem hospital group.
-  - title: Larger groups
-    text: Companies with more than 200 employees can discuss customised cover and limits.
+- title: Claims help in three languages
+  text: Almaseer Insurance’s claims assistance unit in Baghdad works in Arabic, English and Kurdish, and
+    includes an in-house medical practitioner.
+- title: Iraq-only plans
+  text: These can include treatment in Turkey through the Acıbadem hospital group.
+- title: Larger groups
+  text: Companies with more than 200 employees can discuss customised cover and limits.
 branches: []
 keyFacts:
-  - private-medical
+- private-medical
 faqs:
-  - question: Can you cover individuals?
-    answer: >-
-      No. Our plans are for companies and organisations, ideally with more than 15 employees. We
-      will consider groups from five, subject to full underwriting information and a minimum
-      premium.
-  - question: Can dependants be included?
-    answer: >-
-      Yes. Plans can include a spouse or partner and unmarried children within the policy’s age
-      limits. Ask us to confirm eligibility for your group.
-  - question: Will employees need a medical exam?
-    answer: >-
-      No. A simple medical questionnaire is usually all we need. We may ask for a doctor’s report if
-      we need more information.
-  - question: Can you cancel cover because of claims or poor health?
-    answer: >-
-      No. Cover will not be cancelled because of the number of claims or a change in a member’s
-      health.
-  - question: How does co-payment work?
-    answer: >-
-      It is the share of a covered expense the member pays. We offer general co-payment plans of
-      10%, 20% and 30%, and some benefits have their own co-payment. The plan can only be changed at
-      renewal.
-  - question: How are claims paid?
-    answer: >-
-      By direct payment to a bank account, by cheque, or for Iraqi nationals through a certified
-      cash transfer agency. Where a provider bills us directly or accepts a guarantee of payment, we
-      settle the bill, less any co-payment.
-  - question: Can we cancel after buying?
-    answer: >-
-      You can return the policy with written instructions within 14 days of the issue date on the
-      certificate. If no claim has been made, the premium is refunded in full.
+- question: Can you cover individuals?
+  answer: No. Almaseer Insurance plans are for companies and organisations, ideally with more than 15
+    employees. We will consider groups from five, subject to full underwriting information and a minimum
+    premium.
+- question: Can dependants be included?
+  answer: Yes. Plans can include a spouse or partner and unmarried children within the policy’s age limits.
+    Ask Almaseer Insurance to confirm eligibility for your group.
+- question: Will employees need a medical exam?
+  answer: No. A simple medical questionnaire is usually all we need. Almaseer Insurance may ask for a
+    doctor’s report if we need more information.
+- question: Can you cancel cover because of claims or poor health?
+  answer: No. Cover will not be cancelled because of the number of claims or a change in a member’s health.
+- question: How does co-payment work?
+  answer: It is the share of a covered expense the member pays. Almaseer Insurance offers general co-payment
+    plans of 10%, 20% and 30%, and some benefits have their own co-payment. The plan can only be changed
+    at renewal.
+- question: How are claims paid?
+  answer: By direct payment to a bank account, by cheque, or for Iraqi nationals through a certified cash
+    transfer agency. Where a provider bills us directly or accepts a guarantee of payment, Almaseer Insurance
+    settles the bill, less any co-payment.
+- question: Can we cancel after buying?
+  answer: You can return the policy with written instructions within 14 days of the issue date on the
+    certificate. If no claim has been made, the premium is refunded in full.
 inquiryFields:
-  - id: employees
-    label: Number of employees
-    type: text
-    options: []
-  - id: territory
-    label: Area of cover
-    type: select
-    options:
-      - Iraq only
-      - Regional
-      - Worldwide excluding North America
-      - Worldwide
-      - Not sure yet
-  - id: existing
-    label: Existing scheme
-    type: select
-    options:
-      - No current scheme
-      - Current scheme in place
-      - Scheme within the last three years
+- id: employees
+  label: Number of employees
+  type: text
+  options: []
+- id: territory
+  label: Area of cover
+  type: select
+  options:
+  - Iraq only
+  - Regional
+  - Worldwide excluding North America
+  - Worldwide
+  - Not sure yet
+- id: existing
+  label: Existing scheme
+  type: select
+  options:
+  - No current scheme
+  - Current scheme in place
+  - Scheme within the last three years
 documents: []
 related:
-  - personal-accident-travel
-  - liability
-  - energy
+- personal-accident-travel
+- liability
+- energy
 seoTitle: Private Medical Insurance in Iraq for Employers
-seoDescription: >-
-  Group private medical insurance in Iraq with no restrictive hospital lists, from Iraq-only plans
-  to worldwide cover for employers and organisations.
+seoDescription: Group private medical insurance in Iraq with no restrictive hospital lists, from Iraq-only
+  plans to worldwide cover for employers and organisations.
 keywords: health healthcare hospital employees group medical doctor dental maternity benefits

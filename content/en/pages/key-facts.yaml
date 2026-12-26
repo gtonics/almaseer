@@ -1,70 +1,58 @@
 title: Key Facts
 heading: Corporate information centre
-intro: >-
-  Technical details for every type of insurance, with our licensing, company facts, documents and terms, in
-  one place for clients, brokers and compliance teams.
+intro: Technical details for every type of insurance, with our licensing, company facts, documents and
+  terms, in one place for clients, brokers and compliance teams.
 seoTitle: Key Facts and Corporate Information
-seoDescription: >-
-  Licence, company facts, quotation terms, insurance terms and downloadable documents for Almaseer Insurance, Baghdad.
+seoDescription: Licence, company facts, quotation terms, insurance terms and downloadable documents for
+  Almaseer Insurance, Baghdad.
 sections:
-  - id: regulatory
-    heading: Regulation and licensing
-    body: ''
-    items: []
-  - id: documents
-    heading: Documents
-    body: Summaries of cover, limits and the information we need.
-    items: []
-  - id: quotations
-    heading: How our quotations work
-    body: ''
-    items:
-      - title: Indication
-        text: A rough, non-binding guide to cost, given on limited information.
-      - title: Quotation
-        text: Open for a set number of days. After that, terms may change or no longer be available.
-      - title: Subject to
-        text: Conditions that must be completed and accepted by us in writing before cover can begin.
-      - title: On risk
-        text: >-
-          Cover is in force only once we confirm it in writing, following payment and your formal
-          instructions.
-  - id: glossary
-    heading: Insurance terms explained
-    body: ''
-    items:
-      - title: Primary cover
-        text: The policy that responds first to a loss, after any deductible, until its limit is used.
-      - title: Excess cover
-        text: >-
-          A policy that sits above the primary cover and responds once the primary limit is
-          exhausted.
-      - title: Indemnity
-        text: >-
-          Compensation. Under a liability policy, the sum payable to a third party for loss the
-          insured is legally liable for.
-      - title: Contractors all risks (CAR)
-        text: >-
-          Cover for physical loss or damage on a construction site, used mainly for building and
-          civil works.
-      - title: Erection all risks (EAR)
-        text: >-
-          Cover for physical loss or damage while machinery and equipment are being installed and
-          tested.
-      - title: Principal-controlled insurance
-        text: >-
-          A programme arranged by the project owner, extended to include contractors and
-          subcontractors.
-      - title: COPE
-        text: >-
-          Construction, occupation, protection and exposure: the four sets of facts used to assess a
-          property risk.
-      - title: DIC and DIL
-        text: >-
-          Difference in conditions and difference in limits: cover that fills gaps between a local
-          policy and a global programme.
-  - id: cta
-    heading: Need something that is not here?
-    body: >-
-      Brokers, compliance teams and clients can ask us for current certificates and policies.
-    items: []
+- id: regulatory
+  heading: Regulation and licensing
+  body: ''
+  items: []
+- id: documents
+  heading: Documents
+  body: Summaries of cover, limits and the information Almaseer Insurance needs.
+  items: []
+- id: quotations
+  heading: How Almaseer Insurance quotations work
+  body: ''
+  items:
+  - title: Indication
+    text: A rough, non-binding guide to cost, given on limited information.
+  - title: Quotation
+    text: Open for a set number of days. After that, terms may change or no longer be available.
+  - title: Subject to
+    text: Conditions that must be completed and accepted by us in writing before cover can begin.
+  - title: On risk
+    text: Cover is in force only once Almaseer Insurance confirms it in writing, following payment and
+      your formal instructions.
+- id: glossary
+  heading: Insurance terms explained
+  body: ''
+  items:
+  - title: Primary cover
+    text: The policy that responds first to a loss, after any deductible, until its limit is used.
+  - title: Excess cover
+    text: A policy that sits above the primary cover and responds once the primary limit is exhausted.
+  - title: Indemnity
+    text: Compensation. Under a liability policy, the sum payable to a third party for loss the insured
+      is legally liable for.
+  - title: Contractors all risks (CAR)
+    text: Cover for physical loss or damage on a construction site, used mainly for building and civil
+      works.
+  - title: Erection all risks (EAR)
+    text: Cover for physical loss or damage while machinery and equipment are being installed and tested.
+  - title: Principal-controlled insurance
+    text: A programme arranged by the project owner, extended to include contractors and subcontractors.
+  - title: COPE
+    text: 'Construction, occupation, protection and exposure: the four sets of facts used to assess a
+      property risk.'
+  - title: DIC and DIL
+    text: 'Difference in conditions and difference in limits: cover that fills gaps between a local policy
+      and a global programme.'
+- id: cta
+  heading: Need something that is not here?
+  body: Brokers, compliance teams and clients can ask Almaseer Insurance for current certificates and
+    policies.
+  items: []

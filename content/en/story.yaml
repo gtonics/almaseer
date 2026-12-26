@@ -1,49 +1,50 @@
 doorsHeading: Based in Iraq, or coming to work here?
 doorsBody: Almaseer Insurance covers both. Start with the one that fits you.
 doors:
-  - name: Iraqi businesses
-    text: We help you see what your contracts commit you to, and buy only the cover you need.
-    points:
-      - Contracts read before we propose cover
-      - Wordings valid in Iraq
-      - Local claims handled in Baghdad
-    action: For Iraqi businesses
-    path: /iraqi-businesses
-    image: /images/pages/iraqi-businesses/image.jpg
-  - name: International businesses
-    text: We issue the local policy that Iraq requires, and fit it to your global programme.
-    points:
-      - Policies from a licensed Iraqi insurer
-      - Fronted or arranged directly
-      - We work with your brokers and reinsurers
-    action: For international businesses
-    path: /international-businesses
-    image: /images/pages/insurance-solutions/image.jpg
-featureHeading: Oil & Gas is our major insurance solution
-featureText: >-
-  From an operator running a field to a contractor fencing one, we write cover to meet the terms of the
-  Ministry of Oil, the state-owned oil company and the main field operator.
+- name: Iraqi businesses
+  text: Almaseer Insurance helps you see what your contracts commit you to, and buy only the cover you
+    need.
+  points:
+  - Contracts read before cover is proposed
+  - Wordings valid in Iraq
+  - Local claims handled in Baghdad
+  action: For Iraqi businesses
+  path: /iraqi-businesses
+  image: /images/pages/iraqi-businesses/image.jpg
+- name: International businesses
+  text: Almaseer Insurance issues the local policy that Iraq requires, and fits it to your global programme.
+  points:
+  - Policies from a licensed Iraqi insurer
+  - Fronted or arranged directly
+  - Works with your brokers and reinsurers
+  action: For international businesses
+  path: /international-businesses
+  image: /images/pages/insurance-solutions/image.jpg
+featureHeading: Oil & Gas is Almaseer Insurance’s major solution
+featureText: From an operator running a field to a contractor fencing one, Almaseer Insurance writes cover
+  to meet the terms of the Ministry of Oil, the state-owned oil company and the main field operator.
 featureImage: /images/scenes/kirkuk-flare.jpg
 journeyHeading: One project, insured from ship to switch-on
 journeyBody: 'An example: one gas turbine on its way to a power plant in Iraq.'
 stages:
-  - place: At sea
-    title: Marine cargo
-    text: The turbine is insured while it crosses the world, for this trip or for the life of the project.
-    sector: transportation
-    image: /images/pages/international-businesses/image.jpg
-  - place: On the road
-    title: Inland transit
-    text: From the port it travels to site. This covers goods moving in and around Iraq.
-    sector: transportation
-    image: /images/sectors/transportation/image.jpg
-  - place: On site
-    title: Erection all risks
-    text: The most delicate days are the lift and the installation. This covers items while they are being erected.
-    sector: construction
-    image: /images/scenes/cranes.jpg
-  - place: Running
-    title: Material damage
-    text: Once the plant is running, buildings, plant and machinery are insured up to the policy limit.
-    sector: energy
-    image: /images/sectors/energy/image.jpg
+- place: At sea
+  title: Marine cargo
+  text: The turbine is insured while it crosses the world, for this trip or for the life of the project.
+  sector: transportation
+  image: /images/pages/international-businesses/image.jpg
+- place: On the road
+  title: Inland transit
+  text: From the port it travels to site. This covers goods moving in and around Iraq.
+  sector: transportation
+  image: /images/sectors/transportation/image.jpg
+- place: On site
+  title: Erection all risks
+  text: The most delicate days are the lift and the installation. This covers items while they are being
+    erected.
+  sector: construction
+  image: /images/scenes/cranes.jpg
+- place: Running
+  title: Material damage
+  text: Once the plant is running, buildings, plant and machinery are insured up to the policy limit.
+  sector: energy
+  image: /images/sectors/energy/image.jpg

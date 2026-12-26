@@ -1,74 +1,68 @@
 title: Services
 heading: More than a policy
-intro: >-
-  We help you weigh your risks, read your contracts, survey your sites and deal with your claims.
+intro: Almaseer Insurance helps you weigh your risks, read your contracts, survey your sites and deal
+  with your claims.
 image: /images/pages/services/image.jpg
 seoTitle: Risk Management, Contract Review, Surveys and Claims in Iraq
-seoDescription: >-
-  The services behind an Almaseer Insurance policy: risk management, contract review, risk surveys and claims
-  handling for companies working in Iraq.
+seoDescription: 'The services behind an Almaseer Insurance policy: risk management, contract review, risk
+  surveys and claims handling for companies working in Iraq.'
 sections:
-  - id: overview
-    heading: Every client, the same careful approach
-    body: >-
-      Arranging insurance in Iraq is complicated, and a badly arranged policy usually shows only when
-      there is a claim. We assess risk in the same way for every client, large or small.
+- id: overview
+  heading: Every client, the same careful approach
+  body: 'Arranging insurance in Iraq is complicated, and a badly arranged policy usually shows only when
+    there is a claim. Almaseer Insurance assesses risk in the same way for every client, large or small.
 
 
-      That is why we ask so many questions. The answers let us arrange cover that is correct and
-      follows the rules.
-    items: []
-  - id: risk-management
-    heading: Decide what to do with each risk
-    body: >-
-      No company can keep trading if it pays for major losses from cash flow. We help you list your
-      financial, business and non-business risks, then decide where each one belongs.
-    items:
-      - title: Avoid it
-        text: Change how the work is done so that the risk does not arise.
-      - title: Reduce it
-        text: Use risk controls to make a loss less likely or smaller.
-      - title: Fund it
-        text: Pay for smaller losses from your own resources, or with bank finance if available.
-      - title: Insure it
-        text: Pass the rest to an insurer, on the right terms.
-  - id: contract-review
-    heading: We read the contract first
-    body: >-
-      Clauses on liability, indemnity and insurance can commit you to far more than the value of the
-      job. We read them before we propose cover, and hold wordings that answer most standard contract
-      forms used in Iraq.
+    That is why we ask so many questions. The answers let us arrange cover that is correct and follows
+    the rules.'
+  items: []
+- id: risk-management
+  heading: Decide what to do with each risk
+  body: No company can keep trading if it pays for major losses from cash flow. Almaseer Insurance helps
+    you list your financial, business and non-business risks, then decide where each one belongs.
+  items:
+  - title: Avoid it
+    text: Change how the work is done so that the risk does not arise.
+  - title: Reduce it
+    text: Use risk controls to make a loss less likely or smaller.
+  - title: Fund it
+    text: Pay for smaller losses from your own resources, or with bank finance if available.
+  - title: Insure it
+    text: Pass the rest to an insurer, on the right terms.
+- id: contract-review
+  heading: We read the contract first
+  body: 'Clauses on liability, indemnity and insurance can commit you to far more than the value of the
+    job. Almaseer Insurance reads them before proposing cover, and holds wordings that answer most standard
+    contract forms used in Iraq.
 
 
-      If the contract is confidential, we will sign a non-disclosure agreement.
-    items: []
-  - id: surveys
-    heading: We look at the site
-    body: >-
-      We arrange surveys of the risks we cover. Our survey partners work across the Middle East and
-      North Africa, in petrochemicals and in retail, to internationally accepted standards.
-    items: []
-  - id: claims
-    heading: We handle the claim
-    body: >-
-      Local claims are handled in house in Baghdad. For large and complex losses we work with
-      international loss adjusters and reinsurers.
-    items: []
-  - id: working
-    heading: What stands behind the service
-    body: ''
-    items:
-      - title: One system for every record
-        text: >-
-          We spent 18 months building our own software. It keeps policy documents, accounts, claims
-          and compliance records together and up to date.
-      - title: Staff who keep learning
-        text: Our people take continuing online courses from a training provider in the United Kingdom.
-      - title: Honest limits
-        text: >-
-          We are an insurer, not a broker. We can explain our own products and whether they suit your
-          risk, but we cannot give independent advice.
-  - id: cta
-    heading: Start with a conversation
-    body: Tell us what you are planning, or what worries you. We will tell you what we need to know first.
-    items: []
+    If the contract is confidential, we will sign a non-disclosure agreement.'
+  items: []
+- id: surveys
+  heading: We look at the site
+  body: Almaseer Insurance arranges surveys of the risks we cover. Our survey partners work across the
+    Middle East and North Africa, in petrochemicals and in retail, to internationally accepted standards.
+  items: []
+- id: claims
+  heading: We handle the claim
+  body: Local claims are handled in house in Baghdad. For large and complex losses Almaseer Insurance
+    works with international loss adjusters and reinsurers.
+  items: []
+- id: working
+  heading: What stands behind the service
+  body: ''
+  items:
+  - title: One system for every record
+    text: Almaseer Insurance spent 18 months building its own software. It keeps policy documents, accounts,
+      claims and compliance records together and up to date.
+  - title: Staff who keep learning
+    text: Almaseer Insurance’s people take continuing online courses from a training provider in the United
+      Kingdom.
+  - title: Honest limits
+    text: Almaseer Insurance is an insurer, not a broker. We can explain our own products and whether
+      they suit your risk, but we cannot give independent advice.
+- id: cta
+  heading: Start with a conversation
+  body: Tell us what you are planning, or what worries you. Almaseer Insurance will tell you what we need
+    to know first.
+  items: []

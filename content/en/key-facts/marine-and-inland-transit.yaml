@@ -76,11 +76,12 @@ sections:
   points: []
   rows: []
 - heading: Information required
-  text: We or our reinsurers may ask for more before we can indicate a price or the extent of cover.
+  text: Almaseer Insurance or its reinsurers may ask for more before we can indicate a price or the extent
+    of cover.
   points:
   - Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
     checks
-  - A short information form, which we will send you
+  - A short information form, which Almaseer Insurance will send you
   - 'For cover tied to a contract: the full contract, or as much detail as you can share'
   - Project overview, timescale and shipment profile
   - The cover and limits you need
@@ -88,8 +89,8 @@ sections:
   - Claims in the past five years, or incidents that could have led to one
   rows: []
 - heading: Use of captives
-  text: We are used to working with captives and will discuss how yours could take part, based on your
-    needs.
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part,
+    based on your needs.
   points: []
   rows: []
 seoTitle: Marine and Inland Transit Insurance Key Facts

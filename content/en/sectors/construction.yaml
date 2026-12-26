@@ -5,181 +5,155 @@ image: /images/sectors/construction/image.jpg
 imagePosition: 50% 12%
 summary: Contractors all risks, erection all risks, and plant and machinery cover, by project or by year.
 headline: Construction insurance that matches the contract you signed
-intro: >-
-  The first policy Almaseer Insurance wrote, in 2012, was a contractors all risks policy. Construction has
-  been central to the business ever since, from small refurbishments to multi-year infrastructure
+intro: The first policy Almaseer Insurance wrote, in 2012, was a contractors all risks policy. Construction
+  has been central to the business ever since, from small refurbishments to multi-year infrastructure
   projects.
-audienceLead: >-
-  Anyone contracted to build a building or infrastructure, install machinery, or use or supply
+audienceLead: Anyone contracted to build a building or infrastructure, install machinery, or use or supply
   contractors’ plant.
 audienceImage: /images/pages/services/image.jpg
 covers:
-  - title: Contractors all risks (CAR)
-    text: >-
-      Permanent and temporary contract works, including materials to be incorporated, construction
-      plant and machinery, and clearance of debris.
-    image: /images/sectors/construction/covers/contract-works.jpg
-  - title: Erection all risks (EAR)
-    text: >-
-      Items being erected, freight, customs duties and the cost of erection, along with associated
-      civil works and clearance of debris.
-    image: /images/sectors/construction/covers/steel-erection.jpg
-  - title: Third-party liability
-    text: >-
-      Your legal liability for death or injury to third parties other than your own employees, and
-      for damage to their property, arising from the contract site.
-    image: /images/sectors/construction/covers/roadside-site.jpg
-  - title: Contractors plant and machinery (CPM)
-    text: >-
-      Owned or leased plant, including spares if declared, within a CAR or EAR policy or as a
-      standalone policy. Based on the Munich Re form.
-    image: /images/sectors/construction/covers/plant.jpg
-  - title: Delay in start-up
-    text: >-
-      Normally covers debt servicing, loss of fixed costs and
-      increased cost of working. The scope varies with the project.
-    extension: true
-    image: /images/sectors/construction/covers/completion.jpg
-  - title: Testing, phased handover and interim operations
-    text: >-
-      For a project that is commissioned in stages, or partly operates while still under
-      construction.
-    extension: true
-    image: /images/sectors/construction/covers/commissioning.jpg
+- title: Contractors all risks (CAR)
+  text: Permanent and temporary contract works, including materials to be incorporated, construction plant
+    and machinery, and clearance of debris.
+  image: /images/sectors/construction/covers/contract-works.jpg
+- title: Erection all risks (EAR)
+  text: Items being erected, freight, customs duties and the cost of erection, along with associated civil
+    works and clearance of debris.
+  image: /images/sectors/construction/covers/steel-erection.jpg
+- title: Third-party liability
+  text: Your legal liability for death or injury to third parties other than your own employees, and for
+    damage to their property, arising from the contract site.
+  image: /images/sectors/construction/covers/roadside-site.jpg
+- title: Contractors plant and machinery (CPM)
+  text: Owned or leased plant, including spares if declared, within a CAR or EAR policy or as a standalone
+    policy. Based on the Munich Re form.
+  image: /images/sectors/construction/covers/plant.jpg
+- title: Delay in start-up
+  text: Normally covers debt servicing, loss of fixed costs and increased cost of working. The scope varies
+    with the project.
+  extension: true
+  image: /images/sectors/construction/covers/completion.jpg
+- title: Testing, phased handover and interim operations
+  text: For a project that is commissioned in stages, or partly operates while still under construction.
+  extension: true
+  image: /images/sectors/construction/covers/commissioning.jpg
 risks:
-  - Damage to works before handover
-  - Loss of leased plant you must repair or replace
-  - Injury or damage to third parties around the site
-  - Overruns that outlast the policy period
-  - Subcontractors with inadequate or missing cover
-  - Financing costs when completion is delayed
+- Damage to works before handover
+- Loss of leased plant you must repair or replace
+- Injury or damage to third parties around the site
+- Overruns that outlast the policy period
+- Subcontractors with inadequate or missing cover
+- Financing costs when completion is delayed
 considerations:
-  - title: Who arranges the cover
-    text: >-
-      Under a principal-controlled programme the project owner insures the works and controls cost
-      and extent. Under a contractor-arranged policy the contractor insures to the terms the
-      contract sets out.
-  - title: Project or annual
-    text: Cover can be written for a single project or on an annual basis across several contracts.
-  - title: Policy wording
-    text: >-
-      We normally use Munich Re wordings, endorsed for the contract. Client-specific forms and
-      bespoke wordings are possible, subject to reinsurance support.
-  - title: Plant used on several sites
-    text: >-
-      A standalone plant policy may suit equipment that moves between contracts, or projects where
-      the principal insures the works.
-  - title: Captives
-    text: >-
-      Almaseer Insurance is used to working with captives and will discuss how yours could take part in the
-      programme.
+- title: Who arranges the cover
+  text: Under a principal-controlled programme the project owner insures the works and controls cost and
+    extent. Under a contractor-arranged policy the contractor insures to the terms the contract sets out.
+- title: Project or annual
+  text: Cover can be written for a single project or on an annual basis across several contracts.
+- title: Policy wording
+  text: Almaseer Insurance normally uses Munich Re wordings, endorsed for the contract. Client-specific
+    forms and bespoke wordings are possible, subject to reinsurance support.
+- title: Plant used on several sites
+  text: A standalone plant policy may suit equipment that moves between contracts, or projects where the
+    principal insures the works.
+- title: Captives
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part
+    in the programme.
 audiences:
-  - Main contractors and subcontractors
-  - Developers and project owners
-  - Infrastructure and utilities contractors
-  - Oilfield civil works contractors
-  - Machinery installers
-  - Plant owners, lessors and hire companies
+- Main contractors and subcontractors
+- Developers and project owners
+- Infrastructure and utilities contractors
+- Oilfield civil works contractors
+- Machinery installers
+- Plant owners, lessors and hire companies
 information:
-  - >-
-    Company name and address, with details of directors and shareholders for sanctions and
-    anti-money-laundering checks
-  - The full contract or works specification
-  - Project overview, timescale and plan
-  - Project financials
-  - The cover and limits you need
-  - Details of the principal and any lenders
-  - 'For plant: type, manufacturer, year, replacement cost as new, and location'
+- Company name and address, with details of directors and shareholders for sanctions and anti-money-laundering
+  checks
+- The full contract or works specification
+- Project overview, timescale and plan
+- Project financials
+- The cover and limits you need
+- Details of the principal and any lenders
+- 'For plant: type, manufacturer, year, replacement cost as new, and location'
 limits:
   show: true
   rows:
-    - label: Construction and erection
-      value: From USD 100,000 for small works to more than USD 1bn for multi-year projects
-    - label: Contractors plant
-      value: Projects written with maximum exposure above USD 75m
+  - label: Construction and erection
+    value: From USD 100,000 for small works to more than USD 1bn for multi-year projects
+  - label: Contractors plant
+    value: Projects written with maximum exposure above USD 75m
 support:
-  - title: Contractors all risks
-    text: >-
-      Used mainly for civil engineering and building work. Built on site, mostly in concrete, with
-      values that vary as the work progresses.
-  - title: Erection all risks
-    text: >-
-      Used when installing machinery and equipment. Made in factories and assembled on site, mostly
-      in metal, with testing and a high concentration of value.
+- title: Contractors all risks
+  text: Used mainly for civil engineering and building work. Built on site, mostly in concrete, with values
+    that vary as the work progresses.
+- title: Erection all risks
+  text: Used when installing machinery and equipment. Made in factories and assembled on site, mostly
+    in metal, with testing and a high concentration of value.
 branches: []
 keyFacts:
-  - construction
-  - contractors-plant-and-machinery
-  - liability
-  - marine-and-inland-transit
-  - motor-fleet
+- construction
+- contractors-plant-and-machinery
+- liability
+- marine-and-inland-transit
+- motor-fleet
 faqs:
-  - question: What if my build takes longer than planned?
-    answer: >-
-      Extensions can be arranged. You will be asked for up-to-date information on the state of the
-      works and the revised finish date. We need substantially more information where work on site
-      has been, or will be, fully suspended.
-  - question: Can plant and machinery be included in my CAR or EAR policy?
-    answer: >-
-      Yes, both types of policy can include it. If your plant moves between several sites, a
-      standalone plant policy may be more suitable and more cost-effective.
-  - question: Can other interested parties be named on the policy?
-    answer: >-
-      Usually, provided they have an insurable interest. Contracts often name several additional
-      insureds, and we may occasionally ask for proof of interest.
-  - question: Do I have to use your plant schedule form?
-    answer: >-
-      We prefer it, but you can send the same information in Word, Excel or PDF as long as it is
-      complete and legible.
-  - question: I need an urgent indication for a tender. Can you help?
-    answer: >-
-      Sometimes. With the project specification and the relevant financial information we may be
-      able to give you a very rough indication of cost. An indication is not a quotation and is not
-      binding. A bindable figure needs full underwriting information.
+- question: What if my build takes longer than planned?
+  answer: Extensions can be arranged. You will be asked for up-to-date information on the state of the
+    works and the revised finish date. Almaseer Insurance needs substantially more information where work
+    on site has been, or will be, fully suspended.
+- question: Can plant and machinery be included in my CAR or EAR policy?
+  answer: Yes, both types of policy can include it. If your plant moves between several sites, a standalone
+    plant policy may be more suitable and more cost-effective.
+- question: Can other interested parties be named on the policy?
+  answer: Usually, provided they have an insurable interest. Contracts often name several additional insureds,
+    and Almaseer Insurance may occasionally ask for proof of interest.
+- question: Do I have to use your plant schedule form?
+  answer: Almaseer Insurance prefers it, but you can send the same information in Word, Excel or PDF as
+    long as it is complete and legible.
+- question: I need an urgent indication for a tender. Can you help?
+  answer: 'Sometimes. With the project specification and the relevant financial information Almaseer Insurance
+    may be able to give you a very rough indication of cost. An indication is not a quotation and is not
+    binding. A bindable figure needs full underwriting information.
 
 
-      For projects that will not start for some time we cannot commit to pricing, because
-      reinsurance rates for Iraq can move.
-  - question: Can you arrange risk surveys?
-    answer: >-
-      Yes. We arrange surveys of the risks we cover. Our survey partners work across the MENA region
-      for both the petrochemical and retail sectors, to internationally accepted standards.
-  - question: Why can you not always quote within my deadline?
-    answer: >-
-      Arranging cover correctly means checking contract terms, asking questions and often speaking
-      to reinsurers in other time zones with different working weeks. That cannot be done well in 24
-      to 48 hours.
+    For projects that will not start for some time we cannot commit to pricing, because reinsurance rates
+    for Iraq can move.'
+- question: Can you arrange risk surveys?
+  answer: Yes. Almaseer Insurance arranges surveys of the risks we cover. Our survey partners work across
+    the MENA region for both the petrochemical and retail sectors, to internationally accepted standards.
+- question: Why can you not always quote within my deadline?
+  answer: 'Arranging cover correctly means checking contract terms, asking questions and often speaking
+    to reinsurers in other time zones with different working weeks. That cannot be done well in 24 to
+    48 hours.
 
 
-      Larger or more complex risks usually need at least 14 days, and longer where possible.
+    Larger or more complex risks usually need at least 14 days, and longer where possible.'
 inquiryFields:
-  - id: coverType
-    label: Cover needed
-    type: select
-    options:
-      - Contractors all risks
-      - Erection all risks
-      - Plant and machinery
-      - Not sure yet
-  - id: contractValue
-    label: Approximate contract value
-    type: text
-    options: []
-  - id: period
-    label: Planned start and duration
-    type: text
-    options: []
+- id: coverType
+  label: Cover needed
+  type: select
+  options:
+  - Contractors all risks
+  - Erection all risks
+  - Plant and machinery
+  - Not sure yet
+- id: contractValue
+  label: Approximate contract value
+  type: text
+  options: []
+- id: period
+  label: Planned start and duration
+  type: text
+  options: []
 documents:
-  - key-facts-car-ear
-  - key-facts-cpm
+- key-facts-car-ear
+- key-facts-cpm
 related:
-  - liability
-  - energy
-  - transportation
+- liability
+- energy
+- transportation
 seoTitle: 'Construction Insurance in Iraq: CAR, EAR and CPM'
-seoDescription: >-
-  Construction insurance in Iraq: contractors all risks, erection all risks and plant and machinery
-  cover for projects, contractors and developers.
-keywords: >-
-  contractors all risks CAR erection all risks EAR plant machinery CPM building infrastructure
+seoDescription: 'Construction insurance in Iraq: contractors all risks, erection all risks and plant and
+  machinery cover for projects, contractors and developers.'
+keywords: contractors all risks CAR erection all risks EAR plant machinery CPM building infrastructure
   project crane excavator

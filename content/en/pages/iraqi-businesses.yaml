@@ -1,61 +1,53 @@
 title: Iraqi Businesses
 heading: Know what you have agreed to carry
-intro: >-
-  We help Iraqi companies understand the risks in their contracts and operations, and buy only the
-  insurance they need.
+intro: Almaseer Insurance helps Iraqi companies understand the risks in their contracts and operations,
+  and buy only the insurance they need.
 image: /images/scenes/refinery-dusk.jpg
 seoTitle: Corporate Insurance for Iraqi Companies
-seoDescription: >-
-  Insurance and risk guidance for Iraqi companies in oil and gas, construction and industry: contract
-  requirements, risks, and wordings valid for use in Iraq.
+seoDescription: 'Insurance and risk guidance for Iraqi companies in oil and gas, construction and industry:
+  contract requirements, risks, and wordings valid for use in Iraq.'
 sections:
-  - id: contract
-    heading: Start with the contract
-    body: >-
-      When you agree to do work for another company, you often accept its risks too. Clauses on
-      liability, indemnity and insurance can commit you to far more than the value of the job.
+- id: contract
+  heading: Start with the contract
+  body: 'When you agree to do work for another company, you often accept its risks too. Clauses on liability,
+    indemnity and insurance can commit you to far more than the value of the job.
 
 
-      We know most of the standard contract forms used in Iraq, local and international, and hold
-      policy wordings and clauses that answer them. We read the contract before we propose cover. If
-      it is confidential, we will sign a non-disclosure agreement.
-    items: []
-  - id: environment
-    heading: The rules, in plain language
-    body: >-
-      Insurance business in Iraq is regulated by the Iraqi Insurance Diwan under Law No. 10 of 2005.
-      These are the points clients ask us about most.
-    items:
-      - title: Licensing
-        text: >-
-          Insurers and brokers that say they are regulated in Iraq hold a licence that is renewed
-          every year. You can ask any of them for the current confirmation.
-      - title: Wordings valid in Iraq
-        text: >-
-          Our policy wordings are written to be legal for use in Iraq, and can be endorsed to match
-          local and international contracts.
-      - title: Sanctions and anti-money-laundering checks
-        text: >-
-          We ask for details of directors and shareholders because Iraqi and international rules
-          require these checks, and our reinsurers ask for the same.
-      - title: Paying premiums
-        text: We accept Iraqi dinar, US dollars and euro. We do not accept cryptocurrency.
-  - id: risks
-    heading: Where Iraqi companies need cover most
-    body: ''
-    items: []
-  - id: help
-    heading: Clear answers from people in Baghdad
-    body: >-
-      You will have direct access to your account handler, and local claims are handled in house for
-      motor, medical, accident, travel and smaller property losses.
+    We know most of the standard contract forms used in Iraq, local and international, and hold policy
+    wordings and clauses that answer them. Almaseer Insurance reads the contract before we propose cover.
+    If it is confidential, we will sign a non-disclosure agreement.'
+  items: []
+- id: environment
+  heading: The rules, in plain language
+  body: Insurance business in Iraq is regulated by the Iraqi Insurance Diwan under Law No. 10 of 2005.
+    These are the points clients ask us about most.
+  items:
+  - title: Licensing
+    text: Insurers and brokers that say they are regulated in Iraq hold a licence that is renewed every
+      year. You can ask any of them for the current confirmation.
+  - title: Wordings valid in Iraq
+    text: Almaseer Insurance’s policy wordings are written to be legal for use in Iraq, and can be endorsed
+      to match local and international contracts.
+  - title: Sanctions and anti-money-laundering checks
+    text: Almaseer Insurance asks for details of directors and shareholders because Iraqi and international
+      rules require these checks, and our reinsurers ask for the same.
+  - title: Paying premiums
+    text: Almaseer Insurance accepts Iraqi dinar, US dollars and euro. We do not accept cryptocurrency.
+- id: risks
+  heading: Where Iraqi companies need cover most
+  body: ''
+  items: []
+- id: help
+  heading: Clear answers from people in Baghdad
+  body: 'You will have direct access to your account handler, and local claims are handled in house for
+    motor, medical, accident, travel and smaller property losses.
 
 
-      We explain our own products and whether they suit your risk. As an insurer we cannot give the
-      independent advice a broker can, and the final decision on cover is always yours.
-    items: []
-  - id: cta
-    heading: Bring us the contract
-    body: >-
-      Send the insurance clauses you have been asked to meet. We will tell you what they mean for your cover.
-    items: []
+    Almaseer Insurance explains its own products and whether they suit your risk. As an insurer we cannot
+    give the independent advice a broker can, and the final decision on cover is always yours.'
+  items: []
+- id: cta
+  heading: Bring us the contract
+  body: Send the insurance clauses you have been asked to meet. Almaseer Insurance will tell you what
+    they mean for your cover.
+  items: []

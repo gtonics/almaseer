@@ -1,45 +1,41 @@
 title: Legal and Regulatory
 heading: Legal and regulatory information
-intro: How we use information, what this website is, and what it is not.
+intro: How Almaseer Insurance uses information, what this website is, and what it is not.
 seoTitle: Legal and Regulatory Information
 seoDescription: Website disclaimer, use of information and regulatory status of Almaseer Insurance.
 sections:
-  - id: status
-    heading: Regulatory status
-    body: Almaseer Insurance is licensed and regulated in Iraq by the Iraqi Insurance Diwan.
-    items: []
-  - id: website
-    heading: Using this website
-    body: >-
-      This website gives general information about the insurance we offer. It is not an offer of
-      cover, a quotation or advice. Cover descriptions are summaries, and the policy wording always
-      takes precedence.
+- id: status
+  heading: Regulatory status
+  body: Almaseer Insurance is licensed and regulated in Iraq by the Iraqi Insurance Diwan.
+  items: []
+- id: website
+  heading: Using this website
+  body: 'This website gives general information about the insurance we offer. It is not an offer of cover,
+    a quotation or advice. Cover descriptions are summaries, and the policy wording always takes precedence.
 
 
-      We ask for detailed information to calculate our terms, and cannot guarantee that we will be
-      able to provide cover. We do not offer advice on what level of cover to buy. The final
-      decision on any cover we offer is yours.
+    We ask for detailed information to calculate our terms, and cannot guarantee that we will be able
+    to provide cover. Almaseer Insurance does not offer advice on what level of cover to buy. The final
+    decision on any cover we offer is yours.
 
 
-      You cannot assume cover is in force until we confirm in writing that we are on risk. That can
-      only happen once we have received your premium payment and formal instructions.
-    items: []
-  - id: information
-    heading: How we use your information
-    body: >-
-      Information you give us may be held on computer and passed to other insurers and reinsurers
-      for underwriting and claims purposes. We may use it for underwriting and claims, statistical
-      analysis, management information, market research, audits of claims handling, systems testing
-      and risk management.
+    You cannot assume cover is in force until we confirm in writing that we are on risk. That can only
+    happen once we have received your premium payment and formal instructions.'
+  items: []
+- id: information
+  heading: How we use your information
+  body: 'Information you give us may be held on computer and passed to other insurers and reinsurers for
+    underwriting and claims purposes. Almaseer Insurance may use it for underwriting and claims, statistical
+    analysis, management information, market research, audits of claims handling, systems testing and
+    risk management.
 
 
-      We share your information only as described here, or where the law requires or allows it. We
-      may record or monitor telephone calls for security and regulatory purposes.
-    items: []
-  - id: inquiries
-    heading: Forms on this website
-    body: >-
-      When you use an inquiry or claims form, we use the details you enter to respond to you. Please do not
-      include medical details, passport numbers or bank details in the form. We will ask for
-      sensitive documents separately if we need them.
-    items: []
+    We share your information only as described here, or where the law requires or allows it. We may record
+    or monitor telephone calls for security and regulatory purposes.'
+  items: []
+- id: inquiries
+  heading: Forms on this website
+  body: When you use an inquiry or claims form, we use the details you enter to respond to you. Please
+    do not include medical details, passport numbers or bank details in the form. Almaseer Insurance will
+    ask for sensitive documents separately if we need them.
+  items: []

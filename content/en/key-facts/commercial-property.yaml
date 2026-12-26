@@ -16,7 +16,8 @@ sections:
     text: You must disclose any composite cladding panel, with its manufacturer and a data sheet of its
       exact composition.
   - title: Processes
-    text: We need detail on electrical installations and high-risk processes, and how you control them.
+    text: Almaseer Insurance needs detail on electrical installations and high-risk processes, and how
+      you control them.
 - heading: Cover available
   text: Normally written under the Munich Re LM7 wording.
   points: []
@@ -30,16 +31,16 @@ sections:
     text: Many are available, from fire brigade charges to the cost of preparing a claim.
   - title: Business interruption
     text: Offered if the general risk is acceptable, on a gross profit or gross revenue basis. It is not
-      automatic, and we need your audited accounts.
+      automatic, and Almaseer Insurance needs your audited accounts.
 - heading: Underwriting guidelines
   text: ''
   points:
   - The property must be in good repair, with no defects that increase the risk
   - You must have an insurable interest, by ownership or by contract
-  - 'We need full COPE data: construction, occupation, protection and exposure. For shared buildings,
-    we need it for the other occupants and neighbours too'
-  - Some high-risk occupations or buildings need a full survey by a company we approve. You pay the initial
-    cost, and it may be needed before we can quote
+  - 'Almaseer Insurance needs full COPE data: construction, occupation, protection and exposure. For shared
+    buildings, we need it for the other occupants and neighbours too'
+  - Some high-risk occupations or buildings need a full survey by a company Almaseer Insurance approves.
+    You pay the initial cost, and it may be needed before we can quote
   rows: []
 - heading: Limits available
   text: Limits depend on the quality of the risk and available reinsurance.
@@ -57,17 +58,19 @@ sections:
   points: []
   rows: []
 - heading: Claims history
-  text: We need written confirmation of all property claims in the past five years. If you had no cover,
-    tell us about incidents that could have led to a claim, or confirm that there were none.
+  text: Almaseer Insurance needs written confirmation of all property claims in the past five years. If
+    you had no cover, tell us about incidents that could have led to a claim, or confirm that there were
+    none.
   points: []
   rows: []
 - heading: Information required
-  text: Property reinsurance can be hard to obtain, so please contact us first to discuss what you need.
+  text: Property reinsurance can be hard to obtain, so please contact Almaseer Insurance first to discuss
+    what you need.
   points: []
   rows: []
 - heading: Use of captives
-  text: We are used to working with captives and will discuss how yours could take part, based on your
-    needs.
+  text: Almaseer Insurance is used to working with captives and will discuss how yours could take part,
+    based on your needs.
   points: []
   rows: []
 seoTitle: Commercial Property Insurance Key Facts
