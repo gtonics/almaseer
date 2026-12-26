@@ -1,0 +1,147 @@
+name: Transportation Insurance
+shortName: Transportation
+order: 6
+image: /images/sectors/transportation/image.jpg
+imagePosition: 50% 40%
+summary: >-
+  Motor fleet insurance, and marine and inland transit cover for goods moving to, from and within
+  Iraq.
+headline: Transportation insurance for fleets on the road and goods in transit
+intro: >-
+  Vehicles and cargo are exposed every day they move. We insure motor fleets of two or more
+  vehicles, and goods travelling by road, rail, sea or air to, from and within Iraq.
+audienceLead: Anyone who owns or uses vehicles on the public highway, or moves their own or customers’ goods.
+covers:
+  - title: 'Motor fleet: accidental damage'
+    text: >-
+      Damage to your vehicles, with or without fire and theft. Cover options can be mixed across the
+      fleet.
+  - title: 'Motor fleet: third party'
+    text: >-
+      Compensation you are legally liable to pay for injury, death or property damage, combined with
+      damage cover or on its own.
+  - title: Medical expenses and death benefit
+    text: For drivers and passengers after an insured accident, when you choose accidental damage cover.
+  - title: Marine cargo
+    text: >-
+      Physical loss of or damage to goods moving worldwide, for a single trip, under an annual open
+      cover, or for the life of a project.
+  - title: Inland transit
+    text: Your own or third-party goods moving in and around Iraq.
+  - title: Marine delay in start-up
+    text: >-
+      A specialist extension where late arrival of critical machinery would cause quantifiable extra
+      costs.
+risks:
+  - Relying on a carrier whose liability is limited
+  - Repair costs across a large fleet
+  - Loss of critical project equipment
+  - Damage during loading, unloading or storage
+  - War, strikes and riot, which are not covered as standard
+  - Fleet downtime while vehicles are repaired
+considerations:
+  - title: A carrier may not pay the full value
+    text: >-
+      Shipping companies are liable only up to the amount in their trading conditions, which is
+      often far less than the goods are worth.
+  - title: Choosing cargo clauses
+    text: >-
+      Institute Cargo Clauses C give basic cover, B adds further named events, and A gives the
+      widest cover.
+  - title: War and strikes
+    text: >-
+      These can be added for an extra premium, but cover is not guaranteed and can be withdrawn on
+      notice.
+  - title: Vehicle age and drivers
+    text: >-
+      We do not normally write accidental damage on vehicles over seven years old, though we can be
+      flexible. New business covers drivers up to age 69 as standard.
+  - title: Third-party cover in Iraq
+    text: >-
+      Outside the Kurdistan Region, our motor cover can sit above the local statutory scheme. Within
+      the Region that scheme does not apply.
+  - title: Captives
+    text: >-
+      Al Maseer is used to working with captives and will discuss how yours could take part in the
+      programme.
+audiences:
+  - Companies running two or more vehicles
+  - Haulage and logistics companies
+  - Security companies with armoured vehicles
+  - Importers and exporters
+  - Oilfield and construction contractors
+  - Passenger transport operators
+information:
+  - >-
+    Company name and address, with details of directors and shareholders for sanctions and
+    anti-money-laundering checks
+  - 'For fleets: a schedule of vehicles, values and use'
+  - 'For cargo: goods, values, routes and frequency of shipments'
+  - The cover and limits you need
+  - Details of the principal and any joint insureds
+  - Claims over the past five years
+limits:
+  show: true
+  rows:
+    - label: Motor accidental damage
+      value: Up to USD 1m per vehicle; higher can be quoted
+    - label: Motor third party
+      value: USD 50,000 to USD 1m per incident
+    - label: Motor medical expenses
+      value: USD 500 as standard, up to USD 10,000 per person
+support:
+  - title: In-house motor claims
+    text: >-
+      Our motor engineer and claims team work with main dealers and independent repairers across
+      Iraq, including qualified repairers of armoured vehicles.
+  - title: Repairs
+    text: Repairs come with a 12-month guarantee and a damage report with before and after photographs.
+  - title: Simple fleet administration
+    text: >-
+      Vehicles are added or removed by periodic declaration, with no need to keep updating driver
+      details.
+faqs:
+  - question: Can I cover contractors’ plant under a fleet policy?
+    answer: Yes, if the vehicle is licensed for use on the public highway, for example a mobile crane.
+  - question: Can transhipment be covered?
+    answer: >-
+      We can consider it once we have full underwriting information. An additional premium will
+      apply.
+  - question: Can you cover inland war and terrorism?
+    answer: >-
+      It depends on the route, the destination and the political situation at the time. Any cover is
+      subject to a higher deductible, extra premium and available reinsurance.
+  - question: Can you issue insurance certificates?
+    answer: Yes, for example where a letter of credit requires one.
+  - question: Do I have to use your vehicle schedule?
+    answer: We prefer it, but you can send the same information in Word, Excel or PDF.
+inquiryFields:
+  - id: coverType
+    label: Cover needed
+    type: select
+    options:
+      - Motor fleet
+      - Marine and inland transit
+      - Both
+  - id: vehicles
+    label: Number of vehicles
+    type: text
+    options: []
+  - id: goods
+    label: Goods and routes
+    type: text
+    options: []
+documents:
+  - key-facts-fleet
+  - key-facts-marine
+related:
+  - construction
+  - energy
+  - commercial-property
+seoTitle: 'Transportation Insurance in Iraq: Motor Fleet and Marine Cargo'
+seoDescription: >-
+  Motor fleet, marine cargo and inland transit insurance in Iraq for companies running vehicles or
+  moving goods to, from and within the country.
+keywords: >-
+  motor fleet vehicle car truck marine cargo inland transit shipping freight logistics import export
+  armoured

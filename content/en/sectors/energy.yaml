@@ -1,0 +1,165 @@
+name: Energy Insurance
+shortName: Energy
+order: 1
+image: /images/sectors/energy/image.jpg
+imagePosition: 50% 60%
+summary: >-
+  Cover for oil, gas and renewable energy operations, from exploration and drilling to solar
+  construction.
+headline: Energy insurance for operators, contractors and renewable projects in Iraq
+intro: >-
+  Any company working in Iraq’s oil sector needs insurance that satisfies the Ministry of Oil, the
+  state-owned oil company and the main field operator. Al Maseer writes policies designed around
+  those contract terms, whether you run a field or fence one.
+audienceLead: Any business operating in the energy sector, local or international.
+covers:
+  - title: Material damage
+    text: >-
+      All-risks cover for loss of or damage to buildings, ground facilities, plant and machinery,
+      minor works, stock and other physical property you declare, up to the policy limit or sum
+      insured.
+  - title: Operators extra expense
+    text: >-
+      The cost of regaining control of a well, re-drilling, and seepage, pollution, clean-up and
+      contamination. Extensions include making wells safe, care, custody or control, underground
+      control, and removal of wreck and debris.
+  - title: Third-party liability
+    text: >-
+      Your legal liability to pay compensation to third parties under law or contract, on a primary
+      or excess basis, up to the limit of indemnity.
+  - title: Marine and inland transit
+    text: >-
+      Equipment and goods moving to Iraq by sea, air or road, then from the port, airport or border
+      to their final destination.
+  - title: Renewable energy projects
+    text: >-
+      Construction or erection all risks, delay in start-up, testing and commissioning, phased
+      handover, and operational all risks for solar and wind.
+  - title: Construction within the package
+    text: >-
+      Construction can be added to an energy package. It is usually arranged separately unless it is
+      incidental to operations.
+risks:
+  - Loss of well control, and the cost of re-drilling
+  - Pollution and contamination liability
+  - Damage to high-value plant at remote sites
+  - Equipment lost or damaged on the way to the field
+  - Contract breach where cover does not match operator terms
+  - Delay to a renewable project before it earns revenue
+considerations:
+  - title: Package or standalone
+    text: Cover can combine the main classes in one package, or be bought for a single section only.
+  - title: Serviced or direct
+    text: >-
+      We write energy business on both a serviced (fronted) and a direct basis. What we need from
+      you depends on whether reinsurance is already placed.
+  - title: What sets the limit
+    text: >-
+      Limits follow market and contract requirements, claims history, available reinsurance capacity
+      and price. Material damage can be arranged on a policy limit or total insured value basis.
+  - title: Solar panel certification
+    text: >-
+      For solar risks we need confirmation that panel design and type approval meet recognised
+      standards, for example IEC 61215 or IEC 61646. We cannot quote without it.
+  - title: Captives
+    text: >-
+      Al Maseer is used to working with captives and will discuss how yours could take part in the
+      programme.
+audiences:
+  - Exploration and production companies
+  - Drilling and well-service contractors
+  - Geological and geophysical surveyors
+  - Pipeline, tanker and tank-farm operators
+  - Refining, petrochemical and fertiliser producers
+  - Solar and wind developers
+  - Plant hire and maintenance companies
+information:
+  - >-
+    Company name and address, with details of directors and shareholders for sanctions and
+    anti-money-laundering checks
+  - A copy of the contract, or as much detail of it as you can share
+  - Statement of work and project plan
+  - Project financials
+  - The cover and limits you need
+  - Details of the principal and any lenders
+limits:
+  show: true
+  rows:
+    - label: Energy third-party liability
+      value: Limits to USD 100m are not uncommon
+    - label: Renewables, construction or operational all risks
+      value: Up to £250m total insured value, £75m estimated maximum loss
+    - label: Renewables, third-party liability
+      value: £25m
+support:
+  - title: Upstream
+    text: >-
+      Exploration and extraction: production companies, drilling subcontractors, and geological or
+      geophysical consultants.
+  - title: Midstream
+    text: >-
+      Processing, storage and transport: pipelines, tankers, bulk storage, wholesale marketing and
+      gas purification plants.
+  - title: Downstream
+    text: >-
+      Turning oil and gas into finished products: fuels, LNG, lubricants, plastics, fertilisers and
+      pesticides.
+faqs:
+  - question: What can you cover for a renewable energy company?
+    answer: >-
+      We can offer a range of cover for renewable energy companies and projects in Iraq, from
+      greenfield construction through to operation, including solar installed on an existing
+      structure.
+  - question: I need an urgent indication for a tender. Can you help?
+    answer: >-
+      Sometimes. With the project specification and the relevant financial information we may be
+      able to give you a very rough indication of cost. An indication is not a quotation and is not
+      binding. A bindable figure needs full underwriting information.
+
+
+      For projects that will not start for some time we cannot commit to pricing, because
+      reinsurance rates for Iraq can move.
+  - question: Who are your reinsurers?
+    answer: >-
+      It depends on the class of business, the sector you operate in and the financial security your
+      contract requires. We use recognised reinsurance markets, normally rated S&P A- or equivalent,
+      or higher.
+  - question: Can you arrange risk surveys?
+    answer: >-
+      Yes. We arrange surveys of the risks we cover. Our survey partners work across the MENA region
+      for both the petrochemical and retail sectors, to internationally accepted standards.
+  - question: Why can you not always quote within my deadline?
+    answer: >-
+      Arranging cover correctly means checking contract terms, asking questions and often speaking
+      to reinsurers in other time zones with different working weeks. That cannot be done well in 24
+      to 48 hours.
+
+
+      Larger or more complex risks usually need at least 14 days, and longer where possible.
+inquiryFields:
+  - id: segment
+    label: Where you operate
+    type: select
+    options:
+      - Upstream
+      - Midstream
+      - Downstream
+      - Renewable energy
+      - Services and contracting
+  - id: operator
+    label: Field operator or principal
+    type: text
+    options: []
+documents:
+  - key-facts-energy
+related:
+  - construction
+  - liability
+  - transportation
+seoTitle: Energy Insurance in Iraq for Oil, Gas and Renewables
+seoDescription: >-
+  Energy insurance in Iraq from Al Maseer: material damage, operators extra expense, liability and
+  transit cover for oil, gas, solar and wind operations.
+keywords: >-
+  oil gas petroleum drilling well rig refinery pipeline solar wind renewable upstream midstream
+  downstream operators extra expense OEE

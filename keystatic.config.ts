@@ -1,0 +1,269 @@
+import { config, collection, singleton, fields, type LocalConfig, type GitHubConfig } from '@keystatic/core';
+
+const repo = process.env.NEXT_PUBLIC_KEYSTATIC_REPO as `${string}/${string}` | undefined;
+
+export const storage: LocalConfig['storage'] | GitHubConfig['storage'] = repo
+  ? { kind: 'github', repo }
+  : { kind: 'local' };
+
+const short = (label: string, description?: string) => fields.text({ label, description });
+const long = (label: string, description?: string) => fields.text({ label, description, multiline: true });
+const required = (label: string, description?: string) => fields.text({ label, description, validation: { isRequired: true } });
+
+const picture = (folder: 'sectors' | 'pages') =>
+  fields.image({
+    label: 'Picture',
+    description: 'Landscape, at least 1800 pixels wide',
+    directory: `public/images/${folder}`,
+    publicPath: `/images/${folder}/`,
+  });
+
+const textItems = (label: string) =>
+  fields.array(fields.object({ title: required('Title'), text: long('Text') }), {
+    label,
+    itemLabel: (p) => p.fields.title.value,
+  });
+
+const lines = (label: string) =>
+  fields.array(fields.text({ label: 'Line' }), { label, itemLabel: (p) => p.value });
+
+const faqs = fields.array(
+  fields.object({ question: required('Question'), answer: long('Answer') }),
+  { label: 'Frequently asked questions', itemLabel: (p) => p.fields.question.value },
+);
+
+const people = (label: string) =>
+  fields.array(fields.object({ name: required('Name'), role: required('Role'), bio: long('Biography') }), {
+    label,
+    itemLabel: (p) => p.fields.name.value,
+  });
+
+const seo = {
+  seoTitle: short('Search title', 'Up to about 60 characters'),
+  seoDescription: long('Search description', 'Up to about 155 characters'),
+};
+
+/** Builds the content model for one locale, so that Arabic uses the same structure as English. */
+export function contentFor<L extends string>(locale: L) {
+  const base = `content/${locale}` as const;
+  return {
+    collections: {
+      sectors: collection({
+        label: 'Insurance sectors',
+        slugField: 'name',
+        path: `${base}/sectors/*`,
+        format: { data: 'yaml' },
+        columns: ['order'],
+        schema: {
+          name: fields.slug({ name: { label: 'Name' } }),
+          shortName: required('Short name'),
+          order: fields.integer({ label: 'Order', defaultValue: 99 }),
+          image: picture('sectors'),
+          imagePosition: short('Picture focus', 'CSS position, for example 50% 60%'),
+          summary: long('Summary', 'Shown on cards and in the menu'),
+          headline: required('Page heading'),
+          intro: long('Introduction'),
+          audienceLead: long('Who it is for'),
+          covers: textItems('What the solution covers'),
+          risks: lines('Relevant business risks'),
+          considerations: textItems('Key considerations'),
+          audiences: lines('Industries and businesses that may benefit'),
+          information: lines('Information to have ready'),
+          limits: fields.object(
+            {
+              show: fields.checkbox({ label: 'Show indicative limits', defaultValue: false }),
+              rows: fields.array(fields.object({ label: required('Cover'), value: required('Range') }), {
+                label: 'Limits',
+                itemLabel: (p) => p.fields.label.value,
+              }),
+            },
+            { label: 'Indicative limits' },
+          ),
+          support: textItems('Supporting information'),
+          faqs,
+          inquiryFields: fields.array(
+            fields.object({
+              id: required('ID (letters only, unique)'),
+              label: required('Question'),
+              type: fields.select({
+                label: 'Type',
+                options: [
+                  { label: 'Text', value: 'text' },
+                  { label: 'Choice', value: 'select' },
+                ],
+                defaultValue: 'text',
+              }),
+              options: lines('Choices'),
+            }),
+            { label: 'Extra inquiry form questions', itemLabel: (p) => p.fields.label.value },
+          ),
+          documents: fields.array(fields.relationship({ label: 'Document', collection: 'documents' }), {
+            label: 'Documents',
+            itemLabel: (p) => p.value ?? '',
+          }),
+          related: fields.array(fields.relationship({ label: 'Sector', collection: 'sectors' }), {
+            label: 'Related sectors',
+            itemLabel: (p) => p.value ?? '',
+          }),
+          ...seo,
+          keywords: long('Search words', 'Extra words that should find this page in the site search'),
+        },
+      }),
+      pages: collection({
+        label: 'Pages',
+        slugField: 'title',
+        path: `${base}/pages/*`,
+        format: { data: 'yaml' },
+        schema: {
+          title: fields.slug({ name: { label: 'Page name' } }),
+          heading: required('Page heading'),
+          intro: long('Introduction'),
+          image: picture('pages'),
+          ...seo,
+          sections: fields.array(
+            fields.object({
+              id: fields.text({ label: 'Section ID', description: 'Used by the page layout. Do not change.' }),
+              heading: short('Heading'),
+              body: long('Text', 'Leave an empty line between paragraphs'),
+              items: textItems('Items'),
+            }),
+            { label: 'Sections', itemLabel: (p) => p.fields.heading.value || p.fields.id.value },
+          ),
+        },
+      }),
+      documents: collection({
+        label: 'Documents',
+        slugField: 'title',
+        path: `${base}/documents/*`,
+        format: { data: 'yaml' },
+        columns: ['category', 'published'],
+        schema: {
+          title: fields.slug({ name: { label: 'Title' } }),
+          category: fields.select({
+            label: 'Category',
+            options: [
+              { label: 'Company policy', value: 'policy' },
+              { label: 'Key facts', value: 'key-facts' },
+            ],
+            defaultValue: 'policy',
+          }),
+          summary: long('Summary'),
+          date: short('Date'),
+          file: short('File', 'Path in the public folder, for example /documents/charter.pdf'),
+          legacyUrl: short('Old website address', 'Used until the file has been added'),
+          published: fields.checkbox({ label: 'Show on the website', defaultValue: false }),
+          order: fields.integer({ label: 'Order', defaultValue: 99 }),
+        },
+      }),
+    },
+    singletons: {
+      company: singleton({
+        label: 'Company details',
+        path: `${base}/company`,
+        format: { data: 'yaml' },
+        schema: {
+          legalName: required('Company name'),
+          email: required('Email'),
+          phonePrimary: required('Main telephone'),
+          phoneSecondary: short('Second telephone'),
+          addressLines: lines('Address'),
+          latitude: short('Latitude'),
+          longitude: short('Longitude'),
+          mapsUrl: fields.url({ label: 'Google Maps link' }),
+          hoursDays: short('Opening days'),
+          hoursTime: short('Opening hours'),
+          licenceNumber: short('Licence number'),
+          licensedSince: short('Licensed since'),
+          founded: short('Founded'),
+          regulator: short('Regulator'),
+          whatsappEnabled: fields.checkbox({ label: 'Show WhatsApp button', defaultValue: false }),
+          whatsappNumber: short('WhatsApp number', 'With country code, digits only'),
+          facebook: fields.url({ label: 'Facebook' }),
+          x: fields.url({ label: 'X' }),
+          linkedin: fields.url({ label: 'LinkedIn' }),
+          instagram: fields.url({ label: 'Instagram' }),
+          disclaimer: long('Footer disclaimer'),
+        },
+      }),
+      facts: singleton({
+        label: 'Key facts table',
+        path: `${base}/facts`,
+        format: { data: 'yaml' },
+        schema: {
+          rows: fields.array(fields.object({ label: required('Fact'), value: required('Detail') }), {
+            label: 'Facts',
+            itemLabel: (p) => p.fields.label.value,
+          }),
+        },
+      }),
+      story: singleton({
+        label: 'Homepage story',
+        path: `${base}/story`,
+        format: { data: 'yaml' },
+        schema: {
+          contractHeading: required('Contract: heading'),
+          contractBody: long('Contract: text'),
+          contractNote: required('Contract: note', 'Says that the wording is a sample'),
+          clauses: fields.array(
+            fields.object({
+              text: long('Clause'),
+              phrase: short('Words to highlight', 'Must appear in the clause exactly as written here'),
+              meaning: long('What it means'),
+              cover: short('What answers it'),
+              sector: short('Sector to link to', 'For example liability. Leave empty for no link'),
+            }),
+            { label: 'Clauses', itemLabel: (p) => p.fields.phrase.value },
+          ),
+          journeyHeading: required('Journey: heading'),
+          journeyBody: long('Journey: text', 'Says that this is an example'),
+          stages: fields.array(
+            fields.object({
+              place: short('Place'),
+              title: short('Cover'),
+              text: long('Text'),
+              sector: short('Sector to link to'),
+              image: short('Picture', 'Path in the public folder'),
+            }),
+            { label: 'Stages', itemLabel: (p) => p.fields.place.value },
+          ),
+        },
+      }),
+      market: singleton({
+        label: 'Market share',
+        path: `${base}/market`,
+        format: { data: 'yaml' },
+        schema: {
+          show: fields.checkbox({ label: 'Show on the website', defaultValue: false }),
+          share: fields.number({ label: 'Share of the market, in percent', step: 0.01, validation: { min: 0, max: 100 } }),
+          heading: required('Heading'),
+          text: long('Text', 'State the period and what is being measured'),
+          source: required('Source'),
+        },
+      }),
+      people: singleton({
+        label: 'People',
+        path: `${base}/people`,
+        format: { data: 'yaml' },
+        schema: { leadership: people('Leadership'), advisory: people('Advisory board') },
+      }),
+      generalFaqs: singleton({
+        label: 'General FAQs',
+        path: `${base}/general-faqs`,
+        format: { data: 'yaml' },
+        schema: { faqs },
+      }),
+    },
+  };
+}
+
+export default config({
+  storage,
+  ui: {
+    brand: { name: 'Al Maseer Insurance' },
+    navigation: {
+      Content: ['pages', 'sectors', 'documents'],
+      Company: ['company', 'facts', 'story', 'market', 'people', 'generalFaqs'],
+    },
+  },
+  ...contentFor('en'),
+});

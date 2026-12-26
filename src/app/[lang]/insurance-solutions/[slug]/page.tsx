@@ -1,0 +1,151 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { FilmBand, Ledger } from '@/components/blocks';
+import { DocumentList } from '@/components/document-list';
+import { FaqList } from '@/components/faq-list';
+import { InquiryForm } from '@/components/inquiry-form';
+import { PageHeader } from '@/components/page-header';
+import { SectionNav } from '@/components/section-nav';
+import { SectorIndex } from '@/components/sector-index';
+import { ButtonLink, JsonLd, Points, SplitSection } from '@/components/ui';
+import { t } from '@/i18n';
+import { localePath, locales, type Locale } from '@/i18n/config';
+import { getCompany, getDocuments, getSector, getSectors, toSectorOption } from '@/lib/content';
+import { faqSchema, sectorSchema } from '@/lib/schema-org';
+import { filmFor } from '@/lib/scenes';
+import { pageMetadata } from '@/lib/seo';
+
+type Props = PageProps<'/[lang]/insurance-solutions/[slug]'>;
+
+/** A second film behind the risks, so that no page shows its opening film twice. Sectors without a true match get none. */
+const bands: Record<string, string> = {
+  energy: '/images/scenes/pumpjack.jpg',
+  construction: '/images/sectors/liability/image.jpg',
+  liability: '/images/sectors/construction/image.jpg',
+  transportation: '/images/pages/insurance-solutions/image.jpg',
+  'commercial-property': '/images/pages/iraqi-businesses/image.jpg',
+  'personal-accident-travel': '/images/pages/iraqi-businesses/image.jpg',
+};
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+  const all = await Promise.all(locales.map(async (lang) => (await getSectors(lang)).map(({ slug }) => ({ lang, slug }))));
+  return all.flat();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const s = await getSector(lang as Locale, slug);
+  if (!s) return {};
+  return pageMetadata({ locale: lang as Locale, path: `/insurance-solutions/${slug}`, title: s.seoTitle, description: s.seoDescription, image: s.image });
+}
+
+export default async function SectorPage({ params }: Props) {
+  const { lang: rawLang, slug } = await params;
+  const lang = rawLang as Locale;
+  const s = await getSector(lang, slug);
+  if (!s) notFound();
+  const [all, documents, company] = await Promise.all([getSectors(lang), getDocuments(lang), getCompany(lang)]);
+  const d = t(lang);
+  const to = (p: string) => localePath(lang, p);
+  const docs = documents.filter((x) => s.documents.includes(x.slug));
+  const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined);
+
+  const contents = [
+    { id: 'covers', label: d.sector.covers },
+    { id: 'who', label: d.sector.who },
+    { id: 'risks', label: d.sector.risks },
+    { id: 'considerations', label: d.sector.considerations },
+    ...(s.limits.show ? [{ id: 'limits', label: d.sector.limits }] : []),
+    { id: 'questions', label: d.sector.faqs },
+    { id: 'inquiry', label: d.sector.inquiry },
+  ];
+
+  return (
+    <>
+      <PageHeader locale={lang} size="tall" heading={s.headline} intro={s.summary} image={s.image} position={s.imagePosition}
+        crumbs={[{ name: d.nav.solutions, path: '/insurance-solutions' }, { name: s.name, path: `/insurance-solutions/${slug}` }]}>
+        <ButtonLink href="#inquiry" tone="accent">{d.cta.discuss}</ButtonLink>
+      </PageHeader>
+
+      <SectionNav label={d.sector.onThisPage} items={contents} />
+
+      <section className="pt-[clamp(4.5rem,3rem+6vw,8.5rem)]">
+        <p className="wrap"><span className="block max-w-[44ch] text-[clamp(1.5rem,1.1rem+1.7vw,2.625rem)] font-medium leading-[1.24] tracking-[-0.015em]">{s.intro}</span></p>
+      </section>
+
+      <section id="covers" className="band">
+        <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} /></div>
+      </section>
+
+      <section id="who" className="band bg-offwhite">
+        <div className="wrap grid gap-x-14 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-5"><h2 className="text-title">{d.sector.who}</h2><p className="mt-6 max-w-[42ch] text-lead text-slate">{s.audienceLead}</p></div>
+          <ul className="space-y-3.5 lg:col-span-7">
+            {s.audiences.map((a) => <li key={a} className="text-xl font-semibold leading-snug [font-stretch:108%] lg:text-[1.75rem]">{a}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <FilmBand id="risks" image={bands[slug]} className="band">
+        <div className="wrap">
+          <h2 className="mb-14 text-title lg:mb-20">{d.sector.risks}</h2>
+          <ul className="grid gap-x-14 gap-y-8 sm:grid-cols-2 lg:gap-y-12">
+            {s.risks.map((r) => <li key={r} className="max-w-[26ch] text-balance text-[clamp(1.375rem,1.1rem+1.1vw,2.125rem)] font-semibold leading-[1.18] tracking-[-0.012em] [font-stretch:110%]">{r}</li>)}
+          </ul>
+        </div>
+      </FilmBand>
+
+      <section id="considerations" className="band">
+        <div className="wrap">
+          <h2 className="mb-14 text-title">{d.sector.considerations}</h2>
+          <Points items={[...s.considerations, ...s.support]} />
+        </div>
+      </section>
+
+      {s.limits.show && (
+        <section id="limits" className="on-dark band bg-blue text-white">
+          <div className="wrap">
+            <div className="mb-14 grid items-end gap-x-14 gap-y-5 lg:mb-18 lg:grid-cols-12"><h2 className="text-title lg:col-span-6">{d.sector.limits}</h2><p className="max-w-[56ch] lg:col-span-6">{d.sector.limitsNote}</p></div>
+            <dl className="grid gap-x-14 gap-y-11 sm:grid-cols-2">
+              {s.limits.rows.map((r) => (
+                <div key={r.label} className="flex flex-col-reverse justify-end"><dt className="mt-2.5 text-lead">{r.label}</dt><dd className="max-w-[22ch] text-balance text-[clamp(1.625rem,1.2rem+1.7vw,2.875rem)] font-[560] leading-[1.08] tracking-[-0.022em] [font-stretch:112%]">{r.value}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      <SplitSection id="questions" heading={d.sector.faqs}><FaqList faqs={s.faqs} /></SplitSection>
+      {docs.length > 0 && <SplitSection id="documents" heading={d.sector.documents} className="!pt-0"><DocumentList documents={docs} d={d.documents} /></SplitSection>}
+
+      <section id="inquiry" className="band scroll-mt-16 bg-offwhite">
+        <div className="wrap grid gap-x-14 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-title">{d.sector.inquiryHeading}</h2>
+            <h3 id="information" className="mt-10 text-2xl">{d.sector.information}</h3>
+            <p className="mt-3 max-w-[44ch] text-slate">{d.sector.informationIntro}</p>
+            <ul className="mt-6 space-y-3">
+              {s.information.map((i) => (
+                <li key={i} className="flex max-w-[48ch] gap-4">
+                  <svg aria-hidden="true" viewBox="0 0 16 12" className="mt-2 h-3 w-4 shrink-0 text-leaf"><path d="m1 6 5 5L15 1" fill="none" stroke="currentColor" strokeWidth="2.25" /></svg>{i}
+                </li>
+              ))}
+            </ul>
+            <a href={`tel:${company.phonePrimary.replace(/\s/g, '')}`} className="link-line mt-10 inline-block text-2xl font-semibold text-blue"><bdi dir="ltr">{company.phonePrimary}</bdi></a>
+            <p className="mt-3 text-slate">{company.hoursDays}, {company.hoursTime}</p>
+          </div>
+          <div className="relative lg:col-span-7">
+            <InquiryForm d={d.form} readyLabel={d.sector.information} sectors={[toSectorOption(s)]} fixedSector={slug} phone={company.phonePrimary} email={company.email} legalHref={to('/legal#inquiries')} />
+          </div>
+        </div>
+      </section>
+
+      <SectorIndex id="related" heading={d.sector.related}
+        sectors={related.map((r) => ({ href: to(`/insurance-solutions/${r.slug}`), name: r.name, summary: r.summary, image: r.image, position: r.imagePosition, film: filmFor(r.image) }))} />
+
+      <JsonLd data={sectorSchema(s)} />
+      <JsonLd data={faqSchema(s.faqs)} />
+    </>
+  );
+}

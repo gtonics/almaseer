@@ -1,3 +1,0 @@
-import type { Metadata } from 'next'; import './globals.css'; import Header from '@/components/Header'; import Footer from '@/components/Footer';
-export const metadata:Metadata={title:{default:'Al Maseer Insurance | Protecting Business. Empowering Confidence.',template:'%s | Al Maseer Insurance'},description:'Al Maseer Insurance is a Baghdad-based general insurer with expertise in industrial and commercial risks and connections to international insurance markets.',metadataBase:new URL('https://www.al-maseer.com')};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main>{children}</main><Footer/></body></html>}

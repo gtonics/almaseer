@@ -1,0 +1,57 @@
+contractHeading: First, know what you signed
+contractBody: >-
+  One clause in a contract can make you pay for a loss you did not cause. Choose a clause to see what
+  it asks of you, and which cover answers it.
+contractNote: Sample wording, to show how we read a contract. Yours will differ.
+clauses:
+  - text: The Contractor shall indemnify the Company against all claims arising from the Works.
+    phrase: indemnify the Company
+    meaning: >-
+      If someone is hurt or their property is damaged, the claim comes to you, even when the Company is
+      the one being sued.
+    cover: Public liability
+    sector: liability
+  - text: The Contractor shall insure the Works, plant and materials against all risks until handover.
+    phrase: against all risks until handover
+    meaning: >-
+      Damage before handover is yours to put right. That includes hired machines you would have to repair
+      or replace.
+    cover: Contractors all risks
+    sector: construction
+  - text: The Contractor’s insurers shall waive all rights of subrogation against the Company.
+    phrase: waive all rights of subrogation
+    meaning: >-
+      Your insurer gives up its right to recover money from the Company after paying your claim. The
+      policy itself has to say so.
+    cover: A clause we can add to a policy
+    sector: liability
+  - text: All policies shall be issued by an insurer licensed in Iraq.
+    phrase: licensed in Iraq
+    meaning: >-
+      A policy issued abroad does not meet this clause on its own. Al Maseer is licensed by the Iraqi
+      Insurance Diwan.
+    cover: Local policy, licence 28/2012
+    sector: ''
+journeyHeading: Then insure it from ship to switch-on
+journeyBody: 'An example: one gas turbine on its way to a power plant in Iraq.'
+stages:
+  - place: At sea
+    title: Marine cargo
+    text: The turbine is insured while it crosses the world, for this trip or for the life of the project.
+    sector: transportation
+    image: /images/pages/international-businesses/image.jpg
+  - place: On the road
+    title: Inland transit
+    text: From the port it travels to site. This covers goods moving in and around Iraq.
+    sector: transportation
+    image: /images/sectors/transportation/image.jpg
+  - place: On site
+    title: Erection all risks
+    text: The most delicate days are the lift and the installation. This covers items while they are being erected.
+    sector: construction
+    image: /images/sectors/construction/image.jpg
+  - place: Running
+    title: Material damage
+    text: Once the plant is running, buildings, plant and machinery are insured up to the policy limit.
+    sector: energy
+    image: /images/sectors/energy/image.jpg

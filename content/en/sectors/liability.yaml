@@ -1,0 +1,171 @@
+name: Liability Insurance
+shortName: Liability
+order: 3
+image: /images/sectors/liability/image.jpg
+imagePosition: 50% 40%
+summary: >-
+  Public, product, employers and professional liability, written to the terms operators and
+  principals require.
+headline: Liability insurance for the claims others can bring against you
+intro: >-
+  If your business injures someone or damages their property through negligence, you may have to
+  compensate them. Liability insurance covers that exposure, and in Iraq it is often a condition of
+  the contract itself.
+audienceLead: Any business that sells products or provides services to customers.
+covers:
+  - title: Public liability
+    text: >-
+      Your legal liability for death or injury to third parties other than your own employees, and
+      for damage to their property.
+  - title: Product liability
+    text: Your legal liability for injury or damage arising from products your business supplies.
+  - title: Employers liability
+    text: >-
+      Your legal liability for death or injury to employees caused by your negligence as an
+      employer. Workers’ compensation, which does not depend on liability, can be added.
+  - title: Professional indemnity
+    text: >-
+      Your legal liability for professional negligence, such as failing to use reasonable skill and
+      care in design.
+  - title: Sudden and unforeseen pollution
+    text: >-
+      An extension to public liability for pollution caused by a sudden, specific and identifiable
+      event. Not available on its own.
+  - title: Contingent motor
+    text: >-
+      Liability arising from motor vehicles, sitting above a separate primary motor cover that must
+      already be in place.
+risks:
+  - A third-party claim that exceeds your policy limit
+  - Liability you accepted in a contract
+  - Injury to employees at work
+  - Design or professional error
+  - Defective products
+  - Subcontractors who are not covered by your policy
+considerations:
+  - title: Your liability is not capped at your limit
+    text: >-
+      If a claim exceeds the limit of your policy, you remain liable for the difference. A contract
+      minimum is not the same as an adequate limit.
+  - title: Primary and excess
+    text: >-
+      Cover can be built from a primary policy with one or more excess layers above it, on an annual
+      or project basis.
+  - title: Contract clauses
+    text: >-
+      Our standard wording can include joint insured, indemnity to principal, cross liabilities,
+      waiver of subrogation and 30 days’ notice clauses. We need the principal’s wording or the
+      contract itself.
+  - title: Subcontractors
+    text: >-
+      Supply-and-fix and labour-only subcontractors are covered only if you declared them when cover
+      began and they were specifically added.
+  - title: Captives
+    text: >-
+      Al Maseer is used to working with captives and will discuss how yours could take part in the
+      programme.
+audiences:
+  - Oil operators and oilfield contractors
+  - Building and general contractors
+  - Factory and office owners
+  - Architects, engineers and consultants
+  - Equipment suppliers
+  - Businesses of any size, from sole traders to multinationals
+information:
+  - >-
+    Company name and address, with details of directors and shareholders for sanctions and
+    anti-money-laundering checks
+  - The full contract or works specification
+  - Statement of work and timescale
+  - Turnover for the project or year, wages, and number of staff
+  - The cover and limits you need
+  - Details of the principal and any joint insureds
+  - Confirmation of claims and incidents over the past five years
+limits:
+  show: true
+  rows:
+    - label: Public liability, oil operators
+      value: USD 2.5m to USD 100m+
+    - label: Public liability, contractors
+      value: USD 100k to USD 25m+
+    - label: Public liability, general work
+      value: USD 100k to USD 10m+
+    - label: Products liability
+      value: USD 100k to USD 25m+
+    - label: Employers liability
+      value: USD 25k to USD 10m+
+    - label: Professional indemnity
+      value: USD 100k to USD 25m+
+support:
+  - title: Policy forms
+    text: >-
+      We use recognised wordings, notably Combined Liability PC94a and Excess Liability LSW244,
+      amended by endorsement for risks in Iraq.
+  - title: Policy period
+    text: >-
+      Cover can run for less than a year, or over several years for projects and draw-down
+      contracts.
+  - title: Large-loss experience
+    text: >-
+      The team has handled large liability claims in sectors from energy to pharmaceuticals and
+      works with the major international loss adjusters active in the region.
+faqs:
+  - question: My contract requires certain clauses. Will you include them?
+    answer: >-
+      Normally yes, unless a clause is unreasonable or does not apply to the class of business, in
+      which case we will tell you. We always ask for a copy of the contract on liability policies so
+      that we understand what we are covering.
+  - question: Are my subcontractors covered?
+    answer: >-
+      Only if you declared that cover was required for them when the policy began, they were
+      specifically added to the definition of insured, and all payments to them have been declared.
+      Your contract may also require them to carry their own insurance.
+  - question: Who are your reinsurers for liability?
+    answer: >-
+      Where the limit of indemnity exceeds USD 1m we use recognised reinsurance markets, normally
+      rated S&P A- or equivalent, or higher.
+  - question: I need an urgent indication for a tender. Can you help?
+    answer: >-
+      Sometimes. With the project specification and the relevant financial information we may be
+      able to give you a very rough indication of cost. An indication is not a quotation and is not
+      binding. A bindable figure needs full underwriting information.
+
+
+      For projects that will not start for some time we cannot commit to pricing, because
+      reinsurance rates for Iraq can move.
+  - question: Why can you not always quote within my deadline?
+    answer: >-
+      Arranging cover correctly means checking contract terms, asking questions and often speaking
+      to reinsurers in other time zones with different working weeks. That cannot be done well in 24
+      to 48 hours.
+
+
+      Larger or more complex risks usually need at least 14 days, and longer where possible.
+inquiryFields:
+  - id: coverType
+    label: Cover needed
+    type: select
+    options:
+      - Public liability
+      - Product liability
+      - Employers liability
+      - Professional indemnity
+      - Combined package
+      - Not sure yet
+  - id: limit
+    label: Limit required by contract, if known
+    type: text
+    options: []
+documents:
+  - key-facts-liability
+related:
+  - construction
+  - energy
+  - commercial-property
+seoTitle: Liability Insurance in Iraq for Contractors and Companies
+seoDescription: >-
+  Public, product, employers and professional liability insurance in Iraq, with the clauses oil
+  operators and principals commonly require.
+keywords: >-
+  public liability product liability employers workers compensation professional indemnity PI third
+  party pollution excess

@@ -1,0 +1,154 @@
+name: Personal Accident & Travel
+shortName: Accident & Travel
+order: 4
+image: /images/sectors/personal-accident-travel/image.jpg
+imagePosition: 50% 60%
+summary: >-
+  Protection for people working in, and travelling to and from, Iraq and other high-risk
+  territories.
+headline: Personal accident and travel cover for people who work where risk is real
+intro: >-
+  An accident, a medical emergency or political unrest can leave a traveller isolated. Al Maseer
+  specialises in cover for people who work in or travel to high-risk areas, and helps employers meet
+  their duty of care.
+audienceLead: >-
+  Employers and individuals who need protection against injury or death by accident, or cover for a
+  trip.
+covers:
+  - title: Personal accident
+    text: >-
+      A benefit paid if an insured person is injured, disabled or killed in an accident. It can be a
+      fixed sum or a multiple of salary.
+  - title: Emergency medical and repatriation
+    text: >-
+      Medical expenses following an accident or illness during a trip and, if needed, repatriation
+      home.
+  - title: Political and natural disaster evacuation
+    text: >-
+      Reasonable costs of repatriating an insured person after a defined political event or a
+      natural disaster.
+  - title: Crisis management
+    text: >-
+      Fees for a crisis response consultant, and pre-approved extra expenses, during a defined
+      crisis event.
+  - title: Travel disruption and belongings
+    text: >-
+      Cancellation and curtailment, missed departure and delay, personal liability, baggage, money
+      and business equipment.
+  - title: Passive war and terrorism
+    text: >-
+      Can be included in personal accident cover for an additional premium, where the insured person
+      takes no active part. Specific exclusions apply.
+risks:
+  - Injury to staff at remote or high-risk sites
+  - Medical emergencies far from suitable care
+  - Political unrest during a business trip
+  - Contract terms that require cover for the workforce
+  - Replacing an employee who cannot travel
+considerations:
+  - title: High-risk territories
+    text: >-
+      Al Maseer maintains a list of high-risk territories, and Iraq is on it. The list can change at
+      short notice, so check with us before you buy. Travel bans and sanctions still apply.
+  - title: When cover applies
+    text: Personal accident cover can be arranged for 24 hours a day or for occupational accidents only.
+  - title: Age limits
+    text: >-
+      Personal accident cover is standard from 16 to 65, and travel from 0 to 69. Older applicants
+      can be considered with more information.
+  - title: Pre-existing conditions
+    text: >-
+      These are excluded unless declared and accepted in writing. Some controlled conditions can be
+      considered.
+  - title: Who we cannot cover
+    text: Members of armed forces or militias, and anyone subject to an individual sanctions order.
+  - title: Captives
+    text: >-
+      Al Maseer is used to working with captives and will discuss how yours could take part in the
+      programme.
+audiences:
+  - Companies with staff in or travelling to Iraq
+  - Security and mine-clearance companies
+  - Contractors with project workforces
+  - NGOs and consultants
+  - Journalists and media teams, subject to territory
+  - Individual travellers, including Schengen visa applicants
+information:
+  - >-
+    Company name and address, with details of directors and shareholders for sanctions and
+    anti-money-laundering checks
+  - 'A schedule of people to be covered: name, age, occupation and salary where relevant'
+  - Dates of travel, or the start date for annual cover
+  - Every country you will visit or pass through
+  - The limits you need
+  - Claims history for the past five years
+limits:
+  show: true
+  rows:
+    - label: Personal accident, death and capital sums
+      value: Normally up to 7 times salary, or 5 times for local nationals
+    - label: Emergency medical, travel package
+      value: USD 25,000 to USD 1m+
+    - label: Political or natural disaster evacuation
+      value: USD 50,000 to USD 1m per incident
+support:
+  - title: Trip lengths
+    text: From a few days up to a full year, including multi-trip policies for frequent travellers.
+  - title: Travel regions
+    text: >-
+      High-risk territories, Europe including a Schengen policy, and worldwide with or without North
+      America.
+  - title: Main exclusions
+    text: >-
+      These include cosmetic surgery, undeclared pre-existing conditions, unattended property, and
+      active participation in war. Your quotation includes a specimen wording with the exclusions
+      that apply.
+faqs:
+  - question: How is travel medical cover different from private medical insurance?
+    answer: >-
+      Travel insurance covers treatment in an emergency. A private medical policy also covers
+      routine treatment, usually with wider cover and more treatment options.
+  - question: Do you cover individuals as well as companies?
+    answer: >-
+      Yes. We offer travel policies to private travellers and to companies, from one person to as
+      many as you need. Our Schengen policy is designed to meet visa insurance requirements for
+      Iraqi travellers.
+  - question: How do I change my travel policy?
+    answer: >-
+      For trip-specific cover, contact us with your policy number, the date you bought it and the
+      changes you need. We will confirm by email and send updated documents.
+  - question: Are sports and activities covered?
+    answer: >-
+      Many leisure activities can be covered, and others can be considered on request. Professional
+      sport is not included under package cover.
+inquiryFields:
+  - id: coverType
+    label: Cover needed
+    type: select
+    options:
+      - Personal accident
+      - Business travel
+      - Individual travel
+      - Schengen travel
+      - Personal accident and travel
+  - id: people
+    label: Number of people
+    type: text
+    options: []
+  - id: territories
+    label: Countries of work or travel
+    type: text
+    options: []
+documents:
+  - key-facts-pa-travel
+related:
+  - private-medical
+  - energy
+  - liability
+seoTitle: Personal Accident and Travel Insurance in Iraq
+seoDescription: >-
+  Personal accident and travel insurance for people working in Iraq and other high-risk territories,
+  with medical, evacuation and Schengen options.
+keywords: >-
+  travel PA personal accident schengen visa evacuation repatriation high risk territory medical
+  emergency employee

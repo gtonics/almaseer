@@ -1,6 +1,0 @@
-'use client';
-import Link from 'next/link';
-import { useState } from 'react';
-import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
-import { nav, services } from '@/lib/content';
-export default function Header(){ const [open,setOpen]=useState(false); const [drop,setDrop]=useState(false); return <header className="header"><div className="topline"><div className="container topinner"><span>Insurance expertise rooted in Iraq. Connected to global markets.</span><div><a href="mailto:info@al-maseer.com">info@al-maseer.com</a><span>+964 770 055 5624</span></div></div></div><div className="container navwrap"><Link href="/" className="brand"><span className="brandmark">M</span><span>AL MASEER<small>INSURANCE</small></span></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><nav className={open?'navlinks show':'navlinks'}>{nav.map((n)=><div className="navitem" key={n.href}><Link href={n.href} onClick={()=>setOpen(false)}>{n.label}{n.href==='/insurance'&&<ChevronDown size={13}/>}</Link>{n.href==='/insurance'&&<div className="dropdown">{services.map(s=><Link key={s.slug} href={`/insurance/${s.slug}`}>{s.title}</Link>)}</div>}</div>)}<Link className="navcta" href="/contact">Discuss your needs <ArrowUpRight size={15}/></Link></nav></div></header> }

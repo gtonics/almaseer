@@ -1,0 +1,74 @@
+import 'server-only';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { cache } from 'react';
+import { createReader } from '@keystatic/core/reader';
+import { config } from '@keystatic/core';
+import { contentFor } from '../../keystatic.config';
+import type { Locale } from '@/i18n/config';
+
+const readerFor = cache((locale: Locale) =>
+  createReader(process.cwd(), config({ storage: { kind: 'local' }, ...contentFor(locale) })),
+);
+
+async function must<T>(value: Promise<T | null>, what: string): Promise<T> {
+  const result = await value;
+  if (!result) throw new Error(`Missing content: ${what}`);
+  return result;
+}
+
+export const getCompany = cache((l: Locale) => must(readerFor(l).singletons.company.read(), 'company'));
+export const getFacts = cache((l: Locale) => must(readerFor(l).singletons.facts.read(), 'facts'));
+export const getMarket = cache((l: Locale) => must(readerFor(l).singletons.market.read(), 'market share'));
+export const getStory = cache((l: Locale) => must(readerFor(l).singletons.story.read(), 'homepage story'));
+export const getPeople = cache((l: Locale) => must(readerFor(l).singletons.people.read(), 'people'));
+export const getGeneralFaqs = cache(
+  async (l: Locale) => (await must(readerFor(l).singletons.generalFaqs.read(), 'general FAQs')).faqs,
+);
+
+export const getSectors = cache(async (l: Locale) => {
+  const all = await readerFor(l).collections.sectors.all();
+  return all
+    .map(({ slug, entry }) => ({ slug, ...entry, image: entry.image ?? '/images/sectors/energy/image.jpg' }))
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+});
+export type Sector = Awaited<ReturnType<typeof getSectors>>[number];
+
+export const getSector = cache(async (l: Locale, slug: string) =>
+  (await getSectors(l)).find((s) => s.slug === slug),
+);
+
+export const getPage = cache(async (l: Locale, slug: string) => {
+  const page = await must(readerFor(l).collections.pages.read(slug), `page "${slug}"`);
+  return {
+    ...page,
+    /** A section by its ID. Returns undefined if an editor has removed it, so layouts can skip it. */
+    section: (id: string) => page.sections.find((s) => s.id === id),
+  };
+});
+export type Section = NonNullable<ReturnType<Awaited<ReturnType<typeof getPage>>['section']>>;
+
+export const getDocuments = cache(async (l: Locale) => {
+  const all = await readerFor(l).collections.documents.all();
+  return all
+    .filter(({ entry }) => entry.published)
+    .map(({ slug, entry }) => {
+      // Prefer a file in public/documents; fall back to the old site until it has been migrated.
+      const local = entry.file || `/documents/${slug}.pdf`;
+      const hasLocal = existsSync(path.join(process.cwd(), 'public', local));
+      return { slug, title: entry.title, category: entry.category, summary: entry.summary, date: entry.date,
+        order: entry.order ?? 99, href: hasLocal ? local : entry.legacyUrl };
+    })
+    .filter((d) => d.href)
+    .sort((a, b) => a.order - b.order);
+});
+export type SiteDocument = Awaited<ReturnType<typeof getDocuments>>[number];
+
+/** The parts of a sector that client components need. Keeps the rest out of the page payload. */
+export const toSectorOption = (s: Sector) => ({
+  slug: s.slug,
+  name: s.name,
+  information: [...s.information],
+  fields: s.inquiryFields.map((f) => ({ id: f.id, label: f.label, type: f.type, options: [...f.options] })),
+});
+export type SectorOption = ReturnType<typeof toSectorOption>;

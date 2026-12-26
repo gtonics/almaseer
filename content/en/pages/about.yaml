@@ -1,0 +1,94 @@
+title: About Us
+heading: Built in Baghdad to insure complex risk
+intro: >-
+  Al Maseer is an Iraqi-owned general insurer with particular expertise in industrial and commercial
+  risk.
+image: /images/pages/about/image.jpg
+seoTitle: About Al Maseer Insurance, Baghdad
+seoDescription: >-
+  The history, leadership, advisory board and regulatory standing of Al Maseer Insurance, an
+  Iraqi-owned general insurer based in Baghdad since 2011.
+sections:
+  - id: overview
+    heading: A specialist in risks others find difficult
+    body: >-
+      Insurance for a refinery contractor, a road project or an armoured fleet is rarely standard.
+      It has to match a contract, comply with Iraqi regulation and satisfy the reinsurers who stand
+      behind it.
+
+
+      That is the work Al Maseer was set up to do. Our people have spent their careers on complex
+      insurance problems and claims, in Iraq and internationally, and have often been called in to
+      put right policies that were badly arranged.
+    items: []
+  - id: history
+    heading: Our history
+    body: ''
+    items:
+      - title: '2011'
+        text: Al Maseer is founded in Baghdad.
+      - title: '2012'
+        text: >-
+          The company is licensed by the Iraqi Insurance Diwan and writes its first policy, for a
+          construction risk.
+      - title: '2015'
+        text: >-
+          The International Advisory Board is created to advise on compliance, risk management and
+          training.
+      - title: '2017'
+        text: Private medical insurance is launched in November after two years of research.
+  - id: purpose
+    heading: Vision and mission
+    body: ''
+    items:
+      - title: Vision
+        text: >-
+          To set the standard among insurance providers in Iraq through continuous improvement and
+          innovation, and to be our clients’ first choice for insurance and risk management.
+      - title: Mission
+        text: >-
+          To lead in superior insurance products that protect our clients’ future, while upholding
+          high ethical and professional standards.
+  - id: message
+    heading: From our Chairman
+    body: >-
+      Our roots lie in energy, construction and liability. As Iraq has grown, so has demand for a
+      wider range of cover against losses the country cannot afford to pay for itself.
+
+
+      Some of these insurances are new to Iraq, but we know where the knowledge resides to design
+      them for our needs here.
+    items:
+      - title: Arak Fadhil Hameed Al-Bayati
+        text: Chairman and Co-Founder
+  - id: people
+    heading: Leadership
+    body: >-
+      Behind the leadership team are in-house specialists in underwriting, claims, motor
+      engineering, medical claims, accounts and IT.
+    items: []
+  - id: advisory
+    heading: International Advisory Board
+    body: >-
+      Created in 2015, the board advises on compliance, corporate risk management and staff
+      training, and supports the development of our risk controls.
+    items: []
+  - id: regulation
+    heading: Regulated by the Iraqi Insurance Diwan
+    body: >-
+      Al Maseer is a licensed Iraqi insurance and reinsurance company. The Diwan, established under
+      Law No. 10 of 2005, renews insurers’ licences each year. A copy of our licence certificate is
+      available on request.
+    items: []
+  - id: markets
+    heading: International market relationships
+    body: >-
+      We work with regional, London, European and Far East insurance and reinsurance markets,
+      including Lloyd’s. Relationships in London, Dubai and Singapore help us place risks that need
+      more capacity than one market can offer.
+    items: []
+  - id: cta
+    heading: Speak to the people in Baghdad
+    body: >-
+      Tell us about your project or your operations. You will have direct access to the person who handles your account.
+    items: []

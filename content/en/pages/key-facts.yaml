@@ -1,0 +1,93 @@
+title: Key Facts
+heading: Corporate information centre
+intro: >-
+  Licensing, governance, policies and documents, in one place for clients, brokers and compliance
+  teams.
+image: /images/pages/key-facts/image.jpg
+seoTitle: Key Facts and Corporate Information
+seoDescription: >-
+  Licensing, governance, solvency, company policies and downloadable documents for Al Maseer
+  Insurance, Baghdad.
+sections:
+  - id: regulatory
+    heading: Regulation and licensing
+    body: ''
+    items: []
+  - id: structure
+    heading: Corporate structure and governance
+    body: >-
+      Al Maseer uses a three lines of defence model, which separates the people who take on risk
+      from those who control it and those who check it.
+    items:
+      - title: 'First line: operations'
+        text: Staff and managers who own and control risk in the areas they run.
+      - title: 'Second line: risk and compliance'
+        text: Coordinates, supports and oversees the risk management framework.
+      - title: 'Third line: assurance'
+        text: Internal and external audit, independent of the first two lines.
+  - id: solvency
+    heading: Solvency and accounting
+    body: >-
+      Solvency is an insurer’s ability to pay claims when they fall due. Al Maseer uses a global
+      firm of auditors, and has invested in its own policy, claims and accounting system to support
+      reporting under IFRS 17, the international standard for insurance contracts.
+    items: []
+  - id: documents
+    heading: Policies and documents
+    body: >-
+      Company policies reflect the Board’s position at 1 January 2022 and can change without notice.
+      Contact us for the current version.
+    items: []
+  - id: quotations
+    heading: How our quotations work
+    body: ''
+    items:
+      - title: Indication
+        text: A rough, non-binding guide to cost, given on limited information.
+      - title: Quotation
+        text: Open for a set number of days. After that, terms may change or no longer be available.
+      - title: Subject to
+        text: Conditions that must be completed and accepted by us in writing before cover can begin.
+      - title: On risk
+        text: >-
+          Cover is in force only once we confirm it in writing, following payment and your formal
+          instructions.
+  - id: glossary
+    heading: Insurance terms explained
+    body: ''
+    items:
+      - title: Primary cover
+        text: The policy that responds first to a loss, after any deductible, until its limit is used.
+      - title: Excess cover
+        text: >-
+          A policy that sits above the primary cover and responds once the primary limit is
+          exhausted.
+      - title: Indemnity
+        text: >-
+          Compensation. Under a liability policy, the sum payable to a third party for loss the
+          insured is legally liable for.
+      - title: Contractors all risks (CAR)
+        text: >-
+          Cover for physical loss or damage on a construction site, used mainly for building and
+          civil works.
+      - title: Erection all risks (EAR)
+        text: >-
+          Cover for physical loss or damage while machinery and equipment are being installed and
+          tested.
+      - title: Principal-controlled insurance
+        text: >-
+          A programme arranged by the project owner, extended to include contractors and
+          subcontractors.
+      - title: COPE
+        text: >-
+          Construction, occupation, protection and exposure: the four sets of facts used to assess a
+          property risk.
+      - title: DIC and DIL
+        text: >-
+          Difference in conditions and difference in limits: cover that fills gaps between a local
+          policy and a global programme.
+  - id: cta
+    heading: Need something that is not here?
+    body: >-
+      Brokers, compliance teams and clients can ask us for current certificates and policies.
+    items: []

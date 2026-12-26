@@ -1,0 +1,19 @@
+import type { MetadataRoute } from 'next';
+import { localePath, locales } from '@/i18n/config';
+import { getSectors } from '@/lib/content';
+import { absolute } from '@/lib/seo';
+
+const pages: [string, number][] = [
+  ['/', 1], ['/insurance-solutions', 0.9], ['/iraqi-businesses', 0.8], ['/international-businesses', 0.8], ['/about', 0.7],
+  ['/key-facts', 0.6], ['/claims', 0.6], ['/contact', 0.8], ['/faqs', 0.5], ['/legal', 0.2],
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const all = await Promise.all(
+    locales.map(async (l) => {
+      const sectors = (await getSectors(l)).map((s) => [`/insurance-solutions/${s.slug}`, 0.9] as [string, number]);
+      return [...pages, ...sectors].map(([path, priority]) => ({ url: absolute(localePath(l, path)), priority, changeFrequency: 'monthly' as const }));
+    }),
+  );
+  return all.flat();
+}

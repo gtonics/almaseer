@@ -1,0 +1,59 @@
+title: Claims
+heading: When a loss happens, experience matters
+intro: >-
+  Local claims are handled in house in Baghdad. Large and complex losses are managed with
+  international loss adjusters and reinsurers.
+image: /images/pages/claims/image.jpg
+seoTitle: Insurance Claims in Iraq
+seoDescription: >-
+  How Al Maseer handles insurance claims in Iraq, from motor and medical claims settled locally to
+  complex losses with international adjusters.
+sections:
+  - id: local
+    heading: Handled in Baghdad
+    body: For everyday claims, our own team assesses, approves and settles.
+    items:
+      - title: Motor
+        text: >-
+          Our motor engineer works with dealers and independent repairers across Iraq. We settle
+          authorised repairs directly, less any deductible or uncovered cost. Repairs carry a
+          12-month guarantee.
+      - title: Private medical
+        text: >-
+          Claims are reviewed by a team that includes medical practitioners. Out-patient treatment
+          below USD 500 normally needs no pre-approval.
+      - title: Accident, travel, smaller property and liability
+        text: Most local losses can be dealt with in house.
+  - id: complex
+    heading: Large and complex losses
+    body: >-
+      Our senior team and advisers have handled complex losses from both the direct and the
+      reinsurance side, across property, business interruption, construction and marine.
+
+
+      For international programmes we understand how claims cut-through and settlement clauses work
+      in practice. We act as the local link with government entities, ministries and subcontractors.
+    items: []
+  - id: prepare
+    heading: What to have ready
+    body: >-
+      Contact us as soon as you can after a loss. Your policy sets out your notification duties, and
+      these details will help us start.
+    items:
+      - title: Policy number
+        text: And the name of the insured.
+      - title: What happened
+        text: Date, time, location and a short description.
+      - title: Evidence
+        text: Photographs, reports and any correspondence from third parties.
+      - title: A contact on site
+        text: Someone we or an adjuster can speak to.
+  - id: report
+    heading: Report a loss
+    body: >-
+      If anyone is in danger, contact the emergency services first.
+
+
+      Use this form for a loss under an Al Maseer policy. Do not wait until you have every detail.
+      You can send the rest later.
+    items: []

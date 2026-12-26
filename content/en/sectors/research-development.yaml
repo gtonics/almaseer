@@ -1,0 +1,86 @@
+name: Research & Development
+shortName: R&D
+order: 8
+image: /images/sectors/research-development/image.jpg
+imagePosition: 50% 50%
+summary: New insurance products for the sectors Iraq’s economy will need as it diversifies.
+headline: Developing the insurance Iraq will need next
+intro: >-
+  An economy that relies on oil will need other sectors to grow. We are researching products for
+  those sectors with reinsurance specialists, and we are open to ideas from the companies that would
+  use them.
+audienceLead: Companies, banks and organisations with a risk that existing policies do not address.
+covers:
+  - title: Food and agriculture
+    text: >-
+      In research: crop loss, failure to germinate and weather-related exposures, livestock, and
+      food processing.
+  - title: Banking
+    text: >-
+      In research: principal-owned contract works cover, block buildings insurance for lenders, and
+      marine open cover for shipments under letters of credit.
+  - title: Motor trade
+    text: >-
+      Some cover is already offered to main dealers. In research: premises, stock, customers’
+      vehicles, servicing indemnity, liability and loss of profit.
+  - title: Vehicle leasing
+    text: >-
+      We have already worked with a leasing company on a tailored package protecting both the
+      lessor’s interest and the driver.
+risks:
+  - Weather and yield loss in agriculture
+  - Lender exposure to uninsured property
+  - Customer vehicles in a dealer’s care
+  - New business models without a standard policy
+considerations:
+  - title: These are not all available today
+    text: This page describes areas under research. It is not an offer of cover.
+  - title: Launch dates vary
+    text: Timing depends on many factors, above all the availability of reinsurance and market demand.
+  - title: No guarantee
+    text: We are glad to discuss an idea and its viability, but cannot promise a product will result.
+audiences:
+  - Farmers, food producers and processors
+  - Banks and mortgage lenders
+  - Main dealers and vehicle lessors
+  - Private-sector start-ups
+  - Industry associations
+information:
+  - The risk you want to transfer, in plain terms
+  - Who would be insured, and how many of them there are
+  - Any loss history or data you hold
+  - Existing contracts or regulations that apply
+limits:
+  show: false
+  rows: []
+support:
+  - title: Industry-wide solutions
+    text: >-
+      If an industry can buy a solution together, it can become affordable for everyone in it. We
+      look for those opportunities as well as individual policies.
+faqs:
+  - question: I have an idea for a type of cover. Can you help?
+    answer: >-
+      Possibly. We are happy to discuss new products with existing and potential clients, how they
+      fit our plans, and whether they are viable. We cannot guarantee an outcome.
+  - question: When will new products be available?
+    answer: Lead times vary considerably, depending on reinsurance and market demand.
+inquiryFields:
+  - id: industry
+    label: Your industry
+    type: select
+    options:
+      - Food and agriculture
+      - Banking and finance
+      - Motor trade and leasing
+      - Other
+documents: []
+related:
+  - commercial-property
+  - transportation
+  - construction
+seoTitle: Insurance Research and Development in Iraq
+seoDescription: >-
+  Al Maseer is researching insurance for agriculture, banking and the motor trade in Iraq. Discuss
+  an idea with our team.
+keywords: agriculture crop livestock food bank bancassurance dealer leasing innovation new product
