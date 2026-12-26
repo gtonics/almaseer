@@ -19,6 +19,11 @@ doors:
     action: For international businesses
     path: /international-businesses
     image: /images/pages/insurance-solutions/image.jpg
+featureHeading: Oil & Gas is our major insurance solution
+featureText: >-
+  From an operator running a field to a contractor fencing one, we write cover to meet the terms of the
+  Ministry of Oil, the state-owned oil company and the main field operator.
+featureImage: /images/scenes/kirkuk-flare.jpg
 journeyHeading: One project, insured from ship to switch-on
 journeyBody: 'An example: one gas turbine on its way to a power plant in Iraq.'
 stages:

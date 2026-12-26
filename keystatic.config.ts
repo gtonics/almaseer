@@ -241,6 +241,9 @@ export function contentFor<L extends string>(locale: L) {
             }),
             { label: 'Who we insure', itemLabel: (p) => p.fields.name.value },
           ),
+          featureHeading: required('Oil & Gas highlight: heading', 'Shown on the homepage, Iraqi Businesses and International Businesses'),
+          featureText: long('Oil & Gas highlight: text'),
+          featureImage: short('Oil & Gas highlight: picture', 'Path in the public folder'),
           journeyHeading: required('Journey: heading'),
           journeyBody: long('Journey: text', 'Says that this is an example'),
           stages: fields.array(

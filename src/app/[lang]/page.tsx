@@ -5,6 +5,7 @@ import { GuideSection } from '@/components/guide-section';
 import { Hero } from '@/components/hero';
 import { LiveField } from '@/components/live/live-field';
 import { MarketShare } from '@/components/market-share';
+import { OilGasFeature } from '@/components/oil-gas-feature';
 import { Picture } from '@/components/picture';
 import { ProjectJourney } from '@/components/project-journey';
 import { SectorIndex } from '@/components/sector-index';
@@ -60,6 +61,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       {market.show && (
         <MarketShare share={market.share ?? 0} heading={market.heading} text={market.text} source={market.source} d={d.market} />
       )}
+
+      <OilGasFeature locale={lang} />
 
       {solutions && (
         <SectorIndex heading={solutions.heading}

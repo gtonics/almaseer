@@ -1,12 +1,14 @@
 # Footage
 
-Every picture is real, at 4K or more, from Pexels. All are films except two photographs of Baghdad, which drift slowly. The [Pexels licence](https://www.pexels.com/license/) allows free commercial use and editing, and does not require credit. Do not suggest that people, brands or places shown endorse Almaseer Insurance.
+Every picture is real, at 4K or more, from Pexels. All are films except three photographs of Iraq, which drift slowly. The [Pexels licence](https://www.pexels.com/license/) allows free commercial use and editing, and does not require credit. Do not suggest that people, brands or places shown endorse Almaseer Insurance.
 
 The site never says that a film shows Almaseer Insurance's own clients, projects or premises.
 
 | Film | Main use | Source | Where it was shot |
 | --- | --- | --- | --- |
 | Refinery | Home, Energy | [Pexels 10386895](https://www.pexels.com/video/10386895/) | Not stated |
+| Refinery at dusk | Iraqi Businesses | [Pexels 10386901](https://www.pexels.com/video/10386901/) | Not stated |
+| Gas flare (photograph, 2736 by 3648, shown at half width) | Oil & Gas highlight | [Pexels 13247379](https://www.pexels.com/photo/13247379/) | Arumel, Kirkuk Governorate, Iraq, according to the page |
 | Pumpjack | Energy | [Pexels 41217556](https://www.pexels.com/video/41217556/) | Not stated. The author films in Patagonia, Argentina |
 | Cranes | Homepage project, Liability | [Pexels 32636373](https://www.pexels.com/video/32636373/) | Not stated |
 | Yard | Transportation | [Pexels 6595369](https://www.pexels.com/video/6595369/) | Not stated |

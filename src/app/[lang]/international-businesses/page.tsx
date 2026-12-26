@@ -4,6 +4,7 @@ import { CoverLayers } from '@/components/cover-layers';
 import { CtaBand } from '@/components/cta-band';
 import { GapDiagram } from '@/components/gap-diagram';
 import { LiveField } from '@/components/live/live-field';
+import { OilGasFeature } from '@/components/oil-gas-feature';
 import { PageHeader } from '@/components/page-header';
 import { ButtonLink, Points, Prose, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
@@ -48,6 +49,8 @@ export default async function InternationalBusinesses({ params }: PageProps<'/[l
           </div>
         </section>
       )}
+
+      <OilGasFeature locale={lang} />
 
       {services && (
         <section id="services" className="band">

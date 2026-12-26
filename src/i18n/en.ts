@@ -34,6 +34,8 @@ export const en = {
     iraqi: 'See how we help Iraqi businesses',
     international: 'See how we work with global programmes',
     keyFacts: 'Visit the corporate information centre',
+    oilGas: 'See Oil & Gas cover',
+    oilGasAsk: 'Discuss an oil or gas project',
     claims: 'How claims are handled',
     governance: 'See how we are governed',
     askContract: 'Ask us to read a contract',

@@ -15,6 +15,7 @@ type Film = {
 /** Real 4K footage under the Pexels licence: free for commercial use, credit optional. See docs/FOOTAGE.md. */
 export const films = {
   refinery: { id: 10386895, still: 'business-chemical-energy-fuel-10386895', files: ['10386895-sd_960_540_30fps', '10386895-hd_1280_720_30fps', '10386895-hd_1920_1080_30fps', '10386895-uhd_2560_1440_30fps', '10386895-uhd_3840_2160_30fps'], to: 14 },
+  refineryDusk: { id: 10386901, still: 'business-chemical-energy-fuel-10386901', files: ['10386901-sd_960_540_30fps', '10386901-hd_1280_720_30fps', '10386901-hd_1920_1080_30fps', '10386901-hd_2560_1440_30fps', '10386901-uhd_3840_2160_30fps'], to: 14 },
   pumpjack: { id: 41217556, still: 'pexels-photo-41217556', files: ['17660431_960_540_30fps', '17660432_1280_720_30fps', '17660433_1920_1080_30fps', '17660434_2560_1440_30fps', '17660435_3840_2160_30fps'], to: 14 },
   cranes: { id: 32636373, still: 'pexels-photo-32636373', files: ['13916853_960_540_30fps', '13916854_1280_720_30fps', '13916855_1920_1080_30fps', '13916856_2560_1440_30fps', '13916857_3840_2160_30fps'], to: 14.5 },
   yard: { id: 6595369, still: 'pexels-photo-6595369', files: ['6595369-sd_960_540_24fps', '6595369-hd_1280_720_24fps', '6595369-hd_1920_1080_24fps', '6595369-uhd_2560_1440_24fps', '6595369-uhd_3840_2160_24fps'], to: 12 },
@@ -31,9 +32,10 @@ export const films = {
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-/** Photographs of Iraq at 4K or more, also from Pexels. There is no film of these scenes, so they drift slowly instead. */
+/** Photographs of Iraq in high resolution, also from Pexels. There is no film of these scenes, so they drift slowly instead. */
 export const photos = {
   centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
+  flare: { id: 13247379, still: 'pexels-photo-13247379' },
   baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
 } as const;
 

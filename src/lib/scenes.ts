@@ -18,6 +18,8 @@ const stills: Record<string, FilmName> = {
   '04f4bcebdf4b9055af606374f914bded6e705b56': 'hospital',
   '5ba6274fce51934b2163d7ec3731b8758c2846f3': 'engineers',
   'b2ed2fa7632987633d3c101063f8c36530636966': 'centralbank',
+  '09e3dd3ad55463541dff6e7eeea6630436ab5ddb': 'flare',
+  'cb71206b7ad7f3e4c09e164c2dde04090a97c4f0': 'refineryDusk',
   'a052b965fc2fca25711739122755c4eae0dfc02f': 'baghdad',
   'd107fec0aa3d5a8f4a34a61c7760e0d7acfe8e99': 'aircraft',
   '1257d9b586a46f6ff6c22509c7c081aae90e6e4a': 'windfarm',

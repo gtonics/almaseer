@@ -111,6 +111,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
                 <div className="wrap grid grid-cols-12 gap-10 py-11">
                   <div className="col-span-3 flex flex-col items-start gap-4 border-e border-mist pe-8">
                     <p className="text-2xl font-semibold leading-tight tracking-tight [font-stretch:112%]">{d.nav.solutions}</p>
+                    {sectors[0]?.branches[0] && <TextNav href={sectors[0].branches[0].href}>{sectors[0].branches[0].label}</TextNav>}
                     <TextNav href={solutions}>{d.nav.allSolutions}</TextNav>
                     <TextNav href={`${solutions}#guide`}>{d.nav.findTeam}</TextNav>
                   </div>

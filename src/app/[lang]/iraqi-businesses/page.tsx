@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
+import { OilGasFeature } from '@/components/oil-gas-feature';
 import { PageHeader } from '@/components/page-header';
 import { RiskSection } from '@/components/risk-section';
 import { SectorIndex } from '@/components/sector-index';
@@ -11,8 +12,8 @@ import { getPage, getSectors } from '@/lib/content';
 import { filmFor } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 
-/** Sectors where local companies most often need cover, in order. */
-const featured = ['construction', 'liability', 'transportation', 'commercial-property', 'private-medical', 'energy'];
+/** Sectors where local companies most often need cover, in order. Energy always comes first. */
+const featured = ['energy', 'construction', 'liability', 'transportation', 'commercial-property', 'private-medical'];
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/iraqi-businesses'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
@@ -52,6 +53,8 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
           sectors={chosen.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, image: s.image, position: s.imagePosition, film: filmFor(s.image) }))} />
       )}
 
+      <OilGasFeature locale={lang} />
+
       {environment && (
         <section id="environment" className="band bg-offwhite">
           <div className="wrap">
@@ -71,11 +74,11 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
             <Prose text={help.body} className="mt-7 max-w-[50ch] text-lead text-slate" />
             <TextLink href={to('/claims')} className="mt-9 self-start text-lg text-blue">{d.cta.claims}</TextLink>
           </div>
-          <Photo src={image('liability') ?? ''} film={filmFor(image('liability'))} sizes="(min-width: 1024px) 95vw, 120vw" className="aspect-4/3 lg:aspect-auto lg:min-h-[46rem]" />
+          <Photo src={image('energy') ?? ''} film={filmFor(image('energy'))} sizes="(min-width: 1024px) 95vw, 120vw" className="aspect-4/3 lg:aspect-auto lg:min-h-[46rem]" />
         </section>
       )}
 
-      <CtaBand locale={lang} section={cta} image={image('construction')} label={d.cta.consultation} />
+      <CtaBand locale={lang} section={cta} image="/images/scenes/pumpjack.jpg" label={d.cta.consultation} />
     </>
   );
 }

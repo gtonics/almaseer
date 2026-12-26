@@ -49,7 +49,7 @@ export default async function SectorPage({ params }: Props) {
   const d = t(lang);
   const to = (p: string) => localePath(lang, p);
   const docs = documents.filter((x) => s.documents.includes(x.slug));
-  const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined);
+  const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
   const split = s.branches.length > 0;
 
