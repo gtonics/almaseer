@@ -1,4 +1,4 @@
-legalName: Al Maseer Insurance
+legalName: Almaseer Insurance
 email: info@al-maseer.com
 phonePrimary: +964 770 055 5624
 phoneSecondary: +964 780 055 5624
@@ -11,6 +11,9 @@ longitude: '44.395485'
 mapsUrl: https://maps.app.goo.gl/Awa4hSggwYtftPxZ9
 hoursDays: Saturday to Thursday
 hoursTime: 8:30 to 15:00, Baghdad time
+opensAt: '08:30'
+closesAt: '15:00'
+closedDay: '5'
 licenceNumber: 28/2012
 licensedSince: '2012'
 founded: '2011'

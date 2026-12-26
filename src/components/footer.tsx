@@ -19,7 +19,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     <footer className="on-dark bg-midnight text-white">
       <div className="wrap grid gap-x-10 gap-y-12 pb-14 pt-18 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <Image src="/logo-white.svg" alt="Al Maseer Insurance" width={174} height={44} unoptimized />
+          <Image src="/logo-white.svg" alt="Almaseer Insurance" width={174} height={44} unoptimized />
           <p className="mt-7 max-w-[36ch] text-steel">{d.footer.regulated} {c.regulator}. {d.footer.licence} {c.licenceNumber}.</p>
           <ul aria-label={d.contact.follow} className="mt-6 flex flex-wrap gap-x-5">
             {social.map(([name, url]) => <li key={name}><a href={url!} rel="noopener" className={link}>{name}</a></li>)}

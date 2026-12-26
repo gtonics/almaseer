@@ -1,4 +1,4 @@
-# Al Maseer Insurance website
+# Almaseer Insurance website
 
 Next.js 16, React 19, TypeScript, Tailwind CSS 4 and the Keystatic CMS. All pages are pre-rendered.
 
@@ -14,7 +14,7 @@ Needs Node 20.9 or later. To see inquiries arrive during development, set `INQUI
 
 ## Before launch
 
-1. Work through the pre-launch checklist with Al Maseer. It is kept outside this repository.
+1. Work through `docs/CONFIRM-BEFORE-LAUNCH.md` with Almaseer Insurance.
 2. Run `npm run migrate:documents` **while the old WordPress site is still online**. It copies the policy PDFs into
    `public/documents`. Until then, document links point to the old site and will break when the domain moves.
 3. Set the environment variables in `.env.example`. **The inquiry form needs an email service or a webhook.** Without
@@ -77,6 +77,6 @@ each time the Diwan publishes new figures, or clear "Show on the website" to hid
 - Blue is for actions and the current position. Do not use it as decoration.
 - Square corners, hairline rules, no drop shadows on content.
 - Numbers mark steps only when the order matters.
-- Company figures are shown as facts in a table. Do not add a statistic unless Al Maseer has confirmed it.
+- Company figures are shown as facts in a table. Do not add a statistic unless Almaseer Insurance has confirmed it.
 
 The typeface is Archivo, under the SIL Open Font License (`src/fonts/ARCHIVO-LICENSE.txt`).

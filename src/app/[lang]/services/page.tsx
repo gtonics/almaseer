@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
 import { PageHeader } from '@/components/page-header';
-import { RiskField } from '@/components/risk-field';
+import { RiskSection } from '@/components/risk-section';
 import { SectionNav } from '@/components/section-nav';
 import { ButtonLink, Photo, Prose, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
@@ -40,17 +40,7 @@ export default async function Services({ params }: PageProps<'/[lang]/services'>
 
       {overview && <SplitSection large id="overview" heading={overview.heading}><Prose text={overview.body} className="text-lead text-slate" /></SplitSection>}
 
-      {risk && (
-        <section id="risk-management" className="on-dark band bg-midnight text-white">
-          <div className="wrap">
-            <div className="mb-14 grid items-end gap-x-14 gap-y-5 lg:mb-18 lg:grid-cols-12">
-              <h2 className="max-w-[13ch] text-title lg:col-span-6">{risk.heading}</h2>
-              <p className="text-lead text-steel lg:col-span-6">{risk.body}</p>
-            </div>
-            <RiskField items={risk.items} note={d.risk.note} label={d.risk.label} />
-          </div>
-        </section>
-      )}
+      {risk && <RiskSection section={risk} d={d.risk} />}
 
       {panels.map(({ section: s, image: src, href, label }, n) => s && (
         <section key={s.id} id={s.id} className="grid lg:grid-cols-2">

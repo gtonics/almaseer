@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { watchLive, whenIdle } from './engine';
-import { films, filmSources, type FilmName } from './films';
+import { films, filmSources, type MovingName } from './films';
 
 const FADE = 700;
 
@@ -10,7 +10,7 @@ const FADE = 700;
  * Plays a silent film over its still. The still shows first and stays wherever motion is off, the connection is
  * slow or the film cannot load, so nothing depends on the film.
  */
-export function LiveFilm({ film, position, play = true }: { film: FilmName; position?: string; play?: boolean }) {
+export function LiveFilm({ film, position, play = true }: { film: MovingName; position?: string; play?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const wanted = useRef(play);
   const update = useRef(() => {});

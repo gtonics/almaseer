@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
 }
 
 /**
- * The page moves from who Al Maseer insures, to one project it covers, who stands behind the cover, what happens after a
+ * The page moves from who Almaseer Insurance insures, to one project it covers, who stands behind the cover, what happens after a
  * loss, and what to know before buying.
  */
 export default async function Home({ params }: PageProps<'/[lang]'>) {

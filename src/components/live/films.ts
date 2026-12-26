@@ -18,7 +18,8 @@ export const films = {
   yard: { id: 6595369, still: 'pexels-photo-6595369', files: ['6595369-sd_960_540_24fps', '6595369-hd_1280_720_24fps', '6595369-hd_1920_1080_24fps', '6595369-uhd_2560_1440_24fps', '6595369-uhd_3840_2160_24fps'], to: 12 },
   welder: { id: 32243438, still: 'pexels-photo-32243438', files: ['13751410_960_540_50fps', '13751411_1280_720_50fps', '13751412_1920_1080_50fps', '13751413_2560_1440_50fps', '13751414_3840_2160_50fps'], to: 6.8 },
   towers: { id: 13764227, still: 'pexels-photo-13764227', files: ['13764227-sd_960_540_24fps', '13764227-hd_1280_720_24fps', '13764227-hd_1920_1080_24fps', '13764227-uhd_2560_1440_24fps', '13764227-uhd_3840_2160_24fps'], to: 14 },
-  laboratory: { id: 8381327, still: 'pexels-photo-8381327', files: ['8381327-sd_960_540_25fps', '8381327-hd_1280_720_25fps', '8381327-hd_1920_1080_25fps', '8381327-uhd_2560_1440_25fps', '8381327-uhd_3840_2160_25fps'], to: 11.6 },
+  hospital: { id: 8381605, still: 'pexels-photo-8381605', files: ['8381605-sd_960_540_25fps', '8381605-hd_1280_720_25fps', '8381605-hd_1920_1080_25fps', '8381605-uhd_2560_1440_25fps', '8381605-uhd_3840_2160_25fps'], to: 13 },
+  engineers: { id: 8964792, still: 'adult-analyzing-appoint-architect-8964792', files: ['8964792-sd_960_540_25fps', '8964792-hd_1280_720_25fps', '8964792-hd_1920_1080_25fps', '8964792-uhd_2560_1440_25fps', '8964792-uhd_3840_2160_25fps'], to: 14 },
   aircraft: { id: 36248449, still: 'aeroplane-aircraft-airplane-airplanes-36248449', files: ['15372579_960_540_30fps', '15372580_1280_720_30fps', '15372581_1920_1080_30fps', '15372582_2560_1440_30fps', '15372583_3840_2160_30fps'], to: 6.8 },
   windfarm: { id: 9790229, still: '4-k-battery-california-clean-9790229', files: ['9790229-sd_960_540_30fps', '9790229-hd_1280_720_30fps', '9790229-hd_1920_1080_30fps', '9790229-uhd_2560_1440_30fps', '9790229-uhd_3840_2160_30fps'], to: 14 },
   ship: { id: 34043267, still: 'pexels-photo-34043267', files: ['14437632_960_540_30fps', '14437633_1280_720_30fps', '14437634_1920_1080_30fps', '14437635_2560_1440_30fps', '14437636_3840_2160_30fps'], to: 14 },
@@ -28,12 +29,22 @@ export const films = {
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-export type FilmName = keyof typeof films;
+/** Photographs of Iraq at 4K or more, also from Pexels. There is no film of these scenes, so they drift slowly instead. */
+export const photos = {
+  centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
+  baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
+} as const;
+
+export type MovingName = keyof typeof films;
+export type FilmName = MovingName | keyof typeof photos;
+export const isPhoto = (name: FilmName): name is keyof typeof photos => name in photos;
 
 /** Zooms wide page headers so that the subject sits beside the heading, not behind it. */
 export const framing: Partial<Record<FilmName, string>> = {
   ship: 'lg:ltr:origin-[0%_60%] lg:ltr:scale-[1.32]',
   samarra: 'lg:ltr:origin-[0%_30%] lg:ltr:scale-[1.38]',
+  engineers: 'lg:ltr:origin-[0%_70%] lg:ltr:scale-[1.35]',
+  centralbank: 'lg:ltr:origin-[0%_0%] lg:ltr:scale-[1.52]',
 };
 
 const sizes = [540, 720, 1080, 1440, 2160] as const;
@@ -41,11 +52,13 @@ const copied = (name: FilmName) => (local as string[]).includes(name);
 
 /** The 4K still. It comes from this site once "npm run fetch:films" has run, and from Pexels until then. */
 export function stillSource(name: FilmName) {
-  return copied(name) ? `/films/${name}.jpg` : `https://images.pexels.com/videos/${films[name].id}/${films[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
+  if (copied(name)) return `/films/${name}.jpg`;
+  if (isPhoto(name)) return `https://images.pexels.com/photos/${photos[name].id}/${photos[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
+  return `https://images.pexels.com/videos/${films[name].id}/${films[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
 }
 
 /** Film files to try in order, starting with the one that matches the screen. 4K goes to screens that can show it. */
-export function filmSources(name: FilmName, pixels: number, compact: boolean) {
+export function filmSources(name: MovingName, pixels: number, compact: boolean) {
   // Phones never need more than 1080 lines, however dense the screen.
   const best = compact ? Math.min(2, pixels > 1200 ? 2 : pixels > 600 ? 1 : 0) : pixels > 2100 ? 4 : pixels > 1200 ? 3 : pixels > 900 ? 2 : pixels > 600 ? 1 : 0;
   const film = films[name];

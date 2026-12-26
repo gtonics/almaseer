@@ -1,5 +1,5 @@
 doorsHeading: Based in Iraq, or coming to work here?
-doorsBody: Al Maseer insures both. Start with the one that fits you.
+doorsBody: Almaseer Insurance covers both. Start with the one that fits you.
 doors:
   - name: Iraqi businesses
     text: We help you see what your contracts commit you to, and buy only the cover you need.
@@ -36,7 +36,7 @@ stages:
     title: Erection all risks
     text: The most delicate days are the lift and the installation. This covers items while they are being erected.
     sector: construction
-    image: /images/sectors/construction/image.jpg
+    image: /images/scenes/cranes.jpg
   - place: Running
     title: Material damage
     text: Once the plant is running, buildings, plant and machinery are insured up to the policy limit.

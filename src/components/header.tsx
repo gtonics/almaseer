@@ -93,7 +93,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-300 ${light ? 'bg-white text-ink shadow-[0_1px_0_var(--color-mist)]' : 'on-dark text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-44 before:bg-linear-to-b before:from-midnight/90 before:via-midnight/65 before:via-40% before:to-transparent'}`}
     >
       <div className={`wrap flex items-center justify-between transition-[height] duration-300 ${solid ? 'h-18' : 'h-18 nav:h-22'}`}>
-        <Link href={home} aria-label="Al Maseer Insurance" className="relative block h-9 w-[8.9rem] shrink-0 nav:h-10 nav:w-[9.9rem]">
+        <Link href={home} aria-label="Almaseer Insurance" className="relative block h-9 w-[8.9rem] shrink-0 nav:h-10 nav:w-[9.9rem]">
           <Image src="/logo.svg" alt="" fill unoptimized className={`transition-opacity duration-300 ${light ? '' : 'opacity-0'}`} />
           <Image src="/logo-white.svg" alt="" fill unoptimized className={`transition-opacity duration-300 ${light ? 'opacity-0' : ''}`} />
         </Link>

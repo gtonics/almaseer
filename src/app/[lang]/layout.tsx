@@ -21,7 +21,7 @@ const archivo = localFont({
   display: 'swap',
 });
 
-export const metadata: Metadata = { metadataBase: new URL(siteUrl), applicationName: 'Al Maseer Insurance', formatDetection: { telephone: false } };
+export const metadata: Metadata = { metadataBase: new URL(siteUrl), applicationName: 'Almaseer Insurance', formatDetection: { telephone: false } };
 export const viewport: Viewport = { themeColor: '#071a33' };
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));

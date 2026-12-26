@@ -193,6 +193,12 @@ export function contentFor<L extends string>(locale: L) {
           mapsUrl: fields.url({ label: 'Google Maps link' }),
           hoursDays: short('Opening days'),
           hoursTime: short('Opening hours'),
+          opensAt: short('Opens at', '24-hour Baghdad time, for example 08:30. Used for the live office-hours note'),
+          closesAt: short('Closes at', 'For example 15:00'),
+          closedDay: fields.select({
+            label: 'Closed on', defaultValue: '5',
+            options: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((label, i) => ({ label, value: String(i) })),
+          }),
           licenceNumber: short('Licence number'),
           licensedSince: short('Licensed since'),
           founded: short('Founded'),
@@ -280,7 +286,7 @@ export function contentFor<L extends string>(locale: L) {
 export default config({
   storage,
   ui: {
-    brand: { name: 'Al Maseer Insurance' },
+    brand: { name: 'Almaseer Insurance' },
     navigation: {
       Content: ['pages', 'sectors', 'documents'],
       Company: ['company', 'facts', 'story', 'market', 'people', 'generalFaqs'],

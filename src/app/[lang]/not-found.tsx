@@ -4,7 +4,7 @@ import { LiveField } from '@/components/live/live-field';
 import { t } from '@/i18n';
 import { defaultLocale, localePath } from '@/i18n/config';
 
-export const metadata: Metadata = { title: 'Page not found | Al Maseer Insurance', robots: { index: false } };
+export const metadata: Metadata = { title: 'Page not found | Almaseer Insurance', robots: { index: false } };
 
 export default function NotFound() {
   const d = t(defaultLocale);

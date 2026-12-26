@@ -21,7 +21,7 @@ type Props = PageProps<'/[lang]/insurance-solutions/[slug]'>;
 /** A second film behind the risks, so that no page shows its opening film twice. Sectors without a true match get none. */
 const bands: Record<string, string> = {
   construction: '/images/sectors/liability/image.jpg',
-  liability: '/images/sectors/construction/image.jpg',
+  liability: '/images/scenes/cranes.jpg',
   transportation: '/images/pages/insurance-solutions/image.jpg',
   'commercial-property': '/images/pages/iraqi-businesses/image.jpg',
   'personal-accident-travel': '/images/pages/iraqi-businesses/image.jpg',

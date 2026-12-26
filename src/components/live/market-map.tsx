@@ -15,7 +15,7 @@ const markets: City[] = [
 const columns = Math.max(...land.map((r) => r.length));
 const place = (lon: number, lat: number) => [(lon - landOrigin.lon) / landOrigin.step / (columns - 1), (landOrigin.lat - lat) / landOrigin.step / (land.length - 1)];
 
-/** Baghdad and the reinsurance centres Al Maseer works with. Risk travels out along each route and capacity returns. */
+/** Baghdad and the reinsurance centres Almaseer Insurance works with. Risk travels out along each route and capacity returns. */
 export function MarketMap({ label, strong, className = 'max-w-xl' }: { label: string; strong: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const emphasis = useRef(strong);

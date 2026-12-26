@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 80],
     // 4K stills come from Pexels until "npm run fetch:films" has copied them to this site.
-    remotePatterns: [{ protocol: 'https', hostname: 'images.pexels.com', pathname: '/videos/**' }],
+    remotePatterns: ['/videos/**', '/photos/**'].map((pathname) => ({ protocol: 'https' as const, hostname: 'images.pexels.com', pathname })),
   },
   // Content is read from disk, so make sure it ships with server functions.
   outputFileTracingIncludes: { '/**': ['./content/**/*', './public/documents/**/*'] },

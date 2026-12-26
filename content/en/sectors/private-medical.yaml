@@ -2,7 +2,7 @@ name: Private Medical Insurance
 shortName: Private Medical
 order: 7
 image: /images/sectors/private-medical/image.jpg
-imagePosition: 50% 50%
+imagePosition: 82% 40%
 summary: Group healthcare for employers in Iraq, from Iraq-only plans to worldwide cover.
 headline: Group medical insurance built around healthcare in Iraq
 intro: >-
@@ -57,7 +57,7 @@ considerations:
       group size.
   - title: Captives
     text: >-
-      Al Maseer is used to working with captives and will discuss how yours could take part in the
+      Almaseer Insurance is used to working with captives and will discuss how yours could take part in the
       programme.
 audiences:
   - Private and public companies

@@ -40,5 +40,9 @@ for (const [, name, id, still, list, to] of source.matchAll(pattern)) {
   } catch (error) { console.error(`Could not copy ${name}: ${error.message}. It will keep coming from Pexels.`); }
   await rm(raw, { force: true });
 }
+for (const [, name, id, still] of source.matchAll(/^ {2}(\w+): \{ id: (\d+), still: '([^']+)' \}/gm)) {
+  try { await writeFile(`public/films/${name}.jpg`, await get(`https://images.pexels.com/photos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`)); done.push(name); }
+  catch (error) { console.error(`Could not copy ${name}: ${error.message}. It will keep coming from Pexels.`); }
+}
 await writeFile('src/components/live/films.local.json', `${JSON.stringify(done)}\n`);
 console.log(`${done.length} films copied. Commit public/films and films.local.json, then rebuild.`);
