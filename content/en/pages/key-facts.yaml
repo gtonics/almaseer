@@ -1,42 +1,20 @@
 title: Key Facts
 heading: Corporate information centre
 intro: >-
-  Licensing, governance, policies and documents, in one place for clients, brokers and compliance
-  teams.
-image: /images/pages/key-facts/image.jpg
+  Licensing, company facts, documents and insurance terms, in one place for clients, brokers and
+  compliance teams.
 seoTitle: Key Facts and Corporate Information
 seoDescription: >-
-  Licensing, governance, solvency, company policies and downloadable documents for Al Maseer
-  Insurance, Baghdad.
+  Licence, company facts, quotation terms, insurance terms and downloadable documents for Al
+  Maseer Insurance, Baghdad.
 sections:
   - id: regulatory
     heading: Regulation and licensing
     body: ''
     items: []
-  - id: structure
-    heading: Corporate structure and governance
-    body: >-
-      Al Maseer uses a three lines of defence model, which separates the people who take on risk
-      from those who control it and those who check it.
-    items:
-      - title: 'First line: operations'
-        text: Staff and managers who own and control risk in the areas they run.
-      - title: 'Second line: risk and compliance'
-        text: Coordinates, supports and oversees the risk management framework.
-      - title: 'Third line: assurance'
-        text: Internal and external audit, independent of the first two lines.
-  - id: solvency
-    heading: Solvency and accounting
-    body: >-
-      Solvency is an insurer’s ability to pay claims when they fall due. Al Maseer uses a global
-      firm of auditors, and has invested in its own policy, claims and accounting system to support
-      reporting under IFRS 17, the international standard for insurance contracts.
-    items: []
   - id: documents
-    heading: Policies and documents
-    body: >-
-      Company policies reflect the Board’s position at 1 January 2022 and can change without notice.
-      Contact us for the current version.
+    heading: Documents
+    body: Summaries of cover, limits and the information we need.
     items: []
   - id: quotations
     heading: How our quotations work

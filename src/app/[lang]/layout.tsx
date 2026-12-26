@@ -43,8 +43,10 @@ export default async function Layout({ children, params }: LayoutProps<'/[lang]'
           home={to('/')} contact={to('/contact')} solutions={to('/insurance-solutions')} phone={company.phonePrimary}
           before={[{ href: to('/'), label: d.nav.home }, { href: to('/about'), label: d.nav.about }]}
           after={[
+            { href: to('/services'), label: d.nav.services },
             { href: to('/iraqi-businesses'), label: d.nav.iraqi },
             { href: to('/international-businesses'), label: d.nav.international },
+            { href: to('/corporate-governance'), label: d.nav.governanceShort },
             { href: to('/key-facts'), label: d.nav.keyFacts },
           ]}
           secondary={[{ href: to('/claims'), label: d.nav.claims }, { href: to('/faqs'), label: d.nav.faqs }]}

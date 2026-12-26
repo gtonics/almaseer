@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
 import { PageHeader } from '@/components/page-header';
-import { RiskField } from '@/components/risk-field';
 import { SectorIndex } from '@/components/sector-index';
 import { ButtonLink, Photo, Prose, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
@@ -25,7 +24,7 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
   const [p, sectors] = await Promise.all([getPage(lang, 'iraqi-businesses'), getSectors(lang)]);
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
-  const [contract, options, environment, risks, help, cta] = ['contract', 'options', 'environment', 'risks', 'help', 'cta'].map(p.section);
+  const [contract, environment, risks, help, cta] = ['contract', 'environment', 'risks', 'help', 'cta'].map(p.section);
   const chosen = featured.map((slug) => sectors.find((s) => s.slug === slug)).filter((s) => s !== undefined);
   const image = (slug: string) => sectors.find((s) => s.slug === slug)?.image;
 
@@ -36,22 +35,13 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
       </PageHeader>
 
       {contract && (
-        <SplitSection large id="contract" heading={contract.heading}>
+        <SplitSection large id="contract" className="bg-offwhite" heading={contract.heading}>
           <Prose text={contract.body} className="text-lead text-slate" />
-          <TextLink href={to('/#contract')} className="mt-8 inline-block text-lg text-blue">{d.cta.sample}</TextLink>
-        </SplitSection>
-      )}
-
-      {options && (
-        <section id="options" className="on-dark band bg-midnight text-white">
-          <div className="wrap">
-            <div className="mb-14 grid items-end gap-x-14 gap-y-5 lg:mb-18 lg:grid-cols-12">
-              <h2 className="text-title lg:col-span-6">{options.heading}</h2>
-              <p className="text-lead text-steel lg:col-span-6">{options.body}</p>
-            </div>
-            <RiskField items={options.items} note={d.risk.note} label={d.risk.label} />
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-lg">
+            <TextLink href={to('/#contract')} className="text-blue">{d.cta.sample}</TextLink>
+            <TextLink href={to('/services#risk-management')} className="text-blue">{d.cta.riskWays}</TextLink>
           </div>
-        </section>
+        </SplitSection>
       )}
 
       {risks && (

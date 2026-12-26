@@ -98,7 +98,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
             {[markets, regulation].filter((s) => s !== undefined).map((s) => (
               <div key={s.id}><h2 className="max-w-[18ch] text-section">{s.heading}</h2><p className="mt-4 max-w-[54ch] text-lead text-steel">{s.body}</p></div>
             ))}
-            <TextLink href={localePath(lang, '/key-facts')} className="inline-block text-lg">{d.cta.keyFacts}</TextLink>
+            <TextLink href={localePath(lang, '/corporate-governance')} className="inline-block text-lg">{d.cta.governance}</TextLink>
           </div>
           <div className="lg:col-span-6"><MarketMap label={d.map.label} strong className="max-w-none" /></div>
         </div>

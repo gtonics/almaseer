@@ -20,20 +20,6 @@ sections:
       policy wordings and clauses that answer them. We read the contract before we propose cover. If
       it is confidential, we will sign a non-disclosure agreement.
     items: []
-  - id: options
-    heading: Four ways to deal with a risk
-    body: >-
-      No company can keep trading if it pays for major losses from cash flow. Before you buy
-      insurance, decide where each risk belongs.
-    items:
-      - title: Avoid it
-        text: Change how the work is done so that the risk does not arise.
-      - title: Reduce it
-        text: Use risk controls to make a loss less likely or smaller.
-      - title: Fund it
-        text: Pay for smaller losses from your own resources, or with bank finance if available.
-      - title: Insure it
-        text: Pass the rest to an insurer, on the right terms.
   - id: environment
     heading: The rules, in plain language
     body: >-

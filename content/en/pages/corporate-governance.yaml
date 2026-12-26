@@ -1,0 +1,77 @@
+title: Corporate Governance
+heading: How we are run, and who checks
+intro: >-
+  The controls, structure and policies that keep Al Maseer able to honour its promises to clients.
+image: /images/pages/corporate-governance/image.jpg
+seoTitle: Corporate Governance
+seoDescription: >-
+  How Al Maseer Insurance is governed: internal controls, three lines of defence, solvency and
+  audit, advisory board and company policies.
+sections:
+  - id: overview
+    heading: A promise is only as good as the company behind it
+    body: >-
+      An insurance policy may be called on years after it is bought. Good governance means having
+      the people, systems and checks to meet the law, accounting standards and regulatory
+      requirements throughout that time.
+    items: []
+  - id: controls
+    heading: The controls we have in place
+    body: ''
+    items:
+      - title: Competent people
+        text: Technically qualified staff, whose work is monitored and whose training continues.
+      - title: Outside review
+        text: >-
+          An independent international team of insurance, risk and compliance experts audits the
+          company.
+      - title: Audited accounts
+        text: A global accounting firm audits our accounts.
+      - title: Our own systems
+        text: >-
+          In-house software brings risk and financial data together, so that we can track performance
+          and calculate solvency.
+      - title: Clear standards
+        text: >-
+          Written policies on money laundering, sanctions, bribery and modern slavery, and a charter
+          for how we treat people.
+  - id: structure
+    heading: Three lines of defence
+    body: >-
+      The people who take on risk are separate from those who control it and those who check it, so
+      each line can challenge the one before.
+    items:
+      - title: 'First line: operations'
+        text: Staff and managers who own and control risk in the areas they run.
+      - title: 'Second line: risk and compliance'
+        text: >-
+          Advises the business, and checks that risk policies work, follow the law and stay within
+          the risk appetite set by the Board.
+      - title: 'Third line: assurance'
+        text: Internal and external audit, independent of the first two lines.
+  - id: solvency
+    heading: Solvency and accounting
+    body: >-
+      Solvency is an insurer’s ability to pay claims when they fall due. Al Maseer uses a global firm
+      of auditors, and has invested in its own policy, claims and accounting system to support
+      reporting under IFRS 17, the international standard for insurance contracts.
+
+
+      The same system accounts for government charges in Iraq. Mistakes there can distort prices and
+      leave an insurer short of funds.
+    items: []
+  - id: advisory
+    heading: International Advisory Board
+    body: >-
+      Created in 2015 to advise on compliance, corporate risk management and staff training.
+    items: []
+  - id: policies
+    heading: Company policies
+    body: >-
+      These reflect the Board’s position at 1 January 2022 and can change without notice. Contact us
+      for the current version.
+    items: []
+  - id: cta
+    heading: Carrying out due diligence?
+    body: Tell us what your compliance team needs. We can provide our licence certificate and current policies.
+    items: []

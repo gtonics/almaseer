@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import { FactGrid, Staircase } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
 import { DocumentList } from '@/components/document-list';
-import { LiveField } from '@/components/live/live-field';
 import { PageHeader } from '@/components/page-header';
-import { Points, Prose, SplitSection, TextLink } from '@/components/ui';
+import { Points, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 import { getCompany, getDocuments, getFacts, getMarket, getPage } from '@/lib/content';
@@ -21,9 +20,9 @@ export default async function KeyFacts({ params }: PageProps<'/[lang]/key-facts'
   const [p, facts, documents, market, company, claims] = await Promise.all([getPage(lang, 'key-facts'), getFacts(lang), getDocuments(lang), getMarket(lang), getCompany(lang), getPage(lang, 'claims')]);
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
-  const [regulatory, structure, solvency, docs, quotations, glossary, cta] =
-    ['regulatory', 'structure', 'solvency', 'documents', 'quotations', 'glossary', 'cta'].map(p.section);
-  const groups = (['policy', 'key-facts'] as const).map((c) => ({ c, list: documents.filter((x) => x.category === c) })).filter((g) => g.list.length);
+  const [regulatory, docs, quotations, glossary, cta] =
+    ['regulatory', 'documents', 'quotations', 'glossary', 'cta'].map(p.section);
+  const list = documents.filter((x) => x.category === 'key-facts');
   // The licence leads at full size, so its row is left out of the grid. The rest of that row sits under the number.
   const licence = facts.rows.find((r) => r.value.startsWith(company.licenceNumber));
   const rows = [...facts.rows.filter((r) => r !== licence).map((r) => ({ title: r.label, text: r.value })), ...(market.show ? [{ title: d.market.fact, text: `${market.share}%`, note: market.source }] : [])];
@@ -45,37 +44,14 @@ export default async function KeyFacts({ params }: PageProps<'/[lang]/key-facts'
               </div>
             )}
             <div className="mt-20"><FactGrid items={rows} /></div>
+            <TextLink href={to('/corporate-governance')} className="mt-14 inline-block text-lg text-blue">{d.cta.governance}</TextLink>
           </div>
         </section>
       )}
-
-      {structure && (
-        <section id="structure" className="on-dark relative isolate overflow-clip band bg-midnight text-white">
-          <LiveField />
-          <div className="wrap">
-            <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-12">
-              <h2 className="text-title lg:col-span-6">{structure.heading}</h2><p className="text-lead text-steel lg:col-span-6">{structure.body}</p>
-            </div>
-            {/* Three lines, one behind another. */}
-            <ol className="mt-14 space-y-1.5 lg:mt-18">
-              {structure.items.map((i, n) => (
-                <li key={i.title} style={{ '--in': `${n * 12}%` } as React.CSSProperties} className={`grid items-end gap-x-14 gap-y-2 p-6 lg:ms-[var(--in)] lg:min-h-36 lg:grid-cols-2 lg:p-8 ${['bg-blue', 'bg-blue-deep', 'bg-navy'][n]}`}>
-                  <h3 className="text-2xl lg:text-3xl">{i.title}</h3><p className="text-lead text-white/90">{i.text}</p>
-                </li>
-              ))}
-            </ol>
-            <TextLink href={to('/about#people')} className="mt-10 inline-block text-lg">{d.cta.leadership}</TextLink>
-          </div>
-        </section>
-      )}
-
-      {solvency && <SplitSection large id="solvency" heading={solvency.heading}><Prose text={solvency.body} className="text-lead text-slate" /></SplitSection>}
 
       {docs && (
-        <SplitSection id="documents" heading={docs.heading} className="bg-offwhite" aside={<p className="mt-5 max-w-[38ch] text-slate">{docs.body}</p>}>
-          <div className="space-y-14">
-            {groups.map(({ c, list }) => <div key={c}><h3 className="mb-5 text-xl">{d.documents[c]}</h3><DocumentList documents={list} d={d.documents} /></div>)}
-          </div>
+        <SplitSection id="documents" heading={docs.heading} className="bg-offwhite" aside={<><p className="mt-5 max-w-[38ch] text-slate">{docs.body}</p><TextLink href={to('/corporate-governance#policies')} className="mt-6 inline-block text-blue">{d.cta.policies}</TextLink></>}>
+          <DocumentList documents={list} d={d.documents} />
         </SplitSection>
       )}
 

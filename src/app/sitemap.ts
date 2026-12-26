@@ -5,7 +5,7 @@ import { absolute } from '@/lib/seo';
 
 const pages: [string, number][] = [
   ['/', 1], ['/insurance-solutions', 0.9], ['/iraqi-businesses', 0.8], ['/international-businesses', 0.8], ['/about', 0.7],
-  ['/key-facts', 0.6], ['/claims', 0.6], ['/contact', 0.8], ['/faqs', 0.5], ['/legal', 0.2],
+  ['/services', 0.8], ['/corporate-governance', 0.6], ['/key-facts', 0.6], ['/claims', 0.6], ['/contact', 0.8], ['/faqs', 0.5], ['/legal', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

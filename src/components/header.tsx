@@ -76,7 +76,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
   const light = solid || mega || mobile;
   const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));
   const item = (href: string) =>
-    `relative flex h-full items-center px-3 text-[0.9375rem] font-medium after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
+    `relative flex h-full items-center px-2.5 text-[0.9375rem] font-medium after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
   const link = (n: NavItem) => (
     <li key={n.href} className="h-full">
       <Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className={item(n.href)}>{n.label}</Link>
@@ -98,7 +98,8 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
 
         <nav aria-label={d.nav.label} className="hidden h-full items-center nav:flex">
           <ul className="flex h-full items-center">
-            {before.map(link)}
+            {/* The logo is the way home on wide screens, which leaves room for the rest. */}
+            {before.filter((n) => n.href !== home).map(link)}
             <li className="h-full" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
               <button ref={megaButton} type="button" aria-expanded={mega} aria-controls="mega-menu" onClick={() => { clearTimeout(timer.current); setMega(!mega); }} className={item(solutions)}>
                 {d.nav.solutions}
