@@ -48,13 +48,13 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
 
       {message && (
         <section id="message" className="on-dark band bg-blue text-white">
-          <figure className="wrap grid items-center gap-x-14 gap-y-12 lg:grid-cols-12 xl:gap-x-20">
+          <figure className="wrap grid items-start gap-x-16 gap-y-10 lg:grid-cols-[15rem_minmax(0,1fr)] xl:gap-x-24">
             {message.image && (
-              <div className="relative aspect-3/4 w-full max-w-88 overflow-hidden bg-mist lg:col-span-4 lg:max-w-none">
-                <Image src={message.image} alt={message.items[0]?.title ?? ''} fill sizes="(min-width: 64rem) 28rem, 22rem" quality={80} className="object-cover object-top" />
+              <div className="relative aspect-3/4 w-44 overflow-hidden bg-mist lg:w-60">
+                <Image src={message.image} alt={message.items[0]?.title ?? ''} fill sizes="(min-width: 64rem) 15rem, 11rem" quality={80} className="object-cover object-top" />
               </div>
             )}
-            <div className={message.image ? 'lg:col-span-8' : 'lg:col-span-12'}>
+            <div className={message.image ? '' : 'lg:col-span-2'}>
               <h2 className="text-lead font-semibold tracking-normal">{message.heading}</h2>
               <blockquote className="mt-6 lg:mt-8">
                 {message.body.split(/\n\s*\n/).filter(Boolean).map((text, i) => (

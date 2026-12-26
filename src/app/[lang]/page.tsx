@@ -9,7 +9,7 @@ import { OilGasFeature } from '@/components/oil-gas-feature';
 import { Picture } from '@/components/picture';
 import { ProjectJourney } from '@/components/project-journey';
 import { SectorIndex } from '@/components/sector-index';
-import { ButtonLink, Photo, TextLink } from '@/components/ui';
+import { ButtonLink, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 import { getCompany, getMarket, getPage, getSectors, getStory } from '@/lib/content';
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
 }
 
 /**
- * The page moves from who Almaseer Insurance insures, to one project it covers, who stands behind the cover, what happens after a
- * loss, and what to know before buying.
+ * The page moves from who Almaseer Insurance insures, to one project it covers, who stands behind the cover, and what to know
+ * before buying.
  */
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const lang = (await params).lang as Locale;
@@ -34,10 +34,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
   const sectorPath = (slug: string) => to(`/insurance-solutions/${slug}`);
-  const [solutions, expertise, claims, limits, cta] = ['solutions', 'expertise', 'claims', 'limits', 'cta'].map(p.section);
+  const [solutions, expertise, limits, cta] = ['solutions', 'expertise', 'limits', 'cta'].map(p.section);
   const layers = international.section('layers');
   const first = sectors[0];
-  const claimsImage = sectors.find((s) => s.slug === 'liability')?.image ?? first.image;
   const phone = <a href={`tel:${company.phonePrimary.replace(/\s/g, '')}`} className="link-line text-lg font-semibold"><bdi dir="ltr">{company.phonePrimary}</bdi></a>;
 
   return (
@@ -77,28 +76,6 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             <p className="mb-14 mt-6 max-w-[50ch] text-lead text-steel lg:mb-18">{expertise.body}</p>
             <CoverLayers mapLabel={d.map.label} layers={layers.items} d={d.layers} />
             <TextLink href={to('/international-businesses')} className="mt-12 inline-block text-lg">{d.cta.international}</TextLink>
-          </div>
-        </section>
-      )}
-
-      {claims && (
-        <section className="grid lg:grid-cols-2">
-          <Photo src={claimsImage} film={filmFor(claimsImage)} sizes="(min-width: 1024px) 95vw, 120vw" className="aspect-4/3 lg:aspect-auto lg:min-h-[52rem]" />
-          <div className="flex flex-col justify-center px-[clamp(1.25rem,5vw,6rem)] py-18 lg:py-28">
-            <h2 className="max-w-[15ch] text-title">{claims.heading}</h2>
-            <p className="mt-6 max-w-[44ch] text-lead text-slate">{claims.body}</p>
-            <dl className="mt-12 space-y-8">
-              {claims.items.map((i) => (
-                <div key={i.title} className="flex flex-col-reverse">
-                  <dt className="mt-1 max-w-[34ch] text-lead text-slate">{i.text}</dt>
-                  <dd className="text-[clamp(2.5rem,4.4vw,4.25rem)] font-[560] leading-none tracking-[-0.03em] [font-stretch:112%]">{i.title}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <ButtonLink href={to('/claims#report')}>{d.home.reportLoss}</ButtonLink>
-              {phone}
-            </div>
           </div>
         </section>
       )}

@@ -60,7 +60,6 @@ export const en = {
   home: {
     seeCover: 'See the cover',
     stages: 'Stages of the example project',
-    reportLoss: 'Report a Loss',
   },
   sector: {
     who: 'Who it is for',
