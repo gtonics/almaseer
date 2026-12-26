@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
+import { HistoryPanels } from '@/components/history-panels';
 import { MarketMap } from '@/components/live/market-map';
 import { PageHeader } from '@/components/page-header';
 import { Prose, SplitSection, TextLink } from '@/components/ui';
@@ -29,22 +30,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
 
       {overview && <SplitSection large id="overview" heading={overview.heading}><Prose text={overview.body} className="text-lead text-slate" /></SplitSection>}
 
-      {history && (
-        <section id="history" className="on-dark band overflow-clip bg-midnight text-white">
-          <div className="wrap">
-            <h2 className="text-section text-steel">{history.heading}</h2>
-            {/* Each year starts further along than the last. */}
-            <ol className="mt-12 space-y-12 lg:mt-16 lg:space-y-10">
-              {history.items.map((i, n) => (
-                <li key={i.title} style={{ '--along': `${n * 6}vw` } as React.CSSProperties} className="grid items-end gap-x-10 gap-y-3 lg:ms-[min(var(--along),20rem)] lg:grid-cols-[auto_minmax(0,24rem)] lg:justify-start">
-                  <h3 className="text-[clamp(5rem,1.5rem+14vw,13rem)] font-[560] leading-[0.8] tracking-[-0.055em] tabular-nums">{i.title}</h3>
-                  <p className="text-lead text-steel lg:pb-1">{i.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+      {history && <HistoryPanels heading={history.heading} items={history.items} />}
 
       {message && (
         <section id="message" className="on-dark band bg-blue text-white">

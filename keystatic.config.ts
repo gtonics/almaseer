@@ -180,7 +180,15 @@ export function contentFor<L extends string>(locale: L) {
               heading: short('Heading'),
               body: long('Text', 'Leave an empty line between paragraphs'),
               image: short('Picture', 'Path in the public folder. Used by the Chairman’s message'),
-              items: textItems('Items'),
+              items: fields.array(
+                fields.object({
+                  title: required('Title'),
+                  text: long('Text'),
+                  image: short('Picture', 'Path in the public folder. Used by the history on About Us'),
+                  position: short('Picture position', 'For example 30% 50%'),
+                }),
+                { label: 'Items', itemLabel: (p) => p.fields.title.value },
+              ),
             }),
             { label: 'Sections', itemLabel: (p) => p.fields.heading.value || p.fields.id.value },
           ),

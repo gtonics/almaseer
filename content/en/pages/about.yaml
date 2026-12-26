@@ -24,13 +24,21 @@ sections:
   items:
   - title: '2011'
     text: Almaseer Insurance is founded in Baghdad.
+    image: /images/pages/contact/image.jpg
+    position: 34% 50%
   - title: '2012'
     text: The company is licensed by the Iraqi Insurance Diwan and writes its first policy, for a construction
       risk.
+    image: /images/sectors/construction/covers/contract-works.jpg
+    position: 28% 50%
   - title: '2015'
     text: The International Advisory Board is created to advise on compliance, risk management and training.
+    image: /images/sectors/commercial-property/image.jpg
+    position: 50% 50%
   - title: '2017'
     text: Private medical insurance is launched in November after two years of research.
+    image: /images/sectors/private-medical/image.jpg
+    position: 84% 50%
 - id: purpose
   heading: Vision and mission
   body: ''
