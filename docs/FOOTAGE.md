@@ -17,12 +17,6 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 | Hospital | Private Medical | [Pexels 8381605](https://www.pexels.com/video/8381605/) | Not stated |
 | Engineers | Services | [Pexels 8964792](https://www.pexels.com/video/8964792/) | Not stated |
 | Central Bank of Iraq tower (photograph) | Construction | [Pexels 31780931](https://www.pexels.com/photo/31780931/) | Baghdad |
-| High-rise site (photograph) | Construction covers | [Pexels 41195807](https://www.pexels.com/photo/41195807/) | Not stated. The photographer is from Libya |
-| Steel erection (photograph) | Construction covers | [Pexels 29274538](https://www.pexels.com/photo/29274538/) | Not stated |
-| Roadside site (photograph) | Construction covers | [Pexels 29197533](https://www.pexels.com/photo/29197533/) | Not stated |
-| Wheel loader (photograph, the maker's name is visible) | Construction covers | [Pexels 25559745](https://www.pexels.com/photo/25559745/) | Not stated |
-| Cranes at a large site (photograph) | Construction covers | [Pexels 15532135](https://www.pexels.com/photo/15532135/) | Not stated |
-| Technician on new equipment (photograph) | Construction covers | [Pexels 20065002](https://www.pexels.com/photo/20065002/) | Not stated |
 | Baghdad at night (photograph) | Contact Us | [Pexels 5693617](https://www.pexels.com/photo/5693617/) | Baghdad |
 | Aircraft | Personal Accident & Travel | [Pexels 36248449](https://www.pexels.com/video/36248449/) | Melbourne |
 | Windfarm | Research & Development | [Pexels 9790229](https://www.pexels.com/video/9790229/) | California, according to the file name |

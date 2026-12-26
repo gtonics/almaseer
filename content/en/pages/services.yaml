@@ -30,7 +30,7 @@ sections:
   - title: Insure it
     text: Pass the rest to an insurer, on the right terms.
 - id: contract-review
-  heading: We read the contract first
+  heading: Almaseer Insurance reads the contract first
   body: 'Clauses on liability, indemnity and insurance can commit you to far more than the value of the
     job. Almaseer Insurance reads them before proposing cover, and holds wordings that answer most standard
     contract forms used in Iraq.
@@ -39,12 +39,12 @@ sections:
     If the contract is confidential, we will sign a non-disclosure agreement.'
   items: []
 - id: surveys
-  heading: We look at the site
+  heading: Almaseer Insurance looks at the site
   body: Almaseer Insurance arranges surveys of the risks we cover. Our survey partners work across the
     Middle East and North Africa, in petrochemicals and in retail, to internationally accepted standards.
   items: []
 - id: claims
-  heading: We handle the claim
+  heading: Almaseer Insurance handles the claim
   body: Local claims are handled in house in Baghdad. For large and complex losses Almaseer Insurance
     works with international loss adjusters and reinsurers.
   items: []

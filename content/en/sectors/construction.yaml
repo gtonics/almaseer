@@ -10,33 +10,25 @@ intro: The first policy Almaseer Insurance wrote, in 2012, was a contractors all
   projects.
 audienceLead: Anyone contracted to build a building or infrastructure, install machinery, or use or supply
   contractors’ plant.
-audienceImage: /images/pages/services/image.jpg
 covers:
 - title: Contractors all risks (CAR)
   text: Permanent and temporary contract works, including materials to be incorporated, construction plant
     and machinery, and clearance of debris.
-  image: /images/sectors/construction/covers/contract-works.jpg
 - title: Erection all risks (EAR)
   text: Items being erected, freight, customs duties and the cost of erection, along with associated civil
     works and clearance of debris.
-  image: /images/sectors/construction/covers/steel-erection.jpg
 - title: Third-party liability
   text: Your legal liability for death or injury to third parties other than your own employees, and for
     damage to their property, arising from the contract site.
-  image: /images/sectors/construction/covers/roadside-site.jpg
 - title: Contractors plant and machinery (CPM)
   text: Owned or leased plant, including spares if declared, within a CAR or EAR policy or as a standalone
     policy. Based on the Munich Re form.
-  image: /images/sectors/construction/covers/plant.jpg
 - title: Delay in start-up
-  text: Normally covers debt servicing, loss of fixed costs and increased cost of working. The scope varies
+  text: An extension we can consider. It normally covers debt servicing, loss of fixed costs and increased cost of working. The scope varies
     with the project.
-  extension: true
-  image: /images/sectors/construction/covers/completion.jpg
 - title: Testing, phased handover and interim operations
-  text: For a project that is commissioned in stages, or partly operates while still under construction.
-  extension: true
-  image: /images/sectors/construction/covers/commissioning.jpg
+  text: Extensions we can consider where a project is commissioned in stages, or partly operates while still
+      under construction.
 risks:
 - Damage to works before handover
 - Loss of leased plant you must repair or replace

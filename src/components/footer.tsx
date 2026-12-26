@@ -49,7 +49,7 @@ export async function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="border-t border-steel/20">
         <div className="wrap grid gap-x-10 gap-y-4 py-8 text-sm text-steel lg:grid-cols-12">
-          <p className="max-w-[80ch] lg:col-span-7">{c.disclaimer}</p>
+          <p className="max-w-[80ch] lg:col-span-7">{d.nav.english && <span className="mb-2 block text-white">{d.nav.english}</span>}{c.disclaimer}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 self-start leading-6 lg:col-span-5 lg:justify-end">
             <Link href={to('/legal')} className="hover:text-white">{d.nav.legal}</Link>
             <MotionToggle d={d.motion} />

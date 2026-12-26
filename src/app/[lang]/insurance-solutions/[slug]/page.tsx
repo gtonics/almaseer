@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { FilmBand, Ledger } from '@/components/blocks';
-import { AudiencePanel, CoverExplorer } from '@/components/cover-explorer';
 import { DocumentList } from '@/components/document-list';
 import { FaqList } from '@/components/faq-list';
 import { InquiryForm } from '@/components/inquiry-form';
@@ -87,13 +86,10 @@ export default async function SectorPage({ params }: Props) {
         <div className="mt-[clamp(4.5rem,3rem+6vw,8.5rem)]">{s.branches.map((b) => <SectorBranch key={b.id} branch={b} d={d.sector} />)}</div>
       ) : (
         <>
-      {s.covers.every((c) => c.image) ? <CoverExplorer covers={s.covers.map((c) => ({ ...c, film: filmFor(c.image) }))} d={d.sector} /> : (
-        <section id="covers" className="band">
-          <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} /></div>
-        </section>
-      )}
+      <section id="covers" className="band">
+        <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} /></div>
+      </section>
 
-      {s.audienceImage ? <AudiencePanel lead={s.audienceLead} audiences={s.audiences} image={s.audienceImage} film={filmFor(s.audienceImage)} d={{ ...d.sector, discuss: d.cta.discuss }} /> : (
       <section id="who" className="band bg-offwhite">
         <div className="wrap grid gap-x-14 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-5"><h2 className="text-title">{d.sector.who}</h2><p className="mt-6 max-w-[42ch] text-lead text-slate">{s.audienceLead}</p></div>
@@ -102,7 +98,6 @@ export default async function SectorPage({ params }: Props) {
           </ul>
         </div>
       </section>
-      )}
 
       <FilmBand id="risks" image={bands[slug]} className="band">
         <div className="wrap">

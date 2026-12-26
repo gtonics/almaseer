@@ -37,12 +37,6 @@ export const photos = {
   centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
   flare: { id: 13247379, still: 'pexels-photo-13247379' },
   baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
-  contractWorks: { id: 41195807, still: 'pexels-photo-41195807' },
-  steelErection: { id: 29274538, still: 'pexels-photo-29274538' },
-  roadsideSite: { id: 29197533, still: 'pexels-photo-29197533' },
-  plant: { id: 25559745, still: 'pexels-photo-25559745' },
-  completion: { id: 15532135, still: 'pexels-photo-15532135' },
-  commissioning: { id: 20065002, still: 'pexels-photo-20065002' },
 } as const;
 
 export type MovingName = keyof typeof films;

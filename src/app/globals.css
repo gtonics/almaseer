@@ -16,7 +16,7 @@
   --color-leaf: #2f7a3e; /* accent for light backgrounds */
   --color-alert: #a8231c;
 
-  --font-sans: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-archivo), var(--font-vazirmatn), 'Helvetica Neue', Arial, sans-serif;
 
   --text-display: clamp(2.5rem, 1.35rem + 4.6vw, 5.25rem);
   --text-display--line-height: 1.02;
@@ -166,3 +166,9 @@ summary::-webkit-details-marker { display: none; }
   .is-waiting::after { transform: scaleX(0); }
 }
 @media (prefers-reduced-motion: reduce) { .history-row::after, .history-text, .year b { transition: none; } }
+
+/* Arabic and Kurdish. Joined letters must not be spaced or squeezed, and their marks need taller lines than Latin capitals. */
+[dir='rtl'] body { line-height: 1.75; }
+[dir='rtl'] :is(h1, h2, h3, p, a, span, li, button, label):not(.tabular-nums, [dir='ltr'] *) { letter-spacing: 0; }
+[dir='rtl'] :is(h1, h2, h3, [class*='leading-']):not(.tabular-nums, [dir='ltr'] *) { line-height: 1.32; }
+[dir='rtl'] :is(p, .text-lead):not([class*='leading-']) { line-height: 1.7; }

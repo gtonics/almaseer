@@ -1,0 +1,77 @@
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import type { ReactNode } from 'react';
+import { Analytics } from './analytics';
+import { Footer } from './footer';
+import { Header } from './header';
+import { PageTransition } from './page-transition';
+import { JsonLd } from './ui';
+import { t } from '@/i18n';
+import { defaultLocale, languageOf, languages, localePath, type Locale } from '@/i18n/config';
+import { getCompany, getSectors } from '@/lib/content';
+import { organizationSchema } from '@/lib/schema-org';
+import { siteUrl } from '@/lib/seo';
+import '@/app/globals.css';
+
+const archivo = localFont({
+  src: '../fonts/archivo.woff2',
+  variable: '--font-archivo',
+  weight: '100 900',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  display: 'swap',
+});
+/** Arabic letters, including the ones that only Kurdish uses. Browsers fetch it only on pages that show them. */
+const vazirmatn = localFont({
+  src: '../fonts/vazirmatn-arabic.woff2',
+  variable: '--font-vazirmatn',
+  weight: '100 900',
+  declarations: [{ prop: 'unicode-range', value: 'U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC' }],
+  display: 'swap',
+  preload: false,
+});
+
+export const siteMetadata: Metadata = { metadataBase: new URL(siteUrl), applicationName: 'Almaseer Insurance', formatDetection: { telephone: false } };
+export const siteViewport: Viewport = { themeColor: '#071a33' };
+
+/** The page frame. Each language has its own root layout around it, so that the page loads with the right direction. */
+export async function SiteShell({ lang, children }: { lang: Locale; children: ReactNode }) {
+  const [company, sectors, english] = await Promise.all([getCompany(lang), getSectors(lang), getCompany(defaultLocale)]);
+  const { tag, dir } = languageOf(lang);
+  const d = t(lang);
+  const to = (p: string) => localePath(lang, p);
+  const whatsapp = company.whatsappEnabled && company.whatsappNumber.replace(/\D/g, '');
+
+  return (
+    <html data-scroll-behavior="smooth" lang={tag} dir={dir} className={`${archivo.variable} ${vazirmatn.variable}`}>
+      <body>
+        <a href="#main" className="absolute start-4 top-0 z-[60] -translate-y-[115%] bg-white px-5 py-3 font-semibold text-blue focus:translate-y-4">{d.skip}</a>
+        <Header
+          d={{ nav: d.nav, cta: d.cta }}
+          languages={languages.map((l) => ({ href: localePath(l.locale), name: l.name, tag: l.tag, dir: l.dir }))}
+          home={to('/')} contact={to('/contact')} solutions={to('/insurance-solutions')} phone={company.phonePrimary}
+          before={[{ href: to('/'), label: d.nav.home }, { href: to('/about'), label: d.nav.about }]}
+          after={[
+            { href: to('/services'), label: d.nav.services },
+            { href: to('/iraqi-businesses'), label: d.nav.iraqi },
+            { href: to('/international-businesses'), label: d.nav.international },
+            { href: to('/corporate-governance'), label: d.nav.governanceShort },
+            { href: to('/key-facts'), label: d.nav.keyFacts },
+          ]}
+          secondary={[{ href: to('/claims'), label: d.nav.claims }, { href: to('/faqs'), label: d.nav.faqs }]}
+          sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, branches: s.branches.map((b) => ({ href: to(`/insurance-solutions/${s.slug}#${b.id}`), label: b.name })) }))}
+        />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <Footer locale={lang} />
+        {whatsapp && (
+          <a href={`https://wa.me/${whatsapp}`} rel="noopener" className="fixed bottom-5 end-5 z-40 inline-flex min-h-12 items-center bg-leaf px-5 font-semibold text-white shadow-[0_12px_28px_-12px_rgb(7_26_51/0.6)] hover:bg-ink">
+            {d.contact.whatsapp}
+          </a>
+        )}
+        <Analytics d={d.consent} />
+        <JsonLd data={organizationSchema(english)} />
+      </body>
+    </html>
+  );
+}

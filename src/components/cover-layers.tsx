@@ -16,7 +16,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
  * reinsurance routes light up as soon as a policy responds. Expects four layers in this order: reinsurance, excess,
  * primary, deductible.
  */
-export function CoverLayers({ layers, d, mapLabel }: { layers: readonly Layer[]; d: Dictionary['layers']; mapLabel: string }) {
+export function CoverLayers({ layers, d, map }: { layers: readonly Layer[]; d: Dictionary['layers']; map: Dictionary['map'] }) {
   const [loss, setLoss] = useState(44);
   const root = useRef<HTMLDivElement>(null);
   const stop = useRef(() => {});
@@ -82,7 +82,7 @@ export function CoverLayers({ layers, d, mapLabel }: { layers: readonly Layer[];
 
       <div className="flex flex-col lg:col-span-6">
         <p aria-live="polite" className="max-lg:sr-only min-h-[3.6em] max-w-[24ch] text-balance text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] font-[560] leading-[1.18] tracking-[-0.018em] [font-stretch:110%]">{d.states[active]}</p>
-        <div className={`transition-opacity lg:my-8 duration-700 lg:-me-[min(4vw,4rem)] ${backed ? '' : 'opacity-45'}`}><MarketMap label={mapLabel} strong={backed} className="max-w-none" /></div>
+        <div className={`transition-opacity lg:my-8 duration-700 lg:-me-[min(4vw,4rem)] ${backed ? '' : 'opacity-45'}`}><MarketMap label={map.label} cities={map.cities} strong={backed} className="max-w-none" /></div>
         <div className="mt-auto max-w-[52ch]">
           <h3 className={`text-2xl transition-colors duration-500 ${backed ? 'text-lime' : ''}`}>{reinsurance.title}</h3>
           <p className="mt-2.5 text-white">{reinsurance.text}</p>

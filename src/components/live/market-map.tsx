@@ -4,20 +4,22 @@ import { useEffect, useRef } from 'react';
 import { addLive, whenIdle } from './engine';
 import { land, landOrigin } from './land';
 
-type City = { name: string; lon: number; lat: number; side: 'left' | 'right' };
+type City = { lon: number; lat: number; side: 'left' | 'right' };
 
-const home: City = { name: 'Baghdad', lon: 44.4, lat: 33.3, side: 'left' };
+/** The names come from src/i18n, in this order: Baghdad, London, Dubai, Singapore. */
+const home: City = { lon: 44.4, lat: 33.3, side: 'left' };
 const markets: City[] = [
-  { name: 'London', lon: -0.1, lat: 51.5, side: 'right' },
-  { name: 'Dubai', lon: 55.3, lat: 25.2, side: 'right' },
-  { name: 'Singapore', lon: 103.8, lat: 1.4, side: 'left' },
+  { lon: -0.1, lat: 51.5, side: 'right' },
+  { lon: 55.3, lat: 25.2, side: 'right' },
+  { lon: 103.8, lat: 1.4, side: 'left' },
 ];
 const columns = Math.max(...land.map((r) => r.length));
 const place = (lon: number, lat: number) => [(lon - landOrigin.lon) / landOrigin.step / (columns - 1), (landOrigin.lat - lat) / landOrigin.step / (land.length - 1)];
 
 /** Baghdad and the reinsurance centres Almaseer Insurance works with. Risk travels out along each route and capacity returns. */
-export function MarketMap({ label, strong, className = 'max-w-xl' }: { label: string; strong: boolean; className?: string }) {
+export function MarketMap({ label, strong, cities, className = 'max-w-xl' }: { label: string; strong: boolean; cities: readonly string[]; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const names = useRef(cities);
   const emphasis = useRef(strong);
   useEffect(() => { emphasis.current = strong; }, [strong]);
 
@@ -79,7 +81,7 @@ export function MarketMap({ label, strong, className = 'max-w-xl' }: { label: st
         c.fillStyle = '#fff';
         c.textAlign = m.side === 'left' ? 'right' : 'left';
         c.shadowColor = '#071a33'; c.shadowBlur = 5 * scale;
-        c.fillText(m.name, x + (m.side === 'left' ? -11 : 11) * scale, y + (k ? 0 : 2 * scale));
+        c.fillText(names.current[k], x + (m.side === 'left' ? -11 : 11) * scale, y + (k ? 0 : 2 * scale));
         c.shadowBlur = 0;
       });
       return true;

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { localePath, locales } from '@/i18n/config';
+import { homeLocales, localePath, locales } from '@/i18n/config';
 import { getKeyFacts, getSectors } from '@/lib/content';
 import { absolute } from '@/lib/seo';
 
@@ -16,5 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return [...pages, ...sectors, ...facts].map(([path, priority]) => ({ url: absolute(localePath(l, path)), priority, changeFrequency: 'monthly' as const }));
     }),
   );
-  return all.flat();
+  const homes = homeLocales.map((l) => ({ url: absolute(localePath(l)), priority: 0.9, changeFrequency: 'monthly' as const }));
+  return [...all.flat(), ...homes];
 }

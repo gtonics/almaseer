@@ -9,6 +9,8 @@ import { usePath } from '@/lib/use-path';
 type NavSector = { href: string; name: string; summary: string; branches: readonly NavItem[] };
 type NavItem = { href: string; label: string };
 
+type Language = { href: string; name: string; tag: string; dir: 'ltr' | 'rtl' };
+
 type Props = {
   d: Pick<Dictionary, 'nav' | 'cta'>;
   home: string;
@@ -19,9 +21,10 @@ type Props = {
   secondary: NavItem[];
   sectors: NavSector[];
   phone: string;
+  languages: readonly Language[];
 };
 
-export function Header({ d, home, contact, solutions, before, after, secondary, sectors, phone }: Props) {
+export function Header({ d, home, contact, solutions, before, after, secondary, sectors, phone, languages }: Props) {
   const pathname = usePath();
   const [solid, setSolid] = useState(false);
   const [mega, setMega] = useState(false);
@@ -76,7 +79,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
   const light = solid || mega || mobile;
   const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));
   const item = (href: string) =>
-    `relative flex h-full items-center px-2.5 text-[0.9375rem] font-medium after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
+    `relative flex h-full items-center whitespace-nowrap px-2.5 text-[0.9375rem] font-medium after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
   const link = (n: NavItem) => (
     <li key={n.href} className="h-full">
       <Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className={item(n.href)}>{n.label}</Link>
@@ -92,6 +95,23 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
       style={{ viewTransitionName: 'site-header' }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-300 ${light ? 'bg-white text-ink shadow-[0_1px_0_var(--color-mist)]' : 'on-dark text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-44 before:bg-linear-to-b before:from-midnight/90 before:via-midnight/65 before:via-40% before:to-transparent'}`}
     >
+      {/* Only the homepage is translated, so the tabs appear there. They fold away once the page scrolls. */}
+      {pathname === home && (
+        <nav aria-label={d.nav.language} inert={solid} className={`grid transition-[grid-template-rows] duration-300 ${solid ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}>
+          <div className={`overflow-hidden ${light ? 'bg-offwhite' : 'bg-midnight/45'}`}>
+            <ul dir="ltr" className="wrap flex justify-end">
+              {languages.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} lang={l.tag} hrefLang={l.tag} dir={l.dir} aria-current={l.href === home ? 'page' : undefined}
+                    className={`flex min-h-11 min-w-20 items-center justify-center px-4 text-[0.9375rem] font-semibold transition-colors focus-visible:-outline-offset-3 ${l.href === home ? 'bg-white text-midnight' : light ? 'text-slate hover:text-ink' : 'text-white hover:bg-white/15'}`}>
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )}
       <div className={`wrap flex items-center justify-between transition-[height] duration-300 ${solid ? 'h-18' : 'h-18 nav:h-22'}`}>
         <Link href={home} aria-label="Almaseer Insurance" className="relative block h-9 w-[8.9rem] shrink-0 nav:h-10 nav:w-[9.9rem]">
           <Image src="/logo.svg" alt="" fill unoptimized className={`transition-opacity duration-300 ${light ? '' : 'opacity-0'}`} />
@@ -135,7 +155,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
             </li>
             {after.map(link)}
           </ul>
-          <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
+          <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center whitespace-nowrap px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
         </nav>
 
         <button ref={mobileButton} type="button" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)} className="-me-3 flex size-12 items-center justify-center nav:hidden">
@@ -147,7 +167,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
         </button>
       </div>
 
-      <div id="mobile-menu" hidden={!mobile} className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-mist bg-white nav:hidden">
+      <div id="mobile-menu" hidden={!mobile} className={`overflow-y-auto border-t border-mist bg-white nav:hidden ${pathname === home && !solid ? 'h-[calc(100dvh-7.25rem)]' : 'h-[calc(100dvh-4.5rem)]'}`}>
         <nav aria-label={d.nav.label} className="wrap flex min-h-full flex-col pb-10 pt-3">
           <ul className="text-xl font-semibold">
             {before.map((n) => <MobileItem key={n.href} {...n} active={isActive(n.href)} />)}

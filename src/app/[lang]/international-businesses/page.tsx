@@ -65,7 +65,7 @@ export default async function InternationalBusinesses({ params }: PageProps<'/[l
             <div className="mb-14 grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
               <h2 className="text-title lg:col-span-6">{layers.heading}</h2><p className="text-lead text-steel lg:col-span-6">{layers.body}</p>
             </div>
-            <CoverLayers mapLabel={d.map.label} layers={layers.items} d={d.layers} />
+            <CoverLayers map={d.map} layers={layers.items} d={d.layers} />
           </div>
         </section>
       )}

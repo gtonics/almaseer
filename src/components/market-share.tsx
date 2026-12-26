@@ -74,8 +74,8 @@ export function MarketShare({ share, heading, text, source, d }: { share: number
           </svg>
           <figcaption className="mt-7">
             <ul className="flex flex-wrap gap-x-7 gap-y-2 font-medium">
-              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-full bg-lime" />{d.ours} {format(share)}</li>
-              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-full bg-steel/60" />{d.rest} {format(100 - share)}</li>
+              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-full bg-lime" /><span>{d.ours} <bdi dir="ltr">{format(share)}</bdi></span></li>
+              <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-full bg-steel/60" /><span>{d.rest} <bdi dir="ltr">{format(100 - share)}</bdi></span></li>
             </ul>
             <p className="mt-3 max-w-[48ch] text-sm text-steel">{d.note}</p>
           </figcaption>

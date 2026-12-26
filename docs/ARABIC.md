@@ -1,15 +1,18 @@
-# Adding Arabic
+# Arabic and Kurdish
 
-The site is ready for a second language. Layouts use logical directions, and a mirrored layout has been checked for overflow.
+The homepage exists in English (`/`), Arabic (`/ar`) and Sorani Kurdish (`/ku`). The other pages are in English, and links on the translated homepages lead to them. The language tabs show on the homepage only.
 
-1. `src/i18n/config.ts`: change `locales` to `['en', 'ar']`. Arabic pages are then served under `/ar`, and
-   `hreflang` links and the sitemap include them automatically.
-2. Copy `content/en` to `content/ar` and translate it. Keep file names, section IDs and field IDs unchanged.
-3. Create `src/i18n/ar.ts` with the type `Dictionary`, and add it in `src/i18n/index.ts`.
-4. `keystatic.config.ts`: add the Arabic collections to the CMS from `contentFor('ar')`, with an `ar` suffix on each key.
-5. Add an Arabic typeface. Archivo has no Arabic letters. IBM Plex Sans Arabic is a close match in weight and tone.
-6. Add a language switch to the header and footer.
-7. Translate the text still written in page files: closing calls to action, and the counts in the two search components.
-8. `src/app/actions.ts` reads sector names in English for the inquiry email. Keep that if the team works in English.
+- **Words:** `src/i18n/ar.ts` and `src/i18n/ku.ts`. They are not in the CMS.
+- **Figures, links and pictures** come from the English content, so a new market share figure appears in all three languages. The sentences around it do not change by themselves: when you edit the English homepage, update both files.
+- **A missing translation** shows the English text.
+- **Typeface:** Vazirmatn, which has the letters that only Kurdish uses. Archivo still sets Latin letters and figures.
 
-Ask an insurance professional who is a native speaker to review policy terms. Several have a set legal meaning in Iraq.
+Before launch, ask a native speaker of each language who works in insurance to review the wording. Several terms have a set legal meaning in Iraq.
+
+## Translating the rest of the site
+
+1. Copy `content/en` to `content/ar` and translate it. Keep file names, section IDs and field IDs unchanged.
+2. In `src/i18n/config.ts`, move `ar` from `homeLocales` to `locales`, and remove `src/app/ar` and the entry in `src/i18n/localise.ts`.
+3. Complete `src/i18n/ar.ts`, and add the Arabic collections to `keystatic.config.ts` with `contentFor('ar')`.
+4. In `src/lib/seo.ts`, list the translated pages under `languages`. Show the tabs in `header.tsx` on every page.
+5. Translate the text still written in page files: closing calls to action, and the counts in the two search components.

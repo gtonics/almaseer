@@ -11,7 +11,7 @@ export const organizationSchema = (c: Company) => ({
       '@type': ['Organization', 'FinancialService'],
       '@id': orgId,
       name: c.legalName,
-      alternateName: ['Al Maseer Insurance', 'Almaseer'],
+      alternateName: ['Al Maseer Insurance', 'Almaseer', 'المصير للتأمين'],
       url: siteUrl,
       logo: absolute('/logo.svg'),
       image: absolute('/og.jpg'),

@@ -15,16 +15,16 @@ sections:
   heading: What happens after you inquire
   body: ''
   items:
-  - title: We review your inquiry
+  - title: Review of your inquiry
     text: The right team looks at what you need and tells you what information is missing.
-  - title: We assess the risk
+  - title: Risk assessment
     text: Almaseer Insurance asks questions, reviews the contract, and arranges a survey if one is needed.
-  - title: We speak to reinsurers
+  - title: Reinsurance
     text: For larger risks Almaseer Insurance agrees terms with its reinsurers. Complex cases usually
       need at least 14 days.
   - title: You receive terms
     text: A quotation is open for a set number of days and may be subject to conditions.
-  - title: We confirm cover in writing
+  - title: Cover confirmed in writing
     text: Cover begins only when Almaseer Insurance confirms in writing that it is on risk.
 - id: cta
   heading: Is your risk not listed?

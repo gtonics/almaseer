@@ -21,6 +21,9 @@ export const en = {
     allSolutions: 'All insurance solutions',
     findTeam: 'Find the right team',
     breadcrumb: 'Breadcrumb',
+    language: 'Language',
+    /** Shown in the footer of a translated homepage only. */
+    english: '',
   },
   cta: {
     explore: 'Explore Our Insurance Solutions',
@@ -32,7 +35,7 @@ export const en = {
     contact: 'Contact Almaseer Insurance',
     about: 'About Almaseer Insurance',
     iraqi: 'See how we help Iraqi businesses',
-    international: 'See how we work with global programmes',
+    international: 'See how Almaseer Insurance works with global programmes',
     keyFacts: 'Visit the corporate information centre',
     oilGas: 'See Oil & Gas cover',
     oilGasAsk: 'Discuss an oil or gas project',
@@ -64,9 +67,6 @@ export const en = {
   sector: {
     who: 'Who it is for',
     covers: 'What it covers',
-    mainCovers: 'Main covers',
-    extensions: 'Extensions we can consider',
-    whoElse: 'Not on this list? Almaseer Insurance can still look at your project.',
     risks: 'Risks to think about',
     considerations: 'What to consider',
     limits: 'Indicative limits',
@@ -74,7 +74,7 @@ export const en = {
       'Examples of limits Almaseer Insurance has been able to provide. They are not an offer. Availability depends on underwriting and reinsurance capacity at the time.',
     support: 'Good to know',
     information: 'What to have ready',
-    informationIntro: 'The more of this you can share at the start, the sooner we can respond. Send what you have.',
+    informationIntro: 'The more of this you can share at the start, the sooner Almaseer Insurance can respond. Send what you have.',
     documents: 'Documents',
     faqs: 'Questions',
     inquiry: 'Inquire',
@@ -109,6 +109,23 @@ export const en = {
     readMore: 'Read about this cover',
     start: 'Start an inquiry',
     note: 'This is a guide to our departments, not insurance advice or a quotation.',
+    questions: {
+      client: 'Who needs the cover?', need: 'What do you need to protect?', people: 'What kind of protection do they need?', contract: 'Does a contract set your insurance requirements?',
+    },
+    options: {
+      iraqi: 'An Iraqi company or organisation', international: 'An international company working in Iraq', individual: 'An individual',
+      operations: 'Oil, gas or renewable energy operations', build: 'A construction or installation project, or plant', claims: 'Claims that others could bring against us',
+      people: 'People: health, accidents or travel', property: 'Buildings and their contents', transport: 'Vehicles, or goods in transit', new: 'A risk that existing policies do not cover',
+      yes: 'Yes, there is a contract or tender', no: 'No', unsure: 'Not sure',
+      health: 'Private healthcare for a group of employees', accident: 'Cover for accidents at work or at any time', travel: 'Cover for business or personal travel',
+    },
+    notes: {
+      contract: 'Send the insurance clauses from your contract, or the whole contract if you can. Almaseer Insurance can sign a non-disclosure agreement first.',
+      unsure: 'If you have signed a contract for this work, check it for insurance and indemnity clauses, or send it to us with your inquiry.',
+      programme: 'Tell us whether you have a global programme, and whether reinsurance is already in place.',
+      group: 'Private medical plans are for groups of at least five employees. Almaseer Insurance cannot cover individuals.',
+      fleet: 'Motor cover is for two or more vehicles.',
+    },
   },
   form: {
     name: 'Name',
@@ -233,7 +250,7 @@ export const en = {
     ],
     note: 'An illustration. The sizes are not to scale.',
   },
-  map: { label: 'Map: Baghdad, with routes to reinsurance markets in London, Dubai and Singapore' },
+  map: { label: 'Map: Baghdad, with routes to reinsurance markets in London, Dubai and Singapore', cities: ['Baghdad', 'London', 'Dubai', 'Singapore'] },
   consent: { text: 'We would like to use Google Analytics cookies to see how this website is used.', accept: 'Allow', decline: 'Decline' },
 };
 export type Dictionary = typeof en;

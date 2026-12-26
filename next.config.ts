@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { defaultLocale, locales } from './src/i18n/config';
+import { defaultLocale, homeLocales, locales } from './src/i18n/config';
 import { legacyRedirects } from './src/lib/legacy-redirects';
 
 const isDev = process.env.NODE_ENV !== 'production';
@@ -56,13 +56,15 @@ const nextConfig: NextConfig = {
       ...legacyRedirects,
       { source: `/${defaultLocale}`, destination: '/', permanent: true },
       { source: `/${defaultLocale}/:path*`, destination: '/:path*', permanent: true },
+      // Only the homepage is translated, so any other address under /ar or /ku leads to the English page.
+      ...homeLocales.map((l) => ({ source: `/${l}/:path+`, destination: '/:path+', permanent: false })),
     ];
   },
 
   async rewrites() {
     // Serve the default locale without a prefix. Real files are matched before these rules run. Do not exclude
     // addresses that end in a file extension: Vercel fetches page data for clicked links from addresses in ".rsc".
-    const reserved = [...locales.map((l) => `${l}(?:/|$)`), 'api/', 'keystatic', '_next/'].join('|');
+    const reserved = [...[...locales, ...homeLocales].map((l) => `${l}(?:/|$)`), 'api/', 'keystatic', '_next/'].join('|');
     return [
       { source: '/', destination: `/${defaultLocale}` },
       { source: `/:path((?!${reserved}).*)`, destination: `/${defaultLocale}/:path` },
