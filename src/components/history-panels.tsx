@@ -15,7 +15,7 @@ export function HistoryPanels({ heading, items }: { heading: string; items: read
             <div className="absolute inset-0 -z-10 bg-linear-to-t from-midnight/95 from-4% via-midnight/72 via-42% to-midnight/5 to-85%" />
             <h3 className="text-[clamp(4rem,2.6rem+3.6vw,6.5rem)] font-[560] leading-[0.84] tracking-[-0.05em] tabular-nums">{i.title}</h3>
             {/* A fixed measure and height keep the words still while the panel widens. */}
-            <p className="mt-5 max-w-[19rem] text-lead lg:min-h-49 xl:min-h-33 lg:w-[clamp(12.5rem,19vw,19rem)]">{i.text}</p>
+            <p className="mt-5 max-w-[19rem] text-lead lg:min-h-49 xl:min-h-41 2xl:min-h-33 lg:w-[clamp(12.5rem,19vw,19rem)]">{i.text}</p>
           </li>
         ))}
       </ol>
