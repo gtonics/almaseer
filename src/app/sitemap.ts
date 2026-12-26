@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { homeLocales, localePath, locales } from '@/i18n/config';
+import { homeLocales, localePath, locales, translated } from '@/i18n/config';
 import { getKeyFacts, getSectors } from '@/lib/content';
 import { absolute } from '@/lib/seo';
 
 const pages: [string, number][] = [
   ['/', 1], ['/insurance-solutions', 0.9], ['/iraqi-businesses', 0.8], ['/international-businesses', 0.8], ['/about', 0.7],
-  ['/services', 0.8], ['/corporate-governance', 0.6], ['/key-facts', 0.6], ['/claims', 0.6], ['/contact', 0.8], ['/faqs', 0.5], ['/legal', 0.2],
+  ['/services', 0.8], ['/corporate-governance', 0.6], ['/key-facts', 0.6], ['/brokers-and-reinsurers', 0.7], ['/claims', 0.6], ['/contact', 0.8], ['/faqs', 0.5], ['/legal', 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -16,6 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return [...pages, ...sectors, ...facts].map(([path, priority]) => ({ url: absolute(localePath(l, path)), priority, changeFrequency: 'monthly' as const }));
     }),
   );
-  const homes = homeLocales.map((l) => ({ url: absolute(localePath(l)), priority: 0.9, changeFrequency: 'monthly' as const }));
+  const homes = homeLocales.flatMap((l) => ['/', ...translated[l]].map((path) => ({ url: absolute(localePath(l, path)), priority: 0.9, changeFrequency: 'monthly' as const })));
   return [...all.flat(), ...homes];
 }

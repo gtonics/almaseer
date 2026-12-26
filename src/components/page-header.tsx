@@ -43,7 +43,7 @@ export function PageHeader({ locale, crumbs, heading, intro, image, position, si
           </ol>
         </nav>
         <h1 className={heading.length < 48 ? 'max-w-[15ch] text-[clamp(2.5rem,1.2rem+4.9vw,5.75rem)] leading-[1] tracking-[-0.03em]' : 'max-w-[21ch] text-[clamp(2.25rem,1.35rem+3.3vw,4.5rem)] leading-[1.03]'}>{heading}</h1>
-        {intro && <p className="mt-6 max-w-[52ch] text-lead text-white">{intro}</p>}
+        {intro && <p className="mt-6 rtl:mt-8 max-w-[52ch] text-lead text-white">{intro}</p>}
         {children && <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">{children}</div>}
       </div>
       <MotionToggle d={d.motion} compact className="absolute bottom-3 end-3" />

@@ -1,0 +1,55 @@
+title: Brokers and Reinsurers
+heading: What brokers and reinsurers ask us first
+intro: Licence, policies, ways of working and a direct contact at Almaseer Insurance, on one page for your file.
+image: /images/sectors/commercial-property/image.jpg
+seoTitle: Information for Insurance Brokers and Reinsurers
+seoDescription: Licence, compliance policies, reinsurance security and submission checklist for brokers and
+  reinsurers working with Almaseer Insurance in Baghdad, Iraq.
+sections:
+- id: facts
+  heading: The company at a glance
+  body: ''
+  items: []
+- id: ways
+  heading: How Almaseer Insurance works with you
+  body: ''
+  items:
+  - title: Fronted
+    text: Reinsurance is already placed. Almaseer Insurance issues the admitted local policy and works
+      with your global team.
+  - title: Direct
+    text: Almaseer Insurance arranges the reinsurance itself, in recognised markets normally rated S&P
+      A- or equivalent, or higher.
+  - title: Captives
+    text: A captive can take part in the programme. Tell us how yours is set up.
+  - title: DIC and DIL
+    text: Local solutions for what a global programme leaves out, through difference in conditions and
+      difference in limits.
+- id: submission
+  heading: What a good submission includes
+  body: Larger or more complex risks usually need at least 14 days. A complete submission saves the most
+    time.
+  items:
+  - title: The parties
+    text: Company names and addresses, with directors and shareholders for sanctions and anti-money-laundering
+      checks. Include the principal and any lenders.
+  - title: The contract
+    text: The insurance, indemnity and liability clauses, or the full contract. Almaseer Insurance can sign
+      a non-disclosure agreement first.
+  - title: The risk
+    text: Scope of work, project plan and location, with values, turnover or wages where they apply.
+  - title: The cover
+    text: Classes, limits, deductibles and any wording or security rating the contract requires.
+  - title: The history
+    text: Confirmed claims for the past five years.
+  - title: The reinsurance
+    text: Whether it is already placed, on what terms and with which security.
+- id: documents
+  heading: Policies for your compliance file
+  body: Ask Almaseer Insurance for the current licence certificate and the latest version of any policy.
+  items: []
+- id: contact
+  heading: Send a submission
+  body: Use this form to start, and tell us in the details that you are a broker or reinsurer. Send documents
+    by email.
+  items: []

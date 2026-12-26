@@ -318,14 +318,23 @@ export function contentFor<L extends string>(locale: L) {
   };
 }
 
+const arabic = contentFor('ar').collections;
+const site = contentFor('en');
+
 export default config({
   storage,
   ui: {
     brand: { name: 'Almaseer Insurance' },
     navigation: {
       Content: ['pages', 'sectors', 'keyFacts', 'documents'],
+      Arabic: ['arabicPages', 'arabicSectors'],
       Company: ['company', 'facts', 'story', 'market', 'people', 'generalFaqs'],
     },
   },
-  ...contentFor('en'),
+  collections: {
+    ...site.collections,
+    arabicPages: { ...arabic.pages, label: 'Arabic pages' },
+    arabicSectors: { ...arabic.sectors, label: 'Arabic insurance sectors' },
+  },
+  singletons: site.singletons,
 });

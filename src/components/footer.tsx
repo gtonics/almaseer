@@ -11,7 +11,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const to = (p: string) => localePath(locale, p);
   const nav = [
     ['/about', d.nav.about], ['/services', d.nav.services], ['/iraqi-businesses', d.nav.iraqi], ['/international-businesses', d.nav.international],
-    ['/corporate-governance', d.nav.governance], ['/key-facts', d.nav.keyFacts], ['/claims', d.nav.claims], ['/faqs', d.nav.faqs], ['/contact', d.nav.contact],
+    ['/corporate-governance', d.nav.governance], ['/key-facts', d.nav.keyFacts], ['/brokers-and-reinsurers', d.nav.brokers], ['/claims', d.nav.claims], ['/faqs', d.nav.faqs], ['/contact', d.nav.contact],
   ];
   const social = [['LinkedIn', c.linkedin], ['Facebook', c.facebook], ['Instagram', c.instagram], ['X', c.x]].filter(([, url]) => url);
   const link = 'inline-block py-1.5 text-steel transition-colors hover:text-white';

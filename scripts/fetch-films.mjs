@@ -1,48 +1,57 @@
 /**
- * Copies the 4K stills and films from Pexels to this site, so visitors load them from you alone.
- * Run once before launch: npm run fetch:films   (needs ffmpeg)
- * Each film is trimmed to the part that plays and compressed at 540, 720, 1080, 1440 and 2160 lines.
+ * Copies the stills and films from Pexels to public/films, so that the site does not depend on another website.
+ * Every build on Vercel runs it. Copies are kept between builds in .next/cache. By hand: npm run fetch:films
+ * It copies 720 and 1080 lines, or every size when NEXT_PUBLIC_OWN_FILMS is 1. A file that cannot be copied keeps coming from Pexels,
+ * so this never stops a build.
  */
-import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 
+const building = process.argv.includes('--build');
+if (building && !process.env.VERCEL) process.exit(0);
+
+const all = process.env.NEXT_PUBLIC_OWN_FILMS === '1';
+const lines = [540, 720, 1080, 1440, 2160];
+const wanted = all ? lines : [720, 1080];
+const largest = 60e6;
+const cache = '.next/cache/films';
 const source = await readFile('src/components/live/films.ts', 'utf8');
-const pattern = /^ {2}(\w+): \{ id: (\d+), still: '([^']+)', files: \[([^\]]+)\], to: ([\d.]+)/gm;
-const sizes = [[540, 29], [720, 28], [1080, 26], [1440, 25], [2160, 24]];
-try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch { console.error('ffmpeg was not found. Install it, then run this again.'); process.exit(1); }
+const headers = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36' };
 
-const get = async (url) => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
-  return Buffer.from(await res.arrayBuffer());
-};
-
+await mkdir(cache, { recursive: true });
 await mkdir('public/films', { recursive: true });
-const done = [];
-for (const [, name, id, still, list, to] of source.matchAll(pattern)) {
-  const raw = `public/films/${name}.raw.mp4`;
+const copies = {};
+const missed = [];
+let total = 0;
+
+async function copy(name, size, id, url) {
+  // The Pexels number is part of the name, so changing a film never shows the old one.
+  const kept = `${cache}/${id}-${size}`;
   try {
-    // The largest file that exists becomes the master for every size.
-    let master = 0;
-    for (const file of [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]).reverse()) {
-      try { await writeFile(raw, await get(`https://videos.pexels.com/video-files/${id}/${file}.mp4`)); master = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=height', '-of', 'csv=p=0', raw]).toString()); break; } catch { /* Try the next size down. */ }
+    let bytes = await stat(kept).then((s) => s.size, () => 0);
+    if (!bytes) {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(90000) });
+      if (!res.ok) throw new Error(`answered ${res.status}`);
+      if (Number(res.headers.get('content-length')) > largest) throw new Error('is too large');
+      const data = Buffer.from(await res.arrayBuffer());
+      await writeFile(`${kept}.part`, data);
+      await rename(`${kept}.part`, kept);
+      bytes = data.length;
     }
-    if (!master) throw new Error('no film file could be downloaded');
-    if (master < 2000) console.warn(`${name}: the 4K file was not found, so ${master} lines is the best available.`);
-    await writeFile(`public/films/${name}.jpg`, await get(`https://images.pexels.com/videos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`));
-    for (const [height, quality] of sizes) {
-      const out = `public/films/${name}-${height}.mp4`;
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-t', to, '-i', raw, '-an', '-r', '25', '-vf', `scale=-2:${Math.min(height, master)}:flags=lanczos`, '-c:v', 'libx264',
-        '-preset', 'slow', '-crf', String(quality), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
-      console.log(`${out}  ${((await stat(out)).size / 1e6).toFixed(1)} MB`);
-    }
-    done.push(name);
-  } catch (error) { console.error(`Could not copy ${name}: ${error.message}. It will keep coming from Pexels.`); }
-  await rm(raw, { force: true });
+    await copyFile(kept, `public/films/${name}${size ? `-${size}.mp4` : '.jpg'}`);
+    (copies[name] ??= []).push(size);
+    total += bytes;
+  } catch (error) { missed.push(`${name} ${size || 'still'}: ${error.message}`); }
+}
+
+const jobs = [];
+for (const [, name, id, still, list] of source.matchAll(/^ {2}(\w+): \{ id: (\d+), still: '([^']+)', files: \[([^\]]+)\]/gm)) {
+  const files = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  jobs.push([name, 0, id, `https://images.pexels.com/videos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`]);
+  for (const size of wanted) jobs.push([name, size, id, `https://videos.pexels.com/video-files/${id}/${files[lines.indexOf(size)]}.mp4`]);
 }
 for (const [, name, id, still] of source.matchAll(/^ {2}(\w+): \{ id: (\d+), still: '([^']+)' \}/gm)) {
-  try { await writeFile(`public/films/${name}.jpg`, await get(`https://images.pexels.com/photos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`)); done.push(name); }
-  catch (error) { console.error(`Could not copy ${name}: ${error.message}. It will keep coming from Pexels.`); }
+  jobs.push([name, 0, id, `https://images.pexels.com/photos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`]);
 }
-await writeFile('src/components/live/films.local.json', `${JSON.stringify(done)}\n`);
-console.log(`${done.length} films copied. Commit public/films and films.local.json, then rebuild.`);
+await Promise.all(Array.from({ length: 6 }, async () => { while (jobs.length) await copy(...jobs.shift()); }));
+await writeFile('src/components/live/films.local.json', `${JSON.stringify(copies)}\n`);
+console.log(`Films: ${Object.values(copies).flat().length} files copied, ${(total / 1e6).toFixed(0)} MB.${missed.length ? ` Still from Pexels:\n  ${missed.join('\n  ')}` : ''}`);

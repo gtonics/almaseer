@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import type { Locale } from '@/i18n/config';
 
-export type Language = { href: string; name: string; tag: string; dir: 'ltr' | 'rtl' };
+type Language = { locale: Locale; href: string; name: string; tag: string };
 
-/** A globe that opens the list of languages. Each one leads to its homepage. */
+/** A globe that opens the list of languages. Each one leads to the same page, or to its homepage if the page is not translated. */
 export function LanguagePicker({ languages, current, label, light, onOpen, className = '' }: {
-  languages: readonly Language[]; current: string; label: string; light: boolean; onOpen: () => void; className?: string;
+  languages: readonly Language[]; current: Locale; label: string; light: boolean; onOpen: () => void; className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -22,7 +23,7 @@ export function LanguagePicker({ languages, current, label, light, onOpen, class
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
   }, [open]);
 
-  const name = languages.find((l) => l.href === current)?.name;
+  const name = languages.find((l) => l.locale === current)?.name;
   return (
     <div ref={root} className={`relative ${className}`} onBlur={(e) => { if (e.relatedTarget && !root.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <button ref={button} type="button" aria-expanded={open} aria-controls="language-menu" title={label}
@@ -35,11 +36,11 @@ export function LanguagePicker({ languages, current, label, light, onOpen, class
       </button>
       <ul id="language-menu" hidden={!open} className="absolute end-0 top-full z-10 mt-2 w-48 bg-white py-2 text-ink shadow-[0_20px_44px_-16px_rgb(7_26_51/0.5)]">
         {languages.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} lang={l.tag} hrefLang={l.tag} aria-current={l.href === current ? 'true' : undefined} onClick={() => setOpen(false)}
-              className={`flex min-h-12 items-center justify-between gap-4 px-5 text-base font-semibold transition-colors hover:bg-offwhite focus-visible:-outline-offset-3 ${l.href === current ? 'text-blue' : ''}`}>
+          <li key={l.locale}>
+            <Link href={l.href} lang={l.tag} hrefLang={l.tag} aria-current={l.locale === current ? 'true' : undefined} onClick={() => setOpen(false)}
+              className={`flex min-h-12 items-center justify-between gap-4 px-5 text-base font-semibold transition-colors hover:bg-offwhite focus-visible:-outline-offset-3 ${l.locale === current ? 'text-blue' : ''}`}>
               <bdi>{l.name}</bdi>
-              {l.href === current && <svg aria-hidden="true" viewBox="0 0 14 11" className="w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="m1 5.5 4 4 8-8" /></svg>}
+              {l.locale === current && <svg aria-hidden="true" viewBox="0 0 14 11" className="w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="m1 5.5 4 4 8-8" /></svg>}
             </Link>
           </li>
         ))}

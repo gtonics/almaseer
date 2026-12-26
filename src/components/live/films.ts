@@ -52,11 +52,14 @@ export const framing: Partial<Record<FilmName, string>> = {
 };
 
 const sizes = [540, 720, 1080, 1440, 2160] as const;
-const copied = (name: FilmName) => (local as string[]).includes(name);
+/** The sizes this site has its own copy of, written by scripts/fetch-films.mjs during each build on Vercel. 0 is the still. */
+const copies = (name: FilmName): readonly number[] => (local as Record<string, number[]>)[name] ?? [];
+/** Set to "1" to serve every film from this site. Until then Pexels serves them and the copies take over if it fails. */
+const ownFirst = process.env.NEXT_PUBLIC_OWN_FILMS === '1';
 
-/** The 4K still. It comes from this site once "npm run fetch:films" has run, and from Pexels until then. */
+/** The 4K still, from this site where there is a copy. */
 export function stillSource(name: FilmName) {
-  if (copied(name)) return `/films/${name}.jpg`;
+  if (copies(name).includes(0)) return `/films/${name}.jpg`;
   if (isPhoto(name)) return `https://images.pexels.com/photos/${photos[name].id}/${photos[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
   return `https://images.pexels.com/videos/${films[name].id}/${films[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
 }
@@ -66,5 +69,8 @@ export function filmSources(name: MovingName, pixels: number, compact: boolean) 
   // Phones never need more than 1080 lines, however dense the screen.
   const best = compact ? Math.min(2, pixels > 1200 ? 2 : pixels > 600 ? 1 : 0) : pixels > 2100 ? 4 : pixels > 1200 ? 3 : pixels > 900 ? 2 : pixels > 600 ? 1 : 0;
   const film = films[name];
-  return sizes.slice(0, best + 1).map((size, i) => (copied(name) ? `/films/${name}-${size}.mp4` : `https://videos.pexels.com/video-files/${film.id}/${film.files[i]}.mp4`)).reverse();
+  const wanted = sizes.slice(0, best + 1);
+  const own = wanted.filter((size) => copies(name).includes(size)).map((size) => `/films/${name}-${size}.mp4`).reverse();
+  const pexels = wanted.map((_, i) => `https://videos.pexels.com/video-files/${film.id}/${film.files[i]}.mp4`).reverse();
+  return ownFirst ? [...own, ...pexels] : [...pexels, ...own];
 }

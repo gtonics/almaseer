@@ -29,3 +29,9 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 Closing sections and backgrounds reuse these films on other pages.
 
 The dot map of Iraq is drawn from Natural Earth, which is in the public domain.
+
+## Where the files are served from
+
+Each build on Vercel copies the stills and the 720 and 1080 line films to the site (`scripts/fetch-films.mjs`). Stills come from the copies. Films play from Pexels, and the copies take over if Pexels fails.
+
+To serve every film from the site, in all sizes up to 4K, set `NEXT_PUBLIC_OWN_FILMS=1` on Vercel and deploy again. Films use a lot of data, so do this on a plan with a suitable allowance: the Hobby plan can pause a site that exceeds its limit.

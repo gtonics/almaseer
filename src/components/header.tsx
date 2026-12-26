@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LanguagePicker, type Language } from './language-picker';
+import { LanguagePicker } from './language-picker';
 import type { Dictionary } from '@/i18n';
+import { languageLinks, type Locale } from '@/i18n/config';
 import { usePath } from '@/lib/use-path';
 
 type NavSector = { href: string; name: string; summary: string; branches: readonly NavItem[] };
@@ -20,10 +21,10 @@ type Props = {
   secondary: NavItem[];
   sectors: NavSector[];
   phone: string;
-  languages: readonly Language[];
+  locale: Locale;
 };
 
-export function Header({ d, home, contact, solutions, before, after, secondary, sectors, phone, languages }: Props) {
+export function Header({ d, home, contact, solutions, before, after, secondary, sectors, phone, locale }: Props) {
   const pathname = usePath();
   const [solid, setSolid] = useState(false);
   const [mega, setMega] = useState(false);
@@ -76,7 +77,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
   };
 
   const light = solid || mega || mobile;
-  const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));
+  const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href) || (href === solutions && pathname.includes(solutions)));
   const item = (href: string) =>
     `relative flex h-full items-center whitespace-nowrap px-2 text-[0.9375rem] font-medium after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
   const link = (n: NavItem) => (
@@ -140,7 +141,7 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
           <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center whitespace-nowrap px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
         </nav>
 
-        <LanguagePicker languages={languages} current={home} label={d.nav.language} light={light} className="max-nav:ms-auto nav:-me-2.5 nav:ms-2"
+        <LanguagePicker languages={languageLinks(locale, pathname)} current={locale} label={d.nav.language} light={light} className="max-nav:ms-auto nav:-me-2.5 nav:ms-2"
           onOpen={() => { clearTimeout(timer.current); setMega(false); setMobile(false); }} />
 
         <button ref={mobileButton} type="button" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)} className="-me-3 ms-1 flex size-12 items-center justify-center nav:hidden">

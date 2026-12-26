@@ -7,7 +7,7 @@ import { Header } from './header';
 import { PageTransition } from './page-transition';
 import { JsonLd } from './ui';
 import { t } from '@/i18n';
-import { defaultLocale, languageOf, languages, localePath, type Locale } from '@/i18n/config';
+import { defaultLocale, languageOf, localePath, type Locale } from '@/i18n/config';
 import { getCompany, getSectors } from '@/lib/content';
 import { organizationSchema } from '@/lib/schema-org';
 import { siteUrl } from '@/lib/seo';
@@ -50,7 +50,7 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
         <a href="#main" className="absolute start-4 top-0 z-[60] -translate-y-[115%] bg-white px-5 py-3 font-semibold text-blue focus:translate-y-4">{d.skip}</a>
         <Header
           d={{ nav: d.nav, cta: d.cta }}
-          languages={languages.map((l) => ({ href: localePath(l.locale), name: l.name, tag: l.tag, dir: l.dir }))}
+          locale={lang}
           home={to('/')} contact={to('/contact')} solutions={to('/insurance-solutions')} phone={company.phonePrimary}
           before={[{ href: to('/'), label: d.nav.home }, { href: to('/about'), label: d.nav.about }]}
           after={[

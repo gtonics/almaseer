@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { defaultLocale, homeLocales, locales } from './src/i18n/config';
+import { defaultLocale, homeLocales, locales, translated } from './src/i18n/config';
 import { legacyRedirects } from './src/lib/legacy-redirects';
 
 const isDev = process.env.NODE_ENV !== 'production';
@@ -56,8 +56,8 @@ const nextConfig: NextConfig = {
       ...legacyRedirects,
       { source: `/${defaultLocale}`, destination: '/', permanent: true },
       { source: `/${defaultLocale}/:path*`, destination: '/:path*', permanent: true },
-      // Only the homepage is translated, so any other address under /ar or /ku leads to the English page.
-      ...homeLocales.map((l) => ({ source: `/${l}/:path+`, destination: '/:path+', permanent: false })),
+      // An address under /ar or /ku that is not translated leads to the English page.
+      ...homeLocales.map((l) => ({ source: `/${l}/:path(${translated[l].length ? `(?!${translated[l].map((p) => p.slice(1)).join('|')})` : ''}.+)`, destination: '/:path', permanent: false })),
     ];
   },
 

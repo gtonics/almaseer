@@ -4,7 +4,7 @@
   "description": "Al Maseer Insurance corporate website",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/fetch-films.mjs --build && next build",
     "start": "next start",
     "lint": "eslint src keystatic.config.ts",
     "typecheck": "next typegen && tsc --noEmit",

@@ -1,5 +1,6 @@
 import type { getCompany, Sector } from './content';
 import { absolute, siteUrl } from './seo';
+import { localePath, type Locale } from '@/i18n/config';
 
 type Company = Awaited<ReturnType<typeof getCompany>>;
 const orgId = `${siteUrl}/#organization`;
@@ -33,13 +34,13 @@ export const organizationSchema = (c: Company) => ({
   ],
 });
 
-export const sectorSchema = (s: Sector) => ({
+export const sectorSchema = (s: Sector, locale: Locale) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: s.name,
   serviceType: s.name,
   description: s.summary,
-  url: absolute(`/insurance-solutions/${s.slug}`),
+  url: absolute(localePath(locale, `/insurance-solutions/${s.slug}`)),
   provider: { '@id': orgId },
   areaServed: { '@type': 'Country', name: 'Iraq' },
   audience: { '@type': 'BusinessAudience', audienceType: s.audiences.join(', ') },

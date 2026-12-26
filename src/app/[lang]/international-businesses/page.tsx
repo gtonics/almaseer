@@ -76,6 +76,7 @@ export default async function InternationalBusinesses({ params }: PageProps<'/[l
             <h2 className="mb-14 max-w-[16ch] text-title lg:mb-18">{regulatory.heading}</h2>
             <Points items={regulatory.items} columns={3} />
             <TextLink href={to('/corporate-governance#policies')} className="mt-12 inline-block text-lg text-blue">{d.cta.policies}</TextLink>
+            <br /><TextLink href={to('/brokers-and-reinsurers')} className="mt-6 inline-block text-lg text-blue">{d.cta.brokers}</TextLink>
           </div>
         </section>
       )}

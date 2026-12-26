@@ -164,7 +164,7 @@ export default async function SectorPage({ params }: Props) {
       <SectorIndex id="related" heading={d.sector.related}
         sectors={related.map((r) => ({ href: to(`/insurance-solutions/${r.slug}`), name: r.name, summary: r.summary, image: r.image, position: r.imagePosition, film: filmFor(r.image) }))} />
 
-      <JsonLd data={sectorSchema(s)} />
+      <JsonLd data={sectorSchema(s, lang)} />
       <JsonLd data={faqSchema(s.faqs)} />
     </>
   );
