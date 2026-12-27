@@ -82,7 +82,7 @@ claims:
     text: >-
       By bank payment, by cheque, or for Iraqi nationals through a certified cash transfer agency. Where a provider bills Almaseer Insurance directly, it settles the bill, less any co-payment.
   adjusters: false
-branches: []
+notes: []
 keyFacts:
 - private-medical
 faqs:

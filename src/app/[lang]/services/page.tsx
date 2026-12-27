@@ -27,7 +27,7 @@ export default async function Services({ params }: PageProps<'/[lang]/services'>
   const image = (slug: string) => sectors.find((s) => s.slug === slug)?.image ?? '';
   const panels = [
     { section: contract, image: image('transportation'), href: '/contact', label: d.cta.askContract },
-    { section: surveys, image: image('energy'), href: '/contact', label: d.cta.askSurvey },
+    { section: surveys, image: '/images/scenes/cranes.jpg', href: '/contact', label: d.cta.askSurvey },
     { section: claims, image: claimsPage.image ?? '', href: '/claims', label: d.cta.claims },
   ];
 
@@ -58,7 +58,7 @@ export default async function Services({ params }: PageProps<'/[lang]/services'>
           <div className="wrap"><h2 className="mb-14 max-w-[14ch] text-title lg:mb-20">{working.heading}</h2><Ledger items={working.items} /></div>
         </section>
       )}
-      <CtaBand locale={lang} section={cta} image="/images/scenes/pumpjack.jpg" label={d.cta.speak} />
+      <CtaBand locale={lang} section={cta} image="/images/pages/iraqi-businesses/image.jpg" label={d.cta.speak} />
     </>
   );
 }

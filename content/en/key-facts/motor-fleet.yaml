@@ -1,7 +1,6 @@
 name: Motor Fleet
 order: 6
 sector: transportation
-branch: ''
 intro: One policy for your vehicles across Iraq, subject to how they are used and where they are kept.
 sections:
 - heading: Why insure as a fleet

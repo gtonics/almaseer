@@ -33,7 +33,7 @@ const faqs = fields.array(
 );
 
 const people = (label: string) =>
-  fields.array(fields.object({ name: required('Name'), role: required('Role'), bio: long('Biography') }), {
+  fields.array(fields.object({ name: required('Name'), role: required('Role'), photo: short('Photo', 'Path in the public folder. Without one, the initials are shown'), bio: long('Biography') }), {
     label,
     itemLabel: (p) => p.fields.name.value,
   });
@@ -57,6 +57,7 @@ export function contentFor<L extends string>(locale: L) {
         schema: {
           name: fields.slug({ name: { label: 'Name' } }),
           shortName: required('Short name'),
+          parent: short('Belongs to', 'Leave empty for one of the eight sectors. For a page under another sector, its ID, for example energy'),
           order: fields.integer({ label: 'Order', defaultValue: 99 }),
           image: picture('sectors'),
           imagePosition: short('Picture focus', 'CSS position, for example 50% 60%'),
@@ -87,27 +88,7 @@ export function contentFor<L extends string>(locale: L) {
             },
             { label: 'Claims', description: 'The rest of this section is shared by all sectors. Edit it under Pages, Claims' },
           ),
-          branches: fields.array(
-            fields.object({
-              id: required('ID', 'Used in links, for example renewable-energy'),
-              name: required('Name'),
-              text: long('Introduction'),
-              image: short('Picture', 'Path in the public folder'),
-              covers: textItems('What it covers'),
-              audiences: lines('Who it is for'),
-              risks: lines('Risks to think about'),
-              notes: textItems('Good to know'),
-              limits: fields.array(fields.object({ label: required('Cover'), value: required('Range') }), {
-                label: 'Indicative limits',
-                itemLabel: (p) => p.fields.label.value,
-              }),
-            }),
-            {
-              label: 'Branches',
-              description: 'Splits a sector in two or more, such as Oil & Gas and Renewable Energy. Covers, risks and limits are then entered here',
-              itemLabel: (p) => p.fields.name.value,
-            },
-          ),
+          notes: textItems('Good to know, shown under who it is for'),
           keyFacts: fields.array(fields.relationship({ label: 'Key facts page', collection: 'keyFacts' }), {
             label: 'Key facts',
             description: 'Shown above the questions, in this order. Leave empty to hide the section.',
@@ -152,7 +133,6 @@ export function contentFor<L extends string>(locale: L) {
           name: fields.slug({ name: { label: 'Name' } }),
           order: fields.integer({ label: 'Order', defaultValue: 99 }),
           sector: fields.relationship({ label: 'Insurance sector', collection: 'sectors', validation: { isRequired: true } }),
-          branch: short('Branch', 'Only for a sector with branches, for example oil-and-gas'),
           intro: long('Introduction'),
           sections: fields.array(
             fields.object({ heading: required('Heading'), text: long('Text'), points: lines('Points'), rows: textItems('Terms and explanations') }),

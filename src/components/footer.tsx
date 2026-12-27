@@ -28,7 +28,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <nav aria-label={d.footer.solutions} className="lg:col-span-3">
           <h2 className="mb-3 text-base font-semibold tracking-normal">{d.footer.solutions}</h2>
           <ul>{sectors.map((s) => <li key={s.slug}><Link href={to(`/insurance-solutions/${s.slug}`)} className={link}>{s.name}</Link>
-            {s.branches.length > 0 && <ul className="ps-4">{s.branches.map((b) => <li key={b.id}><Link href={to(`/insurance-solutions/${s.slug}#${b.id}`)} className={link}>{b.name}</Link></li>)}</ul>}
+            {s.branches.length > 0 && <ul className="ps-4">{s.branches.map((b) => <li key={b.id}><Link href={to(`/insurance-solutions/${b.id}`)} className={link}>{b.name}</Link></li>)}</ul>}
           </li>)}</ul>
         </nav>
         <nav aria-label={d.footer.company} className="lg:col-span-3">

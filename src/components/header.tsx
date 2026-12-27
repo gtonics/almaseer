@@ -10,27 +10,29 @@ import { usePath } from '@/lib/use-path';
 
 type NavSector = { href: string; name: string; summary: string; branches: readonly NavItem[] };
 type NavItem = { href: string; label: string };
+type Menu = 'solutions' | 'who' | 'company' | null;
 
 type Props = {
   d: Pick<Dictionary, 'nav' | 'cta'>;
   home: string;
   contact: string;
   solutions: string;
-  before: NavItem[];
-  after: NavItem[];
-  secondary: NavItem[];
+  /** The pages under Who We Insure and under About. */
+  who: NavItem[];
+  claims: NavItem;
+  company: NavItem[];
   sectors: NavSector[];
   phone: string;
   locale: Locale;
 };
 
-export function Header({ d, home, contact, solutions, before, after, secondary, sectors, phone, locale }: Props) {
+export function Header({ d, home, contact, solutions, who, claims, company, sectors, phone, locale }: Props) {
   const pathname = usePath();
   const [solid, setSolid] = useState(false);
-  const [mega, setMega] = useState(false);
+  const [menu, setMenu] = useState<Menu>(null);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null);
-  const megaButton = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -45,13 +47,13 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
-    setMega(false);
+    setMenu(null);
     setMobile(false);
   }
 
   const closeOnEscape = useCallback((e: KeyboardEvent) => {
     if (e.key !== 'Escape') return;
-    setMega((open) => { if (open) megaButton.current?.focus(); return false; });
+    setMenu((open) => { if (open) opener.current?.focus(); return null; });
     setMobile((open) => { if (open) mobileButton.current?.focus(); return false; });
   }, []);
   useEffect(() => {
@@ -70,19 +72,31 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
     };
   }, [mobile]);
 
-  const hover = (open: boolean) => (e: React.PointerEvent) => {
+  const hover = (open: Menu) => (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMega(open), open ? 90 : 220);
+    timer.current = setTimeout(() => setMenu(open), open ? 90 : 220);
   };
 
-  const light = solid || mega || mobile;
+  const light = solid || !!menu || mobile;
   const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href) || (href === solutions && pathname.includes(solutions)));
-  const item = (href: string) =>
-    `relative flex h-full items-center whitespace-nowrap px-2 text-[0.9375rem] font-medium after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${isActive(href) ? 'after:scale-x-100' : 'after:scale-x-0'}`;
-  const link = (n: NavItem) => (
-    <li key={n.href} className="h-full">
-      <Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className={item(n.href)}>{n.label}</Link>
+  const item = (active: boolean) =>
+    `relative flex h-full items-center whitespace-nowrap px-3.5 text-base font-medium after:absolute after:inset-x-3.5 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${active ? 'after:scale-x-100' : 'after:scale-x-0'}`;
+  const toggle = (id: Exclude<Menu, null>, label: string, active: boolean) => (
+    <button type="button" aria-expanded={menu === id} aria-controls={`menu-${id}`} className={item(active)}
+      onClick={(e) => { clearTimeout(timer.current); opener.current = e.currentTarget; setMenu(menu === id ? null : id); }}>
+      {label}
+      <svg aria-hidden="true" viewBox="0 0 12 8" className={`ms-2 w-2.5 transition-transform duration-300 ${menu === id ? 'rotate-180' : ''}`}><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.75" /></svg>
+    </button>
+  );
+  const group = (id: 'who' | 'company', label: string, items: NavItem[]) => (
+    <li className="relative h-full" onPointerEnter={hover(id)} onPointerLeave={hover(null)}>
+      {toggle(id, label, items.some((n) => isActive(n.href)))}
+      <ul id={`menu-${id}`} hidden={menu !== id} className="absolute start-0 top-full min-w-72 border-t border-mist bg-white py-3 text-ink shadow-[0_24px_40px_-24px_rgb(7_26_51/0.35)]">
+        {items.map((n) => (
+          <li key={n.href}><Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className="flex min-h-12 items-center px-6 text-[1.0625rem] font-semibold transition-colors hover:bg-offwhite hover:text-blue focus-visible:-outline-offset-3 aria-[current=page]:text-blue">{n.label}</Link></li>
+        ))}
+      </ul>
     </li>
   );
 
@@ -90,8 +104,8 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
     <header
       ref={header}
       // Links to a section of the page you are on do not change the path, so close on the click itself.
-      onClick={(e) => { if ((e.target as Element).closest('a')) { clearTimeout(timer.current); setMega(false); setMobile(false); } }}
-      onBlur={(e) => { if (!header.current?.contains(e.relatedTarget as Node)) setMega(false); }}
+      onClick={(e) => { if ((e.target as Element).closest('a')) { clearTimeout(timer.current); setMenu(null); setMobile(false); } }}
+      onBlur={(e) => { if (!header.current?.contains(e.relatedTarget as Node)) setMenu(null); }}
       style={{ viewTransitionName: 'site-header' }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-300 ${light ? 'bg-white text-ink shadow-[0_1px_0_var(--color-mist)]' : 'on-dark text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-44 before:bg-linear-to-b before:from-midnight/90 before:via-midnight/65 before:via-40% before:to-transparent'}`}
     >
@@ -103,14 +117,9 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
 
         <nav aria-label={d.nav.label} className="ms-auto hidden h-full items-center nav:flex">
           <ul className="flex h-full items-center">
-            {/* The logo is the way home on wide screens, which leaves room for the rest. */}
-            {before.filter((n) => n.href !== home).map(link)}
-            <li className="h-full" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-              <button ref={megaButton} type="button" aria-expanded={mega} aria-controls="mega-menu" onClick={() => { clearTimeout(timer.current); setMega(!mega); }} className={item(solutions)}>
-                {d.nav.solutions}
-                <svg aria-hidden="true" viewBox="0 0 12 8" className={`ms-2 w-2.5 transition-transform duration-300 ${mega ? 'rotate-180' : ''}`}><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.75" /></svg>
-              </button>
-              <div id="mega-menu" hidden={!mega} className="absolute inset-x-0 top-full border-t border-mist bg-white text-ink shadow-[0_24px_40px_-24px_rgb(7_26_51/0.35)]">
+            <li className="h-full" onPointerEnter={hover('solutions')} onPointerLeave={hover(null)}>
+              {toggle('solutions', d.nav.solutions, isActive(solutions))}
+              <div id="menu-solutions" hidden={menu !== 'solutions'} className="absolute inset-x-0 top-full border-t border-mist bg-white text-ink shadow-[0_24px_40px_-24px_rgb(7_26_51/0.35)]">
                 <div className="wrap grid grid-cols-12 gap-10 py-11">
                   <div className="col-span-3 flex flex-col items-start gap-4 border-e border-mist pe-8">
                     <p className="text-2xl font-semibold leading-tight tracking-tight [font-stretch:112%]">{d.nav.solutions}</p>
@@ -136,13 +145,15 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
                 </div>
               </div>
             </li>
-            {after.map(link)}
+            {group('who', d.nav.who, who)}
+            <li className="h-full"><Link href={claims.href} aria-current={isActive(claims.href) ? 'page' : undefined} className={item(isActive(claims.href))}>{claims.label}</Link></li>
+            {group('company', d.nav.company, company)}
           </ul>
           <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center whitespace-nowrap px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
         </nav>
 
         <LanguagePicker languages={languageLinks(locale, pathname)} current={locale} label={d.nav.language} light={light} className="max-nav:ms-auto nav:-me-2.5 nav:ms-2"
-          onOpen={() => { clearTimeout(timer.current); setMega(false); setMobile(false); }} />
+          onOpen={() => { clearTimeout(timer.current); setMenu(null); setMobile(false); }} />
 
         <button ref={mobileButton} type="button" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)} className="-me-3 ms-1 flex size-12 items-center justify-center nav:hidden">
           <span className="sr-only">{mobile ? d.nav.close : d.nav.open}</span>
@@ -156,25 +167,17 @@ export function Header({ d, home, contact, solutions, before, after, secondary, 
       <div id="mobile-menu" hidden={!mobile} className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-mist bg-white nav:hidden">
         <nav aria-label={d.nav.label} className="wrap flex min-h-full flex-col pb-10 pt-3">
           <ul className="text-xl font-semibold">
-            {before.map((n) => <MobileItem key={n.href} {...n} active={isActive(n.href)} />)}
-            <li className="border-b border-mist">
-              <details className="group" open={isActive(solutions) || undefined}>
-                <summary className="flex min-h-14 items-center justify-between">
-                  {d.nav.solutions}
-                  <svg aria-hidden="true" viewBox="0 0 12 8" className="w-3.5 transition-transform group-open:rotate-180"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
-                </summary>
+            <MobileGroup label={d.nav.solutions} open={isActive(solutions)}>
                 <ul className="pb-4 text-base font-medium">
                   <li><Link href={solutions} className="flex min-h-11 items-center text-blue">{d.nav.allSolutions}</Link></li>
                   {sectors.map((s) => <li key={s.href}><Link href={s.href} aria-current={isActive(s.href) ? 'page' : undefined} className="flex min-h-11 items-center aria-[current=page]:text-blue">{s.name}</Link>
                     {s.branches.length > 0 && <ul className="border-s-2 border-mist ps-4 font-normal">{s.branches.map((b) => <li key={b.href}><Link href={b.href} className="flex min-h-11 items-center">{b.label}</Link></li>)}</ul>}
                   </li>)}
                 </ul>
-              </details>
-            </li>
-            {after.map((n) => <MobileItem key={n.href} {...n} active={isActive(n.href)} />)}
-          </ul>
-          <ul className="mt-5 flex flex-wrap gap-x-7 text-base text-slate">
-            {secondary.map((n) => <li key={n.href}><Link href={n.href} className="flex min-h-11 items-center">{n.label}</Link></li>)}
+            </MobileGroup>
+            <MobileGroup label={d.nav.who} open={who.some((n) => isActive(n.href))}><MobileList items={who} isActive={isActive} /></MobileGroup>
+            <li className="border-b border-mist"><Link href={claims.href} aria-current={isActive(claims.href) ? 'page' : undefined} className="flex min-h-14 items-center aria-[current=page]:text-blue">{claims.label}</Link></li>
+            <MobileGroup label={d.nav.company} open={company.some((n) => isActive(n.href))}><MobileList items={company} isActive={isActive} /></MobileGroup>
           </ul>
           <div className="mt-auto grid gap-3 pt-8">
             <Link href={contact} className="flex min-h-13 items-center justify-center bg-blue font-semibold text-white">{d.nav.contact}</Link>
@@ -190,10 +193,24 @@ function TextNav({ href, children }: { href: string; children: React.ReactNode }
   return <Link href={href} className="link-line text-[0.9375rem] font-semibold text-blue">{children}</Link>;
 }
 
-function MobileItem({ href, label, active }: NavItem & { active: boolean }) {
+function MobileGroup({ label, open, children }: { label: string; open: boolean; children: React.ReactNode }) {
   return (
     <li className="border-b border-mist">
-      <Link href={href} aria-current={active ? 'page' : undefined} className="flex min-h-14 items-center aria-[current=page]:text-blue">{label}</Link>
+      <details className="group" open={open || undefined}>
+        <summary className="flex min-h-14 items-center justify-between">
+          {label}
+          <svg aria-hidden="true" viewBox="0 0 12 8" className="w-3.5 transition-transform group-open:rotate-180"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+        </summary>
+        {children}
+      </details>
     </li>
+  );
+}
+
+function MobileList({ items, isActive }: { items: NavItem[]; isActive: (href: string) => boolean }) {
+  return (
+    <ul className="pb-4 text-base font-medium">
+      {items.map((n) => <li key={n.href}><Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className="flex min-h-11 items-center aria-[current=page]:text-blue">{n.label}</Link></li>)}
+    </ul>
   );
 }

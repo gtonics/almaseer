@@ -37,7 +37,7 @@ export function Analytics({ d }: { d: Dictionary['consent'] }) {
   }
   if (consent !== null) return null;
   return (
-    <section aria-label="Cookies" className="fixed inset-x-4 bottom-4 z-40 max-w-md border border-mist bg-white p-5 shadow-[0_16px_40px_-16px_rgb(7_26_51/0.4)] sm:start-auto sm:end-6">
+    <section aria-label="Cookies" className="fixed inset-x-4 bottom-4 z-40 max-md:bottom-20 max-w-md border border-mist bg-white p-5 shadow-[0_16px_40px_-16px_rgb(7_26_51/0.4)] sm:start-auto sm:end-6">
       <p>{d.text}</p>
       <div className="mt-4 flex gap-3">
         <button type="button" onClick={() => write('no')} className="min-h-11 flex-1 border border-ink/30 font-semibold">{d.decline}</button>

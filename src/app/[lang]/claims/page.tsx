@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { FilmBand, Ledger } from '@/components/blocks';
+import { Ledger } from '@/components/blocks';
 import { ClaimForm } from '@/components/claim-form';
+import { CtaBand } from '@/components/cta-band';
 import { PageHeader } from '@/components/page-header';
-import { ButtonLink, Prose } from '@/components/ui';
+import { ButtonLink, Prose, SplitSection } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 import { getCompany, getPage, getSectors } from '@/lib/content';
@@ -18,7 +19,7 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
   const lang = (await params).lang as Locale;
   const [p, c, sectors] = await Promise.all([getPage(lang, 'claims'), getCompany(lang), getSectors(lang)]);
   const d = t(lang);
-  const [local, cover, complex, prepare, report] = ['local', 'cover', 'complex', 'prepare', 'report'].map(p.section);
+  const [local, cover, complex, prepare, report, cta] = ['local', 'cover', 'complex', 'prepare', 'report', 'cta'].map(p.section);
   const tel = `tel:${c.phonePrimary.replace(/\s/g, '')}`;
   return (
     <>
@@ -68,13 +69,9 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
         </section>
       )}
       {complex && (
-        <FilmBand id="complex" image={sectors.find((s) => s.slug === 'construction')?.image} shade="foot" className="flex min-h-[92svh] flex-col justify-end">
-          <div className="wrap grid items-end gap-x-14 gap-y-7 pb-16 pt-56 lg:grid-cols-12 lg:pb-22">
-            <h2 className="max-w-[12ch] text-title lg:col-span-6">{complex.heading}</h2>
-            <Prose text={complex.body} className="max-w-[56ch] text-lead lg:col-span-6" />
-          </div>
-        </FilmBand>
+        <SplitSection large id="complex" heading={complex.heading}><Prose text={complex.body} className="text-lead text-slate" /></SplitSection>
       )}
+      <CtaBand locale={lang} section={cta} image={sectors.find((s) => s.slug === 'construction')?.image} href="#report" label={d.claim.report} />
     </>
   );
 }

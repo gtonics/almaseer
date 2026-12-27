@@ -9,7 +9,7 @@ import { PageHeader } from '@/components/page-header';
 import { ButtonLink, Points, Prose, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
-import { getPage, getSectors } from '@/lib/content';
+import { getPage } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/international-businesses'>): Promise<Metadata> {
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/internatio
 
 export default async function InternationalBusinesses({ params }: PageProps<'/[lang]/international-businesses'>) {
   const lang = (await params).lang as Locale;
-  const [p, solutions, sectors] = await Promise.all([getPage(lang, 'international-businesses'), getPage(lang, 'insurance-solutions'), getSectors(lang)]);
+  const [p, solutions] = await Promise.all([getPage(lang, 'international-businesses'), getPage(lang, 'insurance-solutions')]);
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
   const [problem, gap, services, layers, regulatory, expertise, note, cta] =
@@ -50,7 +50,7 @@ export default async function InternationalBusinesses({ params }: PageProps<'/[l
         </section>
       )}
 
-      <OilGasFeature locale={lang} />
+      <OilGasFeature locale={lang} section={p.section('oil-gas')} image="/images/scenes/refinery-dusk.jpg" />
 
       {services && (
         <section id="services" className="band">
@@ -91,7 +91,7 @@ export default async function InternationalBusinesses({ params }: PageProps<'/[l
       )}
 
       {note && <section id="note" className="bg-offwhite py-16"><div className="wrap grid gap-x-14 gap-y-3 lg:grid-cols-12"><h2 className="text-2xl lg:col-span-6">{note.heading}</h2><p className="max-w-[60ch] text-slate lg:col-span-6">{note.body}</p></div></section>}
-      <CtaBand locale={lang} section={cta} image={sectors.find((s) => s.slug === 'energy')?.image} label={d.cta.speak} />
+      <CtaBand locale={lang} section={cta} image="/images/scenes/cranes.jpg" label={d.cta.speak} />
     </>
   );
 }

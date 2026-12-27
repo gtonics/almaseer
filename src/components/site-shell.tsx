@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Analytics } from './analytics';
+import { ContactBar } from './contact-bar';
 import { Footer } from './footer';
 import { Header } from './header';
 import { PageTransition } from './page-transition';
@@ -52,27 +53,31 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
           d={{ nav: d.nav, cta: d.cta }}
           locale={lang}
           home={to('/')} contact={to('/contact')} solutions={to('/insurance-solutions')} phone={company.phonePrimary}
-          before={[{ href: to('/'), label: d.nav.home }, { href: to('/about'), label: d.nav.about }]}
-          after={[
-            { href: to('/services'), label: d.nav.services },
-            { href: to('/claims'), label: d.nav.claims },
+          who={[
             { href: to('/iraqi-businesses'), label: d.nav.iraqi },
             { href: to('/international-businesses'), label: d.nav.international },
-            { href: to('/corporate-governance'), label: d.nav.governanceShort },
-            { href: to('/key-facts'), label: d.nav.keyFacts },
+            { href: to('/brokers-and-reinsurers'), label: d.nav.brokers },
           ]}
-          secondary={[{ href: to('/faqs'), label: d.nav.faqs }]}
-          sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, branches: s.branches.map((b) => ({ href: to(`/insurance-solutions/${s.slug}#${b.id}`), label: b.name })) }))}
+          claims={{ href: to('/claims'), label: d.nav.claims }}
+          company={[
+            { href: to('/about'), label: d.nav.about },
+            { href: to('/services'), label: d.nav.services },
+            { href: to('/corporate-governance'), label: d.nav.governance },
+            { href: to('/key-facts'), label: d.nav.keyFacts },
+            { href: to('/faqs'), label: d.nav.faqs },
+          ]}
+          sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, branches: s.branches.map((b) => ({ href: to(`/insurance-solutions/${b.id}`), label: b.name })) }))}
         />
         <main id="main" tabIndex={-1} className="outline-none">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer locale={lang} />
         {whatsapp && (
-          <a href={`https://wa.me/${whatsapp}`} rel="noopener" className="fixed bottom-5 end-5 z-40 inline-flex min-h-12 items-center bg-leaf px-5 font-semibold text-white shadow-[0_12px_28px_-12px_rgb(7_26_51/0.6)] hover:bg-ink">
+          <a href={`https://wa.me/${whatsapp}`} rel="noopener" className="max-md:hidden fixed bottom-5 end-5 z-40 inline-flex min-h-12 items-center bg-leaf px-5 font-semibold text-white shadow-[0_12px_28px_-12px_rgb(7_26_51/0.6)] hover:bg-ink">
             {d.contact.whatsapp}
           </a>
         )}
+        <ContactBar label={d.nav.quick} call={d.nav.call} inquire={d.nav.inquire} report={d.claim.report} whatsappLabel={d.contact.whatsapp} phone={company.phonePrimary} whatsapp={whatsapp || ''} contact={to('/contact')} />
         <Analytics d={d.consent} />
         <JsonLd data={organizationSchema(english)} />
       </body>

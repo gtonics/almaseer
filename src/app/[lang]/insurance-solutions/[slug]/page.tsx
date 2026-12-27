@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { FilmBand, Ledger } from '@/components/blocks';
+import { BranchDoors } from '@/components/branch-doors';
 import { ClaimsSection } from '@/components/claims-section';
 import { DocumentList } from '@/components/document-list';
 import { FaqList } from '@/components/faq-list';
@@ -8,12 +9,11 @@ import { InquiryForm } from '@/components/inquiry-form';
 import { KeyFactsIndex } from '@/components/key-facts-index';
 import { PageHeader } from '@/components/page-header';
 import { SectionNav } from '@/components/section-nav';
-import { SectorBranch } from '@/components/sector-branch';
 import { SectorIndex } from '@/components/sector-index';
 import { ButtonLink, JsonLd, Points, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, locales, type Locale } from '@/i18n/config';
-import { getCompany, getDocuments, getSector, getSectors, toSectorOption } from '@/lib/content';
+import { getCompany, getDocuments, getSector, getSectors, getSectorSlugs, toSectorOption } from '@/lib/content';
 import { faqSchema, sectorSchema } from '@/lib/schema-org';
 import { filmFor } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
@@ -22,6 +22,8 @@ type Props = PageProps<'/[lang]/insurance-solutions/[slug]'>;
 
 /** A second film behind the risks, so that no page shows its opening film twice. Sectors without a true match get none. */
 const bands: Record<string, string> = {
+  'oil-and-gas': '/images/scenes/refinery-dusk.jpg',
+  'renewable-energy': '/images/scenes/cranes.jpg',
   construction: '/images/sectors/liability/image.jpg',
   liability: '/images/scenes/cranes.jpg',
   transportation: '/images/pages/insurance-solutions/image.jpg',
@@ -31,7 +33,7 @@ const bands: Record<string, string> = {
 
 export const dynamicParams = false;
 export async function generateStaticParams() {
-  const all = await Promise.all(locales.map(async (lang) => (await getSectors(lang)).map(({ slug }) => ({ lang, slug }))));
+  const all = await Promise.all(locales.map(async (lang) => (await getSectorSlugs(lang)).map((slug) => ({ lang, slug }))));
   return all.flat();
 }
 
@@ -56,26 +58,27 @@ export default async function SectorPage({ params }: Props) {
   const docs = mine.filter((x) => !inKeyFacts(x));
   const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
+  // Energy only leads on to Oil & Gas and Renewable Energy. The cover itself is explained on those two pages.
   const split = s.branches.length > 0;
+  const parent = all.find((x) => x.slug === s.parent);
 
   const contents = [
     ...(split
       ? s.branches.map((b) => ({ id: b.id, label: b.name }))
-      : [{ id: 'covers', label: d.sector.covers }, { id: 'who', label: d.sector.who }, { id: 'risks', label: d.sector.risks }]),
-    { id: 'considerations', label: d.sector.considerations },
+      : [{ id: 'covers', label: d.sector.covers }, { id: 'who', label: d.sector.who }, { id: 'risks', label: d.sector.risks }, { id: 'considerations', label: d.sector.considerations }]),
     ...(s.limits.show ? [{ id: 'limits', label: d.sector.limits }] : []),
     { id: 'claims', label: d.sector.claims },
     ...(s.keyFacts.length ? [{ id: 'key-facts', label: d.keyFacts.heading }] : []),
-    { id: 'questions', label: d.sector.faqs },
+    ...(split ? [] : [{ id: 'questions', label: d.sector.faqs }]),
     { id: 'inquiry', label: d.sector.inquiry },
   ];
 
   return (
     <>
       <PageHeader locale={lang} size="tall" heading={s.headline} intro={s.summary} image={s.image} position={s.imagePosition}
-        crumbs={[{ name: d.nav.solutions, path: '/insurance-solutions' }, { name: s.name, path: `/insurance-solutions/${slug}` }]}>
+        crumbs={[{ name: d.nav.solutions, path: '/insurance-solutions' }, ...(parent ? [{ name: parent.name, path: `/insurance-solutions/${parent.slug}` }] : []), { name: s.name, path: `/insurance-solutions/${slug}` }]}>
         <ButtonLink href="#inquiry" tone="accent">{d.cta.discuss}</ButtonLink>
-        {s.branches.map((b) => <TextLink key={b.id} href={`#${b.id}`} className="text-lg">{b.name}</TextLink>)}
+        {s.branches.map((b) => <TextLink key={b.id} href={to(`/insurance-solutions/${b.id}`)} className="text-lg">{b.name}</TextLink>)}
       </PageHeader>
 
       <SectionNav label={d.sector.onThisPage} items={contents} />
@@ -85,11 +88,11 @@ export default async function SectorPage({ params }: Props) {
       </section>
 
       {split ? (
-        <div className="mt-[clamp(4.5rem,3rem+6vw,8.5rem)]">{s.branches.map((b) => <SectorBranch key={b.id} branch={b} d={d.sector} />)}</div>
+        <div className="mt-[clamp(4.5rem,3rem+6vw,8.5rem)]"><BranchDoors branches={s.branches} action={d.cta.seeCover} href={(id) => to(`/insurance-solutions/${id}`)} /></div>
       ) : (
         <>
       <section id="covers" className="band">
-        <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} /></div>
+        <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} fold /></div>
       </section>
 
       <section id="who" className="band bg-offwhite">
@@ -99,6 +102,7 @@ export default async function SectorPage({ params }: Props) {
             {s.audiences.map((a) => <li key={a} className="text-xl font-semibold leading-snug [font-stretch:108%] lg:text-[1.75rem]">{a}</li>)}
           </ul>
         </div>
+        {s.notes.length > 0 && <div className="wrap mt-16 lg:mt-20"><Points items={s.notes} columns={s.notes.length > 2 ? 3 : 2} /></div>}
       </section>
 
       <FilmBand id="risks" image={bands[slug]} className="band">
@@ -109,15 +113,14 @@ export default async function SectorPage({ params }: Props) {
           </ul>
         </div>
       </FilmBand>
-        </>
-      )}
-
       <section id="considerations" className="band">
         <div className="wrap">
           <h2 className="mb-14 text-title">{d.sector.considerations}</h2>
           <Points items={[...s.considerations, ...s.support]} />
         </div>
       </section>
+        </>
+      )}
 
       {s.limits.show && (
         <section id="limits" className="on-dark band bg-blue text-white">
@@ -134,9 +137,9 @@ export default async function SectorPage({ params }: Props) {
 
       <ClaimsSection locale={lang} claims={s.claims} />
 
-      {s.keyFacts.length > 0 && <KeyFactsIndex locale={lang} sector={slug} only={s.keyFacts} documents={factDocs} />}
+      {s.keyFacts.length > 0 && <KeyFactsIndex locale={lang} sector={[slug, ...s.branches.map((b) => b.id)]} only={s.keyFacts} documents={factDocs} />}
 
-      <SplitSection id="questions" heading={d.sector.faqs}><FaqList faqs={s.faqs} /></SplitSection>
+      {!split && <SplitSection id="questions" heading={d.sector.faqs}><FaqList faqs={s.faqs} /></SplitSection>}
       {docs.length > 0 && <SplitSection id="documents" heading={d.sector.documents} className="!pt-0"><DocumentList documents={docs} d={d.documents} /></SplitSection>}
 
       <section id="inquiry" className="band scroll-mt-16 bg-offwhite">
@@ -165,7 +168,7 @@ export default async function SectorPage({ params }: Props) {
         sectors={related.map((r) => ({ href: to(`/insurance-solutions/${r.slug}`), name: r.name, summary: r.summary, image: r.image, position: r.imagePosition, film: filmFor(r.image) }))} />
 
       <JsonLd data={sectorSchema(s, lang)} />
-      <JsonLd data={faqSchema(s.faqs)} />
+      {!split && <JsonLd data={faqSchema(s.faqs)} />}
     </>
   );
 }

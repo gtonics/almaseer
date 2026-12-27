@@ -68,7 +68,7 @@ function FormBody({ d, readyLabel, sectors, fixedSector, phone, email, legalHref
 
   const f = { state, d, uid };
   return (
-    <form ref={form} action={action} onSubmit={onSubmit} noValidate className="bg-white p-6 sm:p-10">
+    <form id="inquiry-form" ref={form} action={action} onSubmit={onSubmit} noValidate className="scroll-mt-36 bg-white p-6 sm:p-10">
       <div ref={notice} tabIndex={-1} role="alert" className="outline-none">
         {state.status === 'invalid' && <p className="mb-7 border-s-[3px] border-alert ps-4 font-medium">{d.invalid}</p>}
         {(state.status === 'failed' || state.status === 'limited') && (

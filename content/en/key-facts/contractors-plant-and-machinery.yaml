@@ -1,7 +1,6 @@
 name: Contractors Plant and Machinery
 order: 4
 sector: construction
-branch: ''
 intro: Standalone cover for plant used on several sites, where a contract asks for it, or where no contract
   works cover is needed.
 sections:

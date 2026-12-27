@@ -1,7 +1,6 @@
 name: Renewable Energy
 order: 2
-sector: energy
-branch: renewable-energy
+sector: renewable-energy
 intro: Solar projects are still new in Iraq and drawing interest. Almaseer Insurance works with specialist
   reinsurers to cover them, from construction through to operation.
 sections:

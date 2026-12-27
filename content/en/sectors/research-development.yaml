@@ -56,7 +56,7 @@ support:
 claims:
   items: []
   adjusters: true
-branches: []
+notes: []
 keyFacts: []
 faqs:
 - question: I have an idea for a type of cover. Can you help?

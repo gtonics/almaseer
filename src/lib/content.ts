@@ -6,6 +6,7 @@ import { createReader } from '@keystatic/core/reader';
 import { config } from '@keystatic/core';
 import { contentFor } from '../../keystatic.config';
 import { defaultLocale, isLocale, type Locale } from '@/i18n/config';
+import { sectorTree } from './sector-tree';
 import { localisePage, localiseSector, localiseStory, overlay, translationFor } from '@/i18n/localise';
 
 /** The full site lives in content/en. */
@@ -31,19 +32,15 @@ export const getGeneralFaqs = cache(
   async (l: Locale) => (await must(readerFor(l).singletons.generalFaqs.read(), 'general FAQs')).faqs,
 );
 
-export const getSectors = cache(async (l: Locale) => {
+/** Every sector page, including the ones that sit under another, such as Oil & Gas under Energy. */
+const getAllSectors = cache(async (l: Locale) => {
   const all = await readerFor(l).collections.sectors.all();
   const full = new Map(l === 'ar' ? (await arabic().collections.sectors.all()).map((s) => [s.slug, s.entry]) : []);
-  return all
-    .map(({ slug, entry }) => ({ slug, entry: full.get(slug) ?? localiseSector(l, slug, entry) }))
-    .map(({ slug, entry }) => ({
-      slug, ...entry, image: entry.image ?? '/images/sectors/energy/image.jpg',
-      // A sector split into branches still answers searches for everything its branches hold.
-      covers: [...entry.covers, ...entry.branches.flatMap((b) => b.covers)],
-      audiences: [...entry.audiences, ...entry.branches.flatMap((b) => b.audiences)],
-    }))
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  return sectorTree(all.map(({ slug, entry }) => ({ slug, ...(full.get(slug) ?? localiseSector(l, slug, entry)) })));
 });
+/** The eight sectors listed in the menu and on the homepage. */
+export const getSectors = cache(async (l: Locale) => (await getAllSectors(l)).filter((s) => !s.parent));
+export const getSectorSlugs = cache(async (l: Locale) => (await getAllSectors(l)).map((s) => s.slug));
 export const getKeyFacts = cache(async (l: Locale) => {
   const all = await readerFor(l).collections.keyFacts.all();
   const names = translationFor(l)?.keyFacts;
@@ -52,7 +49,7 @@ export const getKeyFacts = cache(async (l: Locale) => {
 export type Sector = Awaited<ReturnType<typeof getSectors>>[number];
 
 export const getSector = cache(async (l: Locale, slug: string) =>
-  (await getSectors(l)).find((s) => s.slug === slug),
+  (await getAllSectors(l)).find((s) => s.slug === slug),
 );
 
 export const getPage = cache(async (l: Locale, slug: string) => {

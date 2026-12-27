@@ -11,6 +11,9 @@ import { localePath, type Locale } from '@/i18n/config';
 import { getPage, getPeople } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 
+/** Stands in for a photo until there is one. Letters after a name, such as ACII, are left out. */
+const initials = (name: string) => name.split(' ').filter((w) => w !== w.toUpperCase()).map((w) => w[0]).slice(0, 2).join('');
+
 export async function generateMetadata({ params }: PageProps<'/[lang]/about'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'about');
@@ -70,11 +73,18 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
               <h2 className="text-title lg:col-span-6">{team.heading}</h2>
               <p className="max-w-[48ch] text-lead text-slate lg:col-span-6">{team.body}</p>
             </div>
-            <ul className="mt-14 grid gap-x-14 gap-y-11 sm:grid-cols-2 lg:mt-20 lg:gap-y-16">
+            <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
               {people.leadership.map((x) => (
-                <li key={x.name}>
-                  <h3 className="text-[clamp(2rem,1.2rem+2.9vw,3.75rem)] font-[560] leading-[1.02] tracking-[-0.03em]">{x.name}</h3>
-                  <p className="mt-3 text-lead text-slate">{x.role}</p>
+                <li key={x.name} className="max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)] max-sm:gap-x-5">
+                  <div className="relative aspect-4/5 overflow-hidden bg-navy">
+                    {x.photo ? <Image src={x.photo} alt="" fill sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 8rem" quality={80} className="object-cover object-top" />
+                      : <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-5xl font-[560] sm:text-7xl text-steel [font-stretch:112%]">{initials(x.name)}</span>}
+                  </div>
+                  <div>
+                  <h3 className="text-2xl leading-tight sm:mt-6">{x.name}</h3>
+                  <p className="mt-1.5 font-semibold text-blue">{x.role}</p>
+                  <p className="mt-3 max-w-[40ch] text-slate">{x.bio || d.about.bioSoon}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -104,7 +114,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
         </div>
       </section>
 
-      <CtaBand locale={lang} section={cta} image="/images/scenes/pumpjack.jpg" label={d.cta.speak} />
+      <CtaBand locale={lang} section={cta} image="/images/pages/contact/image.jpg" label={d.cta.speak} />
     </>
   );
 }

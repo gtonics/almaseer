@@ -24,7 +24,7 @@ export type Translation = {
   /** Names of the key facts pages, by slug. */
   keyFacts?: Record<string, string>;
   documents?: Record<string, { title: string; summary: string; date: string }>;
-  sectors: Record<string, { name: string; summary: string; information: readonly string[]; branches?: readonly string[]; covers?: readonly string[]; fields?: Record<string, readonly string[]> }>;
+  sectors: Record<string, { name: string; summary: string; information?: readonly string[]; fields?: Record<string, readonly string[]> }>;
 };
 
 const translations: Partial<Record<Locale, Translation>> = { ar, ku };
@@ -48,15 +48,13 @@ export function localiseStory<T extends Story>(l: Locale, story: T): T {
   return over ? { ...story, ...over, doors: overlayList(story.doors, over.doors), stages: overlayList(story.stages, over.stages), featureFigures: overlayList(story.featureFigures, over.featureFigures) } : story;
 }
 
-type SectorWords = { name: string; summary: string; information: readonly string[]; branches: readonly { name: string; covers: readonly { title: string }[] }[]; inquiryFields: readonly { id: string; label: string; options: readonly string[] }[] };
+type SectorWords = { name: string; summary: string; information: readonly string[]; inquiryFields: readonly { id: string; label: string; options: readonly string[] }[] };
 export function localiseSector<T extends SectorWords>(l: Locale, slug: string, sector: T): T {
   const w = translations[l]?.sectors[slug];
   if (!w) return sector;
-  // Only the first branch, Oil & Gas, has its covers named on the homepage.
-  const branches = sector.branches.map((b, i) => ({ ...b, name: w.branches?.[i] ?? b.name, covers: i ? b.covers : b.covers.map((c, n) => ({ ...c, title: w.covers?.[n] ?? c.title })) }));
   // Each field is written as its label, then its choices.
   const inquiryFields = sector.inquiryFields.map((f) => { const [label, ...options] = w.fields?.[f.id] ?? []; return label ? { ...f, label, options } : f; });
-  return { ...sector, name: w.name, summary: w.summary, information: w.information, branches, inquiryFields };
+  return { ...sector, name: w.name, summary: w.summary, information: w.information ?? sector.information, inquiryFields };
 }
 
 type PageWords = { sections: readonly { id: string; heading: string; body: string; items: readonly object[] }[] };

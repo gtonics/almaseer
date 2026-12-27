@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { FoldingTerm, term } from './folding-term';
 import { LiveField } from './live/live-field';
 import { Picture } from './picture';
 import { filmFor } from '@/lib/scenes';
@@ -20,13 +21,13 @@ export function FilmBand({ image, id, className = '', shade = 'even', children }
   );
 }
 
-/** Terms at reading distance, each with its explanation beside it. */
-export function Ledger({ items, dark = false }: { items: readonly Item[]; dark?: boolean }) {
+/** Terms at reading distance, each with its explanation beside it. With fold, a phone shows the terms and opens each one on a tap. */
+export function Ledger({ items, dark = false, fold = false }: { items: readonly Item[]; dark?: boolean; fold?: boolean }) {
   return (
-    <dl className="space-y-10 lg:space-y-12">
-      {items.map((i) => (
+    <dl className={fold ? 'max-lg:border-t max-lg:border-mist lg:space-y-12' : 'space-y-10 lg:space-y-12'}>
+      {items.map((i) => fold ? <FoldingTerm key={i.title} {...i} /> : (
         <div key={i.title} className="grid gap-x-14 gap-y-2.5 lg:grid-cols-12">
-          <dt className="max-w-[20ch] text-[clamp(1.5rem,1.15rem+1.4vw,2.375rem)] font-[560] leading-[1.12] tracking-[-0.018em] [font-stretch:112%] lg:col-span-6">{i.title}</dt>
+          <dt className={term}>{i.title}</dt>
           <dd className={`max-w-[52ch] text-lead lg:col-span-6 ${dark ? 'text-steel' : 'text-slate'}`}>{i.text}</dd>
         </div>
       ))}

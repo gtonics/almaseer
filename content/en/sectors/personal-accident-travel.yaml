@@ -93,7 +93,7 @@ claims:
     text: >-
       Lost property, money, passports and cards must be reported within 24 hours to be covered.
   adjusters: true
-branches: []
+notes: []
 keyFacts:
 - personal-accident
 - travel

@@ -1,7 +1,7 @@
 # Arabic and Kurdish
 
 - **Kurdish (Sorani):** the homepage, at `/ku`.
-- **Arabic:** the homepage at `/ar`, and Claims, Contact Us, Iraqi Businesses, Energy and Construction under `/ar`. The list is `translated` in `src/i18n/config.ts`.
+- **Arabic:** the homepage at `/ar`, and Claims, Contact Us, Iraqi Businesses, Energy, Oil & Gas, Renewable Energy and Construction under `/ar`. The list is `translated` in `src/i18n/config.ts`.
 
 Links lead to the translated page where there is one, and to the English page otherwise. The globe in the header opens the same page in the other language, or its homepage.
 

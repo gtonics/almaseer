@@ -1,15 +1,19 @@
 leadership:
   - name: Arak Al-Bayati
     role: Chairman and Co-Founder
+    photo: /images/pages/about/chairman-portrait.jpg
     bio: ''
   - name: Sarah Safaa
     role: Executive Vice President
+    photo: ''
     bio: ''
   - name: Arjwan Albayati
     role: General Manager
+    photo: ''
     bio: ''
   - name: Douglas Way ACII
     role: Chief Underwriting Officer
+    photo: ''
     bio: ''
 advisory:
   - name: Barry Hammond ACII

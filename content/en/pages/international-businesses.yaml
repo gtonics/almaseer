@@ -98,3 +98,15 @@ sections:
     text: What it leaves out in Iraq
   - title: With a local policy
     text: Local policy from Almaseer Insurance
+- id: oil-gas
+  heading: Your oil and gas operations in Iraq, insured locally
+  body: Oil & Gas is Almaseer Insurance’s major solution. We issue the local policy for operators and
+    their contractors, fronted where your reinsurance is already placed, or arranged directly. It is written
+    to meet the terms of the Ministry of Oil, the state-owned oil company and the main field operator.
+  items:
+  - title: Operators extra expense
+    text: Regaining control of a well, redrilling, and seepage, pollution and clean-up.
+  - title: Material damage
+    text: Buildings, ground facilities, plant and machinery, up to the policy limit.
+  - title: Third-party liability
+    text: On a primary or excess basis, up to the limit of indemnity.

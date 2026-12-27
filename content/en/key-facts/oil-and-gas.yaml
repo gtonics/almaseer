@@ -1,7 +1,6 @@
 name: Oil & Gas
 order: 1
-sector: energy
-branch: oil-and-gas
+sector: oil-and-gas
 intro: Cover on a serviced (fronted) or direct basis. Combine the main classes in one package, or buy
   a single section on its own.
 sections:

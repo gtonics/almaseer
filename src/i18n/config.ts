@@ -9,7 +9,7 @@ export const defaultLocale = 'en' satisfies Locale;
 
 /** Pages that exist in a language besides its homepage. Each has a file under src/app and its text under content. */
 export const translated: Record<(typeof homeLocales)[number], readonly string[]> = {
-  ar: ['/claims', '/contact', '/iraqi-businesses', '/insurance-solutions/energy', '/insurance-solutions/construction'],
+  ar: ['/claims', '/contact', '/iraqi-businesses', '/insurance-solutions/energy', '/insurance-solutions/oil-and-gas', '/insurance-solutions/renewable-energy', '/insurance-solutions/construction'],
   ku: [],
 };
 

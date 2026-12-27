@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { homeLocales, localePath, locales, translated } from '@/i18n/config';
-import { getKeyFacts, getSectors } from '@/lib/content';
+import { getKeyFacts, getSectorSlugs } from '@/lib/content';
 import { absolute } from '@/lib/seo';
 
 const pages: [string, number][] = [
@@ -11,7 +11,7 @@ const pages: [string, number][] = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const all = await Promise.all(
     locales.map(async (l) => {
-      const sectors = (await getSectors(l)).map((s) => [`/insurance-solutions/${s.slug}`, 0.9] as [string, number]);
+      const sectors = (await getSectorSlugs(l)).map((slug) => [`/insurance-solutions/${slug}`, 0.9] as [string, number]);
       const facts = (await getKeyFacts(l)).map((f) => [`/key-facts/${f.slug}`, 0.6] as [string, number]);
       return [...pages, ...sectors, ...facts].map(([path, priority]) => ({ url: absolute(localePath(l, path)), priority, changeFrequency: 'monthly' as const }));
     }),

@@ -7,7 +7,7 @@ import { DocumentList } from './document-list';
 type Props = {
   locale: Locale;
   /** The insurance page this sits on. Its own key facts are shown in blue. */
-  sector?: string;
+  sector?: readonly string[];
   /** Which key facts to list, in order. Leave out for all of them. */
   only?: readonly (string | null)[];
   /** The key facts page being read, left out of the list. */
@@ -31,10 +31,10 @@ export async function KeyFactsIndex({ locale, sector, only, current, documents =
           <h2 className="text-title lg:col-span-6">{d.heading}</h2>
           <p className="max-w-[46ch] text-lead text-slate lg:col-span-6">{d.text}</p>
         </div>
-        <ul className={`grid gap-1.5 ${few ? (list.length + pdfTiles.length > 1 ? 'md:grid-cols-2' : '') : `grid-cols-2 ${five ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}`}>
+        <ul className={`grid gap-1.5 ${few ? (list.length + pdfTiles.length > 1 ? 'md:grid-cols-2' : '') : `grid-cols-2 ${five ? 'lg:grid-cols-5' : list.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}`}>
           {list.map((f, i) => {
             const lead = !few && i === 0 && list.length % 2 === 1;
-            const strong = sector && !current ? f.sector === sector : !current && i === 0;
+            const strong = sector && !current ? sector.includes(f.sector ?? '') : !current && i === 0;
             return (
               <li key={f.slug} className={lead ? `col-span-2 ${five ? 'lg:col-span-1' : ''}` : ''}>
                 <Link href={localePath(locale, `/key-facts/${f.slug}`)} className={`group flex h-full min-h-36 flex-col justify-between gap-6 p-5 transition-colors duration-300 lg:min-h-44 lg:p-7 ${strong ? 'on-dark bg-blue text-white hover:bg-blue-deep' : 'bg-white hover:bg-midnight hover:text-white'}`}>

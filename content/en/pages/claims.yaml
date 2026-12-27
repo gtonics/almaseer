@@ -23,7 +23,8 @@ sections:
 - id: cover
   heading: Make sure the cover is right before a loss
   body: Insurance transfers a risk, such as fire, from your company to an insurer, subject to the policy’s
-    terms, conditions and exceptions. If the cover does not match the risk, a claim can be withheld or reduced.
+    terms, conditions and exceptions. If the cover does not match the risk, a claim can be withheld or
+    reduced.
   items:
   - title: Non-disclosure
     text: You did not tell the insurer something important about the risk.
@@ -36,11 +37,11 @@ sections:
   body: Tell Almaseer Insurance as soon as you can after a loss. You do not need every detail to start.
   items:
   - title: Large or complex losses
-    text: Almaseer Insurance and its reinsurers nominate independent loss adjusters. They work with you to
-      calculate the loss in line with the policy terms and conditions.
+    text: Almaseer Insurance and its reinsurers nominate independent loss adjusters. They work with you
+      to calculate the loss in line with the policy terms and conditions.
   - title: Get the cover right first
-    text: If the cover does not match the risk, or something important was not disclosed, a claim can be
-      withheld or reduced.
+    text: If the cover does not match the risk, or something important was not disclosed, a claim can
+      be withheld or reduced.
 - id: complex
   heading: Large and complex losses
   body: 'Almaseer Insurance’s senior team and advisers have handled complex losses from both the direct
@@ -74,4 +75,8 @@ sections:
 
     Use this form for a loss under an Almaseer Insurance policy. Do not wait until you have every detail.
     You can send the rest later.'
+  items: []
+- id: cta
+  heading: Something has happened?
+  body: Report it now, even if you do not have every detail. For anything urgent, call the team in Baghdad.
   items: []

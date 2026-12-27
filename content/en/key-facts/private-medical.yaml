@@ -1,7 +1,6 @@
 name: Private Medical Insurance
 order: 11
 sector: private-medical
-branch: ''
 intro: Group healthcare for companies, state-owned entities, NGOs, ministries and government bodies. Almaseer
   Insurance cannot cover private individuals.
 sections:

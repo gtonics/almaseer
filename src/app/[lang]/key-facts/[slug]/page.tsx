@@ -35,10 +35,9 @@ export default async function KeyFactsPage({ params }: Props) {
   if (!f || !s) notFound();
   const d = t(lang);
   const cover = localePath(lang, `/insurance-solutions/${s.slug}`);
-  const branch = s.branches.find((b) => b.id === f.branch);
   return (
     <>
-      <PageHeader locale={lang} heading={`${f.name} ${d.keyFacts.suffix}`} intro={f.intro} image={branch?.image || s.image} position={branch ? undefined : s.imagePosition}
+      <PageHeader locale={lang} heading={`${f.name} ${d.keyFacts.suffix}`} intro={f.intro} image={s.image} position={s.imagePosition}
         crumbs={[{ name: d.nav.keyFacts, path: '/key-facts' }, { name: f.name, path: `/key-facts/${slug}` }]}>
         <ButtonLink href={`${cover}#inquiry`} tone="accent">{d.cta.discuss}</ButtonLink>
       </PageHeader>
@@ -51,7 +50,7 @@ export default async function KeyFactsPage({ params }: Props) {
               <ul className="mt-4">
                 {f.sections.map((x) => <li key={x.heading}><a href={`#${anchor(x.heading)}`} className="flex min-h-10 items-center text-slate transition-colors hover:text-blue">{x.heading}</a></li>)}
               </ul>
-              <p className="mt-8 border-t border-mist pt-6 text-slate">{d.keyFacts.see}<br /><TextLink href={branch ? `${cover}#${branch.id}` : cover} className="mt-2 inline-block text-lg text-blue">{branch?.name ?? s.name}</TextLink></p>
+              <p className="mt-8 border-t border-mist pt-6 text-slate">{d.keyFacts.see}<br /><TextLink href={cover} className="mt-2 inline-block text-lg text-blue">{s.name}</TextLink></p>
             </div>
           </nav>
           <div className="space-y-18 lg:col-span-8 lg:space-y-24">
@@ -83,7 +82,7 @@ export default async function KeyFactsPage({ params }: Props) {
         </div>
       </div>
 
-      <KeyFactsIndex locale={lang} sector={s.slug} current={slug} />
+      <KeyFactsIndex locale={lang} sector={[s.slug]} current={slug} />
     </>
   );
 }

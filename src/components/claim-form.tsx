@@ -47,7 +47,7 @@ function FormBody({ d, optional, choose, privacyLink, phone, email, legalHref, o
   const f = { state, d: { optional, errors: d.errors }, uid };
   const typeError = state.errors?.type;
   return (
-    <form
+    <form id="claim-form"
       ref={form}
       action={action}
       onSubmit={(e) => {
@@ -57,7 +57,7 @@ function FormBody({ d, optional, choose, privacyLink, phone, email, legalHref, o
         startTransition(() => action(data));
       }}
       noValidate
-      className="bg-white p-6 sm:p-10"
+      className="scroll-mt-24 bg-white p-6 sm:p-10"
     >
       <div ref={notice} tabIndex={-1} role="alert" className="outline-none">
         {state.status === 'invalid' && <p className="mb-7 border-s-[3px] border-alert ps-4 font-medium">{d.invalid}</p>}

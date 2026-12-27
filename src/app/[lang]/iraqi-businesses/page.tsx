@@ -13,6 +13,7 @@ import { filmFor } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 
 /** Sectors where local companies most often need cover, in order. Energy always comes first. */
+const baghdad = '/images/pages/contact/image.jpg';
 const featured = ['energy', 'construction', 'liability', 'transportation', 'commercial-property', 'private-medical'];
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/iraqi-businesses'>): Promise<Metadata> {
@@ -29,7 +30,6 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
   const to = (path: string) => localePath(lang, path);
   const [contract, environment, risks, help, cta] = ['contract', 'environment', 'risks', 'help', 'cta'].map(p.section);
   const chosen = featured.map((slug) => sectors.find((s) => s.slug === slug)).filter((s) => s !== undefined);
-  const image = (slug: string) => sectors.find((s) => s.slug === slug)?.image;
 
   return (
     <>
@@ -53,7 +53,7 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
           sectors={chosen.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, image: s.image, position: s.imagePosition, film: filmFor(s.image) }))} />
       )}
 
-      <OilGasFeature locale={lang} />
+      <OilGasFeature locale={lang} section={p.section('oil-gas')} />
 
       {environment && (
         <section id="environment" className="band bg-offwhite">
@@ -74,7 +74,7 @@ export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/ira
             <Prose text={help.body} className="mt-7 max-w-[50ch] text-lead text-slate" />
             <TextLink href={to('/claims')} className="mt-9 self-start text-lg text-blue">{d.cta.claims}</TextLink>
           </div>
-          <Photo src={image('energy') ?? ''} film={filmFor(image('energy'))} sizes="(min-width: 1024px) 95vw, 120vw" className="aspect-4/3 lg:aspect-auto lg:min-h-[46rem]" />
+          <Photo src={baghdad} film={filmFor(baghdad)} sizes="(min-width: 1024px) 95vw, 120vw" className="aspect-4/3 lg:aspect-auto lg:min-h-[46rem]" />
         </section>
       )}
 
