@@ -23,7 +23,6 @@ export async function homeMetadata(lang: Locale): Promise<Metadata> {
 /** Pictures for the list of sectors that differ from the sector's own page. The opening already shows the Energy page's film. */
 const indexPictures: Record<string, { image: string; position: string }> = {
   energy: { image: '/images/scenes/refinery-day.jpg', position: '62% 50%' },
-  'private-medical': { image: '/images/scenes/hospital-room.jpg', position: '82% 50%' },
 };
 
 /**

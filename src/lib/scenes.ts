@@ -15,7 +15,6 @@ const stills: Record<string, FilmName> = {
   'f8405230f98e66c3d76fdb141642388a46925477': 'yard',
   'a4ab8f938607aab12cedf5d5822fb40b7806b371': 'welder',
   '566528419c6062cad6ecec08353da7bdc6d130d7': 'towers',
-  '04f4bcebdf4b9055af606374f914bded6e705b56': 'hospital',
   '5ba6274fce51934b2163d7ec3731b8758c2846f3': 'engineers',
   'b2ed2fa7632987633d3c101063f8c36530636966': 'centralbank',
   '09e3dd3ad55463541dff6e7eeea6630436ab5ddb': 'flare',

@@ -10,13 +10,12 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 | Refinery at dusk | Iraqi Businesses | [Pexels 10386901](https://www.pexels.com/video/10386901/) | Not stated |
 | Gas flare (photograph, 2736 by 3648, shown at half width) | Oil & Gas highlight | [Pexels 13247379](https://www.pexels.com/photo/13247379/) | Arumel, Kirkuk Governorate, Iraq, according to the page |
 | Refinery at sunset | Homepage list, Energy | [Pexels 10407687](https://www.pexels.com/video/10407687/) | Not stated |
-| Hospital room (photograph, 3597 by 3448) | Homepage list, Private Medical | [Pexels 4966406](https://www.pexels.com/photo/4966406/) | Not stated |
+| Hospital room (photograph, 3597 by 3448) | Private Medical | [Pexels 4966406](https://www.pexels.com/photo/4966406/) | Not stated |
 | Pumpjack | Energy | [Pexels 41217556](https://www.pexels.com/video/41217556/) | Not stated. The author films in Patagonia, Argentina |
 | Cranes | Homepage project, Liability | [Pexels 32636373](https://www.pexels.com/video/32636373/) | Not stated |
 | Yard | Transportation | [Pexels 6595369](https://www.pexels.com/video/6595369/) | Not stated |
 | Welder | Liability | [Pexels 32243438](https://www.pexels.com/video/32243438/) | Not stated |
 | Towers | Commercial Property, Key Facts | [Pexels 13764227](https://www.pexels.com/video/13764227/) | A city in the United States, according to the tags |
-| Hospital | Private Medical | [Pexels 8381605](https://www.pexels.com/video/8381605/) | Not stated |
 | Engineers | Services | [Pexels 8964792](https://www.pexels.com/video/8964792/) | Not stated |
 | Central Bank of Iraq tower (photograph) | Construction | [Pexels 31780931](https://www.pexels.com/photo/31780931/) | Baghdad |
 | Baghdad at night (photograph) | Contact Us | [Pexels 5693617](https://www.pexels.com/photo/5693617/) | Baghdad |
