@@ -177,6 +177,7 @@ export function contentFor<L extends string>(locale: L) {
             options: [
               { label: 'Company policy', value: 'policy' },
               { label: 'Key facts', value: 'key-facts' },
+              { label: 'Form to fill in', value: 'form' },
             ],
             defaultValue: 'policy',
           }),
@@ -295,7 +296,16 @@ export function contentFor<L extends string>(locale: L) {
         label: 'People',
         path: `${base}/people`,
         format: { data: 'yaml' },
-        schema: { leadership: people('Leadership'), advisory: people('Advisory board') },
+        schema: {
+          leadership: people('Leadership'), advisory: people('Advisory board'),
+          teams: fields.array(
+            fields.object({
+              name: required('Team'),
+              people: fields.array(fields.object({ name: required('Name'), role: required('Role') }), { label: 'People', itemLabel: (p) => p.fields.name.value }),
+            }),
+            { label: 'Teams', itemLabel: (p) => p.fields.name.value },
+          ),
+        },
       }),
       generalFaqs: singleton({
         label: 'General FAQs',

@@ -109,8 +109,12 @@ faqs:
   answer: For trip-specific cover, contact Almaseer Insurance with your policy number, the date you bought
     it and the changes you need. We will confirm by email and send updated documents.
 - question: Are sports and activities covered?
-  answer: Many leisure activities can be covered, and others can be considered on request. Professional
-    sport is not included under package cover.
+  answer: Many leisure activities can be covered, from scuba diving to horse riding. They are listed on the
+    Travel key facts page, and others can be considered on request. Professional sport is not included
+    under package cover.
+- question: I have a pre-existing medical condition. Can I be covered?
+  answer: >-
+    Possibly. Tell Almaseer Insurance about it before you buy. If cover is agreed, some conditions can be accepted when they are controlled by prescribed medication and have needed no specialist treatment for 24 months in a row. They are listed on the Travel key facts page. Others need full underwriting information.
 inquiryFields:
 - id: coverType
   label: Cover needed

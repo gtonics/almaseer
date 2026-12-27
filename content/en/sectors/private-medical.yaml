@@ -73,6 +73,9 @@ support:
   text: These can include treatment in Turkey through the Acıbadem hospital group.
 - title: Larger groups
   text: Companies with more than 200 employees can discuss customised cover and limits.
+- title: Providers worldwide
+  text: >-
+    Through its reinsurers, Almaseer Insurance gives members access to more than 1,000,000 medical providers in 206 countries and territories.
 claims:
   items:
   - title: Help in three languages
@@ -109,6 +112,21 @@ faqs:
 - question: Can we cancel after buying?
   answer: You can return the policy with written instructions within 14 days of the issue date on the
     certificate. If no claim has been made, the premium is refunded in full.
+- question: Are organ transplants covered?
+  answer: >-
+    Yes. All plans cover kidney, heart, heart and lung, and liver transplants, up to the plan limits. Artificial heart implants, the cost of finding a donor or removing an organ from one, and related administration costs are not covered.
+- question: Can members be treated in their home country?
+  answer: >-
+    Yes, where the plan includes that territory. This applies to the country whose passport the member held on joining. Iraq-only plans also allow treatment at Acıbadem hospitals in Turkey, reimbursed at usual and customary rates.
+- question: Are prescriptions covered?
+  answer: >-
+    Out-patient prescriptions are covered on every plan except Basic, up to the plan limits. Dietary supplements, nutritional products and medicines sold over the counter are not reimbursed, even if a doctor prescribes them.
+- question: What dental treatment is covered?
+  answer: >-
+    Every plan except Basic covers emergency treatment for accidental damage to sound natural teeth, if it is given within 48 hours. Several plans also cover routine and restorative treatment, with waiting periods, limits and co-payments.
+- question: What are usual and customary charges?
+  answer: >-
+    They set how much a plan pays back for medically necessary treatment. Almaseer Insurance pays the lower of what the provider usually charges and what similar providers in the same area charge. For unusual treatment, insurers also look at its complexity and the skill it needs.
 inquiryFields:
 - id: employees
   label: Number of employees

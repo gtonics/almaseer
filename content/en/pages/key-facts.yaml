@@ -51,6 +51,8 @@ sections:
   - title: DIC and DIL
     text: 'Difference in conditions and difference in limits: cover that fills gaps between a local policy
       and a global programme.'
+  - title: Usual and customary charges
+    text: What similar providers in the same area normally charge. A medical plan pays the lower of this and the provider’s own usual charge.
 - id: cta
   heading: Need something that is not here?
   body: Brokers, compliance teams and clients can ask Almaseer Insurance for current certificates and

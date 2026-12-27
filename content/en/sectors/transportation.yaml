@@ -52,6 +52,12 @@ considerations:
 - title: Captives
   text: Almaseer Insurance is used to working with captives and will discuss how yours could take part
     in the programme.
+- title: Private vehicles
+  text: >-
+    Almaseer Insurance may consider a private individual who owns two or more vehicles, if the underwriting criteria are met.
+- title: Marine and aviation risks
+  text: >-
+    These can be considered on request. They are not core lines, and depend heavily on the reinsurance available.
 audiences:
 - Companies running two or more vehicles
 - Haulage and logistics companies
@@ -103,7 +109,8 @@ faqs:
 - question: Can you issue insurance certificates?
   answer: Yes, for example where a letter of credit requires one.
 - question: Do I have to use your vehicle schedule?
-  answer: Almaseer Insurance prefers it, but you can send the same information in Word, Excel or PDF.
+  answer: Almaseer Insurance prefers it, and you can download it under Documents on this page. You can also send
+    the same information in your own Word, Excel or PDF file.
 inquiryFields:
 - id: coverType
   label: Cover needed
@@ -121,6 +128,7 @@ inquiryFields:
   type: text
   options: []
 documents:
+- fleet-vehicle-schedule
 - key-facts-fleet
 - key-facts-marine
 related:

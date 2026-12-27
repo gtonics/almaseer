@@ -44,7 +44,8 @@ considerations:
   text: Cover can be written for a single project or on an annual basis across several contracts.
 - title: Policy wording
   text: Almaseer Insurance normally uses Munich Re wordings, endorsed for the contract. Client-specific
-    forms and bespoke wordings are possible, subject to reinsurance support.
+    forms, such as the Basra Oil Company form, and bespoke wordings are possible, subject to reinsurance
+    support. Plant can also be written on the Oil Industry Plant and Machinery Floater form.
 - title: Plant used on several sites
   text: A standalone plant policy may suit equipment that moves between contracts, or projects where the
     principal insures the works.
@@ -106,8 +107,8 @@ faqs:
   answer: Usually, provided they have an insurable interest. Contracts often name several additional insureds,
     and Almaseer Insurance may occasionally ask for proof of interest.
 - question: Do I have to use your plant schedule form?
-  answer: Almaseer Insurance prefers it, but you can send the same information in Word, Excel or PDF as
-    long as it is complete and legible.
+  answer: Almaseer Insurance prefers it, and you can download it under Documents on this page. You can also
+    send the same information in your own Word, Excel or PDF file, as long as it is complete and legible.
 - question: I need an urgent indication for a tender. Can you help?
   answer: 'Sometimes. With the project specification and the relevant financial information Almaseer Insurance
     may be able to give you a very rough indication of cost. An indication is not a quotation and is not
@@ -126,6 +127,9 @@ faqs:
 
 
     Larger or more complex risks usually need at least 14 days, and longer where possible.'
+- question: Who are your reinsurers?
+  answer: >-
+    It depends on the class of business and the sector. Almaseer Insurance uses recognised reinsurance markets, normally rated S&P A- or equivalent, or higher. For smaller projects in Iraq, and for the share it keeps on larger ones, it uses its own facility.
 inquiryFields:
 - id: coverType
   label: Cover needed
@@ -144,6 +148,7 @@ inquiryFields:
   type: text
   options: []
 documents:
+- plant-schedule
 - key-facts-car-ear
 - key-facts-cpm
 related:

@@ -33,3 +33,42 @@ advisory:
       Trained as a reinsurance treaty broker covering the Middle East, including Iraq, and went on
       to specialise in construction. He later managed IT projects in broking, underwriting and risk
       management.
+teams:
+  - name: Underwriting
+    people:
+      - name: Mohamed Naseer
+        role: Underwriter
+      - name: Mohamed Aloush
+        role: Underwriter
+      - name: Mustafa Mohamed
+        role: Underwriting Assistant
+      - name: Samer Basim
+        role: Travel Underwriter
+  - name: Claims
+    people:
+      - name: Mohamed Ali
+        role: Claims Manager
+      - name: Yazan Salahalden
+        role: Claims Management
+      - name: Saif Rokan
+        role: Vehicle Claims Management
+  - name: Accounts
+    people:
+      - name: Azhar Altala
+        role: Account Manager
+      - name: Maha Aldawdi
+        role: Account Assistant
+  - name: Customer service
+    people:
+      - name: Mustafa Basim
+        role: Customer Service Manager
+      - name: Sama Hatif
+        role: Receptionist
+      - name: Rafid Raad
+        role: Support Staff
+  - name: IT
+    people:
+      - name: Ahmad Hani
+        role: Head of IT
+      - name: Ali Alssaied
+        role: IT Engineer

@@ -26,8 +26,8 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
   const lang = (await params).lang as Locale;
   const [p, people] = await Promise.all([getPage(lang, 'about'), getPeople(lang)]);
   const d = t(lang);
-  const [overview, history, purpose, message, team, advisory, regulation, markets, cta] =
-    ['overview', 'history', 'purpose', 'message', 'people', 'advisory', 'regulation', 'markets', 'cta'].map(p.section);
+  const [overview, history, purpose, message, team, structure, advisory, regulation, markets, cta] =
+    ['overview', 'history', 'purpose', 'message', 'people', 'structure', 'advisory', 'regulation', 'markets', 'cta'].map(p.section);
 
   return (
     <>
@@ -90,6 +90,24 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
                 </li>
               ))}
             </ul>
+            {structure && people.teams.length > 0 && (
+              <div id="structure" className="mt-20 scroll-mt-28 border-t border-mist pt-14 lg:mt-28 lg:pt-20">
+                <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-12">
+                  <h2 className="text-section lg:col-span-6">{structure.heading}</h2>
+                  <p className="max-w-[52ch] text-slate lg:col-span-6">{structure.body}</p>
+                </div>
+                <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
+                  {people.teams.map((x) => (
+                    <div key={x.name}>
+                      <h3 className="text-xl">{x.name}</h3>
+                      <ul className="mt-5 space-y-4">
+                        {x.people.map((y) => <li key={y.name}><span className="block font-semibold leading-snug">{y.name}</span><span className="block text-slate">{y.role}</span></li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}

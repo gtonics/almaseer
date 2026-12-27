@@ -69,9 +69,9 @@ export default async function KeyFactsPage({ params }: Props) {
                   </dl>
                 )}
                 {x.points.length > 0 && (
-                  <ul className="mt-8 space-y-3">
+                  <ul className={`mt-8 grid gap-x-10 gap-y-3 ${x.points.length > 12 ? 'sm:grid-cols-2' : ''}`}>
                     {x.points.map((p) => (
-                      <li key={p} className="flex max-w-[62ch] gap-4"><svg aria-hidden="true" viewBox="0 0 16 12" className="mt-2 h-3 w-4 shrink-0 text-leaf"><path d="m1 6 5 5L15 1" fill="none" stroke="currentColor" strokeWidth="2.25" /></svg>{p}</li>
+                      <li key={p} className="flex max-w-[62ch] gap-4"><svg aria-hidden="true" viewBox="0 0 16 12" className={`mt-2 h-3 w-4 shrink-0 ${/exclusion|pre-existing|not covered/i.test(x.heading) ? 'text-slate' : 'text-leaf'}`}><path d={/exclusion|pre-existing|not covered/i.test(x.heading) ? 'M2 6h12' : 'm1 6 5 5L15 1'} fill="none" stroke="currentColor" strokeWidth="2.25" /></svg>{p}</li>
                     ))}
                   </ul>
                 )}

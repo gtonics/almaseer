@@ -14,6 +14,8 @@ export const inquirySchema = z.object({
   details: z.string().trim().min(10, 'details').max(5000, 'tooLong'),
 });
 
+export const newsletterSchema = z.object({ email: z.string().trim().max(200, 'tooLong').pipe(z.email('email')) });
+
 export const claimTypes = ['motor', 'medical', 'accident', 'property', 'liability', 'construction', 'cargo', 'energy', 'other'] as const;
 
 /** A day's grace allows for people reporting from time zones ahead of the server. */

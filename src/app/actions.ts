@@ -5,7 +5,7 @@ import { getCompany, getSector } from '@/lib/content';
 import type { ZodError } from 'zod';
 import { t } from '@/i18n';
 import type { FormState } from '@/lib/form-state';
-import { claimSchema, inquirySchema } from '@/lib/inquiry';
+import { claimSchema, inquirySchema, newsletterSchema } from '@/lib/inquiry';
 import { allowRequest } from '@/lib/rate-limit';
 import { defaultLocale } from '@/i18n/config';
 
@@ -73,8 +73,8 @@ function errorCodes(error: ZodError): Record<string, string> {
   return errors;
 }
 
-/** Rate limit, spam check and delivery, shared by both forms. Each form has its own allowance. */
-async function send(kind: 'inquiry' | 'claim', values: Record<string, string>, message: () => Promise<Message>): Promise<FormState> {
+/** Rate limit, spam check and delivery, shared by all forms. Each form has its own allowance. */
+async function send(kind: 'inquiry' | 'claim' | 'newsletter', values: Record<string, string>, message: () => Promise<Message>): Promise<FormState> {
   const ip = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
   if (!allowRequest(`${kind}:${ip}`)) return { status: 'limited', values };
   const { subject, text, ...rest } = await message();
@@ -110,6 +110,20 @@ export async function submitInquiry(_: FormState, form: FormData): Promise<FormS
       data: { kind: 'inquiry', ...d, sector: sector?.name ?? null, extra: Object.fromEntries(extra), receivedAt: new Date().toISOString() },
     };
   });
+}
+
+export async function submitNewsletter(_: FormState, form: FormData): Promise<FormState> {
+  const values = readValues(form);
+  const parsed = newsletterSchema.safeParse({ email: '', ...values });
+  if (!parsed.success) return { status: 'invalid', errors: errorCodes(parsed.error), values };
+  if (looksAutomated(values)) return { status: 'failed', values };
+  const { email } = parsed.data;
+  return send('newsletter', values, async () => ({
+    subject: 'Newsletter sign-up',
+    text: `Please add this address to the Almaseer Insurance newsletter: ${email}\n`,
+    replyTo: email,
+    data: { kind: 'newsletter', email, receivedAt: new Date().toISOString() },
+  }));
 }
 
 /** Short reference for the visitor to quote. It identifies the report, not a claim. Avoids letters that look like digits. */

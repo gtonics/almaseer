@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { NewsletterForm } from './newsletter-form';
 import { MotionToggle } from './live/motion-toggle';
 import { getCompany, getSectors } from '@/lib/content';
 import { localePath, type Locale } from '@/i18n/config';
@@ -45,6 +46,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <li><a href={`mailto:${c.email}`} className={link}>{c.email}</a></li>
           </ul>
           <p className="mt-4 text-steel">{c.hoursDays}<br />{c.hoursTime}</p>
+          <NewsletterForm d={d.newsletter} error={d.form.errors.email} to={c.email} />
         </div>
       </div>
       <div className="border-t border-steel/20">

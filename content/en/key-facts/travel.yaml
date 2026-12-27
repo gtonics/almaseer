@@ -54,6 +54,91 @@ sections:
   - High-risk sports
   - Pre-existing conditions
   rows: []
+- heading: What counts as pre-existing
+  text: The policy wording gives the full definition. In summary, a condition is pre-existing if any of these
+    apply.
+  points:
+  - It began before the policy started, unless you have gone 12 months in a row without having or needing treatment
+  - It is a respiratory or heart condition, Crohn’s disease, epilepsy, or cancer you have been treated for
+  - You take prescribed medication for it
+  - You have been given a terminal prognosis
+  - You know about it but have not had a diagnosis
+  - You are waiting for, or know you need, surgery, treatment or investigation
+  rows: []
+- heading: Conditions that can be accepted
+  text: Only where Almaseer Insurance has agreed to provide cover. The condition must be on this list and meet
+    any limit shown. It must also have stayed controlled on medication prescribed by a medical practitioner,
+    with no specialist treatment for 24 months in a row. Other conditions need full underwriting information.
+  points:
+  - Acne
+  - ADHD
+  - Carpal tunnel syndrome
+  - Cataracts
+  - Corneal graft
+  - Deafness
+  - Fungal nail infection
+  - Glaucoma
+  - Hay fever
+  - High cholesterol, the inherited form
+  - Hormone replacement therapy
+  - Impetigo
+  - Ménière’s disease
+  - Repetitive strain injury and tendinitis
+  - Tinnitus
+  - Tonsillitis
+  - Underactive or overactive thyroid
+  rows:
+  - title: Asthma
+    text: Diagnosed before age 50, no more than two types of medication or inhaler, and no hospital admission in the last year.
+  - title: Diabetes
+    text: No complications, such as impaired kidney function, heart disease, peripheral vascular disease, leg or foot ulcers, retinal, nerve or liver damage, or amputation of a foot or leg.
+  - title: High blood pressure
+    text: No heart disease, kidney damage, stroke or mini-stroke.
+  - title: Migraine
+    text: A confirmed diagnosis, with no investigations under way.
+  - title: Disabilities
+    text: Those affecting mobility, vision or mental health, if a suitable carer travels with the insured person for when help is needed.
+- heading: Activities that can be covered
+  text: Others can be considered if you send more information. Follow the organiser’s guidelines, and check that
+    your own policy includes the activity before you take part.
+  points:
+  - Archaeological digging
+  - Banana boating
+  - Bungee jumping
+  - Camel riding
+  - Clay pigeon shooting
+  - Elephant riding and trekking
+  - Falconry
+  - Flying as a fare-paying passenger in a fully licensed passenger aircraft
+  - Glass-bottom boats and bubbles
+  - Hockey
+  - Hovercraft driving or riding
+  - Karting, within the organiser’s guidelines
+  - Kite surfing
+  - Paintballing and war games
+  - Paragliding and parascending
+  - Pony trekking
+  - Sand boarding, and sand dune surfing or skiing
+  - Target and rifle range shooting, within the organiser’s guidelines
+  - Water skiing and water ski jumping
+  - White water rafting
+  - Windsurfing and sailboarding
+  - Zorbing
+  rows:
+  - title: Driving
+    text: Any motor vehicle you are licensed to drive in your country of domicile. Not rallies or competitions.
+  - title: Horse riding
+    text: Not competitions, racing, jumping or hunting.
+  - title: Hot air ballooning
+    text: Organised pleasure rides only.
+  - title: Safari trekking
+    text: Organised tours only.
+  - title: Sailing and yachting
+    text: Includes amateur racing competitions.
+  - title: Scuba diving
+    text: To a depth of 18 metres. No solo diving.
+  - title: Covered without racing
+    text: Jet boating, jet skiing, power boating, sand yachting, speed sailing and tall ship crewing. Power boating must also be non-competitive.
 - heading: Main exclusions
   text: Your quotation includes the full list.
   points:

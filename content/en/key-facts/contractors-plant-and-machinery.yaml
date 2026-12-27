@@ -6,8 +6,18 @@ intro: Standalone cover for plant used on several sites, where a contract asks f
 sections:
 - heading: Material damage
   text: Based on the Munich Re form. It covers owned plant and machinery, including spares, on a commercial
-    all-risks basis.
+    all-risks basis. The Oil Industry Plant and Machinery Floater form can be used on request.
   points: []
+  rows: []
+- heading: Typical plant and trades
+  text: ''
+  points:
+  - Construction and civil engineering plant
+  - Cranes and lifting equipment
+  - Mobile drilling rigs
+  - Port loading equipment
+  - Agricultural equipment
+  - Portable laboratories
   rows: []
 - heading: Extensions
   text: Added by endorsement. All depend on underwriting information and are not guaranteed.

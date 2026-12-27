@@ -46,12 +46,14 @@ sections:
 - id: message
   heading: From our Chairman
   image: /images/pages/about/chairman-portrait.jpg
-  body: 'Our roots lie in energy, construction and liability. As Iraq has grown, so has demand for a wider
-    range of cover against losses the country cannot afford to pay for itself.
+  body: |-
+    We are the face of the new Iraq, and we are proud to insure many widely recognised names operating in the country.
 
+    Our roots lie in energy, construction and liability. As Iraq has grown, so has demand for a wider range of cover against losses the country cannot afford to pay for itself. Some of these insurances are new to Iraq, but we know where the knowledge resides to design them for our needs here.
 
-    Some of these insurances are new to Iraq, but we know where the knowledge resides to design them for
-    our needs here.'
+    We have built close relationships in the reinsurance centres that support Iraq, including London, Dubai and Singapore, and they give us access to the latest reinsurance products. We created our Advisory Board to make sure we meet international standards of cover and best practice. Our Chief Underwriting Officer has designed and placed insurance for some of the largest buyers in the world.
+
+    We have also invested in technology that runs from underwriting and policy production to accounts. Our plans include consultancy and risk management products, and training and lecture programmes. We want to grow, and we will gladly discuss how we can help you.
   items:
   - title: Arak Fadhil Hameed Al-Bayati
     text: Chairman and Co-Founder
@@ -59,6 +61,11 @@ sections:
   heading: Leadership
   body: Behind the leadership team are in-house specialists in underwriting, claims, motor engineering,
     medical claims, accounts and IT.
+  items: []
+- id: structure
+  heading: Company structure
+  body: The General Manager leads accounts, customer service and IT. The Chief Underwriting Officer leads
+    underwriting and claims. Both report to the Executive Vice President.
   items: []
 - id: advisory
   heading: International Advisory Board

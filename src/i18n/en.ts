@@ -243,6 +243,10 @@ export const en = {
     whatsapp: 'Message us on WhatsApp',
     follow: 'Follow us',
   },
+  newsletter: {
+    heading: 'Newsletter', label: 'Email address', submit: 'Subscribe', sending: 'Sending…', success: 'Thank you. The team has your address.',
+    email: 'You are not signed up yet. One more step:', open: 'send this email to confirm', failed: 'That did not work. Wait a moment and try again.',
+  },
   footer: { company: 'Company', solutions: 'Insurance sectors', contact: 'Contact', regulated: 'Regulated by the', licence: 'Licence' },
   documents: { policy: 'Company policies', 'key-facts': 'Key facts documents', pdf: 'PDF', dated: 'Dated' },
   notFound: {

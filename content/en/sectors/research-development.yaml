@@ -14,8 +14,9 @@ covers:
   text: 'In research: crop loss, failure to germinate and weather-related exposures, livestock, and food
     processing.'
 - title: Banking
-  text: 'In research: principal-owned contract works cover, block buildings insurance for lenders, and
-    marine open cover for shipments under letters of credit.'
+  text: 'In research: principal-owned contract works cover, so a bank controls the insurance on projects it
+    finances; block insurance, which protects the lender if a financed home is damaged and not repaired;
+    and marine open cover for shipments under letters of credit.'
 - title: Motor trade
   text: 'Some cover is already offered to main dealers. In research: premises, stock, customers’ vehicles,
     servicing indemnity, liability and loss of profit.'
@@ -53,6 +54,9 @@ support:
 - title: Industry-wide solutions
   text: If an industry can buy a solution together, it can become affordable for everyone in it. Almaseer
     Insurance looks for those opportunities as well as individual policies.
+- title: Why this matters to banks
+  text: >-
+    Government housing plans are increasing mortgage lending. Insurance can move some of that risk off a bank’s balance sheet, which may help its credit rating.
 claims:
   items: []
   adjusters: true

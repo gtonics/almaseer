@@ -53,11 +53,14 @@ sections:
   body: ''
   items:
   - title: One system for every record
-    text: Almaseer Insurance spent 18 months building its own software. It keeps policy documents, accounts,
-      claims and compliance records together and up to date.
+    text: Almaseer Insurance worked with Microsoft experts for 18 months to build its own software. It keeps
+      policy documents, accounts, claims and compliance records together and up to date.
   - title: Staff who keep learning
     text: Almaseer Insurance’s people take continuing online courses from a training provider in the United
       Kingdom.
+  - title: Clients who know insurance
+    text: Many large international companies, brokers and insurers, including Lloyd’s of London, do business
+      with Almaseer Insurance.
   - title: Honest limits
     text: Almaseer Insurance is an insurer, not a broker. We can explain our own products and whether
       they suit your risk, but we cannot give independent advice.
