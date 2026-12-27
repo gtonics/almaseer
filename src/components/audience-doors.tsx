@@ -1,23 +1,20 @@
-import Link from 'next/link';
 import type { FilmName } from './live/films';
-import { Picture } from './picture';
+import { ButtonLink, Photo } from './ui';
 
 type Door = { name: string; text: string; points: readonly string[]; action: string; href: string; image: string; film?: FilmName };
 
-/** Two ways into the site, side by side. The one being pointed at takes more of the screen. */
+/** Two ways into the site, side by side: a clear picture with its text underneath. The whole block leads to the page. */
 export function AudienceDoors({ doors }: { doors: readonly Door[] }) {
   return (
-    <div className="flex flex-col gap-1.5 p-1.5 lg:h-[min(52rem,92svh)] lg:flex-row">
+    <div className="grid gap-x-8 gap-y-18 md:grid-cols-2 lg:gap-x-10">
       {doors.map((d) => (
-        <Link key={d.href} href={d.href}
-          className="on-dark group relative isolate flex min-h-[40rem] min-w-0 flex-col justify-end overflow-hidden bg-midnight p-5 text-white transition-[flex-grow] duration-700 ease-out focus-visible:-outline-offset-6 sm:p-9 lg:min-h-0 lg:flex-1 lg:p-12 lg:hover:grow-[1.32] lg:focus-visible:grow-[1.32]">
-          <span className="absolute inset-0 -z-20"><Picture src={d.image} film={d.film} sizes="(min-width: 1024px) max(62vw, 98rem), 178vw" quality={80} /></span>
-          <span className="absolute inset-0 -z-10 bg-linear-to-t from-midnight/95 from-4% via-midnight/76 via-60% to-transparent lg:via-midnight/66 lg:via-50% lg:to-85% lg:rtl:via-midnight/76 lg:rtl:via-66% lg:rtl:to-100%" />
-          <span className="block max-w-[9ch] text-[clamp(2.75rem,1.4rem+4.4vw,6rem)] font-[560] leading-[0.96] tracking-[-0.035em] [font-stretch:112%]">{d.name}</span>
-          <span className="mt-6 block max-w-[36ch] text-lead">{d.text}</span>
-          <span className="mt-6 block max-w-[36ch] space-y-1.5 font-semibold">{d.points.map((x) => <span key={x} className="block">{x}</span>)}</span>
-          <span className="mt-9 inline-flex min-h-12 items-center self-start bg-lime px-6 font-semibold text-midnight transition-colors duration-300 group-hover:bg-white">{d.action}</span>
-        </Link>
+        <article key={d.href} className="group relative flex flex-col items-start">
+          <Photo src={d.image} film={d.film} sizes="(min-width: 768px) max(50vw, 48rem), 100vw" className="aspect-3/2 w-full" />
+          <h3 className="mt-8 text-[clamp(1.875rem,1.3rem+1.9vw,3rem)] font-[560] leading-[1.06] tracking-[-0.025em] [font-stretch:112%]">{d.name}</h3>
+          <p className="mt-4 max-w-[44ch] text-lead text-slate">{d.text}</p>
+          <ul className="mb-9 mt-6 space-y-1.5 font-semibold">{d.points.map((x) => <li key={x}>{x}</li>)}</ul>
+          <ButtonLink href={d.href} className="mt-auto after:absolute after:inset-0 group-hover:bg-blue-deep">{d.action}</ButtonLink>
+        </article>
       ))}
     </div>
   );

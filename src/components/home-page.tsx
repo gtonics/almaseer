@@ -45,11 +45,11 @@ export async function HomePage({ lang }: { lang: Locale }) {
       </Hero>
 
       <section id="who" className="bg-white">
-        <div className="wrap grid items-end gap-x-14 gap-y-5 pb-12 pt-18 lg:grid-cols-12 lg:pb-16 lg:pt-28">
-          <h2 className="max-w-[15ch] text-title lg:col-span-7">{story.doorsHeading}</h2>
-          <p className="max-w-[40ch] text-lead text-slate lg:col-span-5">{story.doorsBody}</p>
+        <div className="wrap py-18 lg:py-28">
+          <h2 className="max-w-[17ch] text-title">{story.doorsHeading}</h2>
+          <p className="mb-12 mt-5 max-w-[60ch] text-lead text-slate lg:mb-16">{story.doorsBody}</p>
+          <AudienceDoors doors={story.doors.map((x) => ({ ...x, href: to(x.path), film: filmFor(x.image) }))} />
         </div>
-        <AudienceDoors doors={story.doors.map((x) => ({ ...x, href: to(x.path), film: filmFor(x.image) }))} />
       </section>
 
       <ProjectJourney heading={story.journeyHeading} body={story.journeyBody} d={d.home}
