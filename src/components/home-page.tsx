@@ -20,7 +20,11 @@ export async function homeMetadata(lang: Locale): Promise<Metadata> {
   return pageMetadata({ locale: lang, path: '/', title: p.seoTitle, description: p.seoDescription });
 }
 
-const flare = '/images/scenes/kirkuk-flare.jpg';
+/** Pictures for the list of sectors that differ from the sector's own page. The opening already shows the Energy page's film. */
+const indexPictures: Record<string, { image: string; position: string }> = {
+  energy: { image: '/images/scenes/refinery-day.jpg', position: '62% 50%' },
+  'private-medical': { image: '/images/scenes/doctor.jpg', position: '46% 50%' },
+};
 
 /**
  * The page moves from who Almaseer Insurance insures, to what it covers with Oil & Gas first, to its place in the market and who
@@ -36,8 +40,6 @@ export async function HomePage({ lang }: { lang: Locale }) {
   const [solutions, expertise, cta] = ['solutions', 'expertise', 'cta'].map(p.section);
   const layers = international.section('layers');
   const first = sectors[0];
-  // The opening already shows the first sector's film, so the list of sectors shows another one for it.
-  const energy = { image: flare, position: '50% 30%', film: filmFor(flare) };
   const phone = <a href={`tel:${company.phonePrimary.replace(/\s/g, '')}`} className="link-line text-lg font-semibold"><bdi dir="ltr">{company.phonePrimary}</bdi></a>;
 
   return (
@@ -59,7 +61,10 @@ export async function HomePage({ lang }: { lang: Locale }) {
 
       {solutions && (
         <SectorIndex heading={solutions.heading}
-          sectors={sectors.map((s, i) => ({ href: sectorPath(s.slug), name: s.name, summary: s.summary, ...(i ? { image: s.image, position: s.imagePosition, film: filmFor(s.image) } : energy) }))} />
+          sectors={sectors.map((s) => {
+            const { image, position } = indexPictures[s.slug] ?? { image: s.image, position: s.imagePosition };
+            return { href: sectorPath(s.slug), name: s.name, summary: s.summary, image, position, film: filmFor(image) };
+          })} />
       )}
 
       {market.show && (

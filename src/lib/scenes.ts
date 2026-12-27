@@ -29,6 +29,8 @@ const stills: Record<string, FilmName> = {
   'a1533ba1f4238e2d68b0b32d14fa00784987e371': 'city',
   '53de958a4ce4b6e7f819edf61083c04b1b319346': 'samarra',
   '4d1ed15337d91e94c71c18c08969e35e89a72e97': 'pumpjack',
+  '21e175eed31f7f066c01d898bb182a82bfbca5eb': 'refineryDay',
+  '72ad6f6a376d226b97df06955467d954d4feee0a': 'doctor',
 };
 
 export const filmFor = cache((src?: string | null): FilmName | undefined => {
