@@ -5,16 +5,17 @@ import { startTransition, useActionState, useEffect, useId, useRef, useState } f
 import { submitClaim } from '@/app/actions';
 import type { Dictionary } from '@/i18n';
 import { initialFormState } from '@/lib/form-state';
+import { MailFallback } from './mail-fallback';
 import { DirectContact, Field, input, SpamGuard, Wrapper } from './form-parts';
 
-type Props = { d: Dictionary['claim']; optional: string; choose: string; privacyLink: string; phone: string; email: string; legalHref: string };
+type Props = { d: Dictionary['claim']; mail: Dictionary['form']['mail']; optional: string; choose: string; privacyLink: string; phone: string; email: string; legalHref: string };
 
 export function ClaimForm(props: Props) {
   const [round, setRound] = useState(0);
   return <FormBody key={round} {...props} onRestart={() => setRound((r) => r + 1)} />;
 }
 
-function FormBody({ d, optional, choose, privacyLink, phone, email, legalHref, onRestart }: Props & { onRestart: () => void }) {
+function FormBody({ d, mail, optional, choose, privacyLink, phone, email, legalHref, onRestart }: Props & { onRestart: () => void }) {
   const [state, action, pending] = useActionState(submitClaim, initialFormState);
   const [opened, setOpened] = useState({ started: '', today: '' });
   const form = useRef<HTMLFormElement>(null);
@@ -61,6 +62,7 @@ function FormBody({ d, optional, choose, privacyLink, phone, email, legalHref, o
     >
       <div ref={notice} tabIndex={-1} role="alert" className="outline-none">
         {state.status === 'invalid' && <p className="mb-7 border-s-[3px] border-alert ps-4 font-medium">{d.invalid}</p>}
+        {state.status === 'email' && state.mail && <MailFallback key={state.mail.text} d={mail} text={d.mailText} long={d.mailLong} mail={state.mail} email={email} phone={phone} />}
         {(state.status === 'failed' || state.status === 'limited') && (
           <p className="mb-7 border-s-[3px] border-alert ps-4">{state.status === 'failed' ? d.failed : d.limited} <DirectContact email={email} phone={phone} /></p>
         )}

@@ -7,6 +7,7 @@ import type { Dictionary } from '@/i18n';
 import type { SectorOption } from '@/lib/content';
 import { initialFormState } from '@/lib/form-state';
 import { trackInquiry } from './analytics';
+import { MailFallback } from './mail-fallback';
 import { DirectContact, Field, input, SpamGuard, Wrapper } from './form-parts';
 
 type Props = {
@@ -71,6 +72,7 @@ function FormBody({ d, readyLabel, sectors, fixedSector, phone, email, legalHref
     <form id="inquiry-form" ref={form} action={action} onSubmit={onSubmit} noValidate className="scroll-mt-36 bg-white p-6 sm:p-10">
       <div ref={notice} tabIndex={-1} role="alert" className="outline-none">
         {state.status === 'invalid' && <p className="mb-7 border-s-[3px] border-alert ps-4 font-medium">{d.invalid}</p>}
+        {state.status === 'email' && state.mail && <MailFallback key={state.mail.text} d={d.mail} mail={state.mail} email={email} phone={phone} />}
         {(state.status === 'failed' || state.status === 'limited') && (
           <p className="mb-7 border-s-[3px] border-alert ps-4">
             {state.status === 'failed' ? d.failed : d.limited}{' '}

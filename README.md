@@ -17,8 +17,8 @@ Needs Node 20.9 or later. To see inquiries arrive during development, set `INQUI
 1. Work through `docs/CONFIRM-BEFORE-LAUNCH.md` with Almaseer Insurance.
 2. Run `npm run migrate:documents` **while the old WordPress site is still online**. It copies the policy PDFs into
    `public/documents`. Until then, document links point to the old site and will break when the domain moves.
-3. Set the environment variables in `.env.example`. **The inquiry form needs an email service or a webhook.** Without
-   one, visitors see a message asking them to email or call. The form never shows a false confirmation.
+3. Set the environment variables in `.env.example`. **The forms need an email service or a webhook to send by themselves.** Without
+   one, or if it fails, the visitor gets the finished message to send from their own email.
 4. Run `npm run fetch:films` so that the 4K footage comes from this site. See "Footage" below.
 5. Turn on Cloudflare Turnstile. The built-in rate limit works per server, so it slows abuse but does not stop it.
 6. Set `CLAIMS_TO` so that loss reports reach the claims team, not the sales inbox.

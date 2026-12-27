@@ -47,7 +47,7 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
               <p className="mt-3 text-slate">{c.hoursDays}, {c.hoursTime}</p>
             </div>
             <div className="relative lg:col-span-7">
-              <ClaimForm d={d.claim} optional={d.form.optional} choose={d.form.choose} privacyLink={d.form.privacyLink} phone={c.phonePrimary} email={c.email} legalHref={localePath(lang, '/legal#inquiries')} />
+              <ClaimForm d={d.claim} mail={d.form.mail} optional={d.form.optional} choose={d.form.choose} privacyLink={d.form.privacyLink} phone={c.phonePrimary} email={c.email} legalHref={localePath(lang, '/legal#inquiries')} />
             </div>
           </div>
         </section>

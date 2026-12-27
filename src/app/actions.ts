@@ -77,14 +77,16 @@ function errorCodes(error: ZodError): Record<string, string> {
 async function send(kind: 'inquiry' | 'claim', values: Record<string, string>, message: () => Promise<Message>): Promise<FormState> {
   const ip = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
   if (!allowRequest(`${kind}:${ip}`)) return { status: 'limited', values };
+  const { subject, text, ...rest } = await message();
   try {
     if (!(await passesTurnstile(values['cf-turnstile-response'] ?? '', ip))) return { status: 'failed', values };
-    if (await deliver(await message())) return { status: 'success' };
+    if (await deliver({ subject, text, ...rest })) return { status: 'success' };
     console.error(`[${kind}] No delivery method is configured. See .env.example.`);
   } catch (error) {
     console.error(`[${kind}] Delivery failed:`, error instanceof Error ? error.message : error);
   }
-  return { status: 'failed', values };
+  // Nothing was sent, so the visitor gets the finished message to send from their own email.
+  return { status: 'email', mail: { subject, text }, values };
 }
 
 const list = (rows: (readonly [string, string])[]) => rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
