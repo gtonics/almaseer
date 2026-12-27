@@ -7,7 +7,6 @@ import { LiveField } from '@/components/live/live-field';
 import { MarketShare } from '@/components/market-share';
 import { OilGasFeature } from '@/components/oil-gas-feature';
 import { Picture } from '@/components/picture';
-import { ProjectJourney } from '@/components/project-journey';
 import { SectorIndex } from '@/components/sector-index';
 import { ButtonLink, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
@@ -21,9 +20,11 @@ export async function homeMetadata(lang: Locale): Promise<Metadata> {
   return pageMetadata({ locale: lang, path: '/', title: p.seoTitle, description: p.seoDescription });
 }
 
+const flare = '/images/scenes/kirkuk-flare.jpg';
+
 /**
- * The page moves from who Almaseer Insurance insures, to one project it covers, who stands behind the cover, and what to know
- * before buying.
+ * The page moves from who Almaseer Insurance insures, to what it covers with Oil & Gas first, to its place in the market and who
+ * stands behind the cover, and ends with help to start.
  */
 export async function HomePage({ lang }: { lang: Locale }) {
   const [p, story, international, claimsPage, sectors, market, company] = await Promise.all([
@@ -32,9 +33,11 @@ export async function HomePage({ lang }: { lang: Locale }) {
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
   const sectorPath = (slug: string) => to(`/insurance-solutions/${slug}`);
-  const [solutions, expertise, limits, cta] = ['solutions', 'expertise', 'limits', 'cta'].map(p.section);
+  const [solutions, expertise, cta] = ['solutions', 'expertise', 'cta'].map(p.section);
   const layers = international.section('layers');
   const first = sectors[0];
+  // The opening already shows the first sector's film, so the list of sectors shows another one for it.
+  const energy = { image: flare, position: '50% 30%', film: filmFor(flare) };
   const phone = <a href={`tel:${company.phonePrimary.replace(/\s/g, '')}`} className="link-line text-lg font-semibold"><bdi dir="ltr">{company.phonePrimary}</bdi></a>;
 
   return (
@@ -52,18 +55,15 @@ export async function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <ProjectJourney heading={story.journeyHeading} body={story.journeyBody} d={d.home}
-        stages={story.stages.map((s) => ({ ...s, href: sectorPath(s.sector), film: filmFor(s.image) }))} />
-
-      {market.show && (
-        <MarketShare share={market.share ?? 0} heading={market.heading} text={market.text} source={market.source} d={d.market} />
-      )}
-
       <OilGasFeature locale={lang} />
 
       {solutions && (
         <SectorIndex heading={solutions.heading}
-          sectors={sectors.map((s) => ({ href: sectorPath(s.slug), name: s.name, summary: s.summary, image: s.image, position: s.imagePosition, film: filmFor(s.image) }))} />
+          sectors={sectors.map((s, i) => ({ href: sectorPath(s.slug), name: s.name, summary: s.summary, ...(i ? { image: s.image, position: s.imagePosition, film: filmFor(s.image) } : energy) }))} />
+      )}
+
+      {market.show && (
+        <MarketShare share={market.share ?? 0} heading={market.heading} text={market.text} source={market.source} d={d.market} />
       )}
 
       {expertise && layers && (
@@ -74,21 +74,6 @@ export async function HomePage({ lang }: { lang: Locale }) {
             <p className="mb-14 mt-6 max-w-[50ch] text-lead text-steel lg:mb-18">{expertise.body}</p>
             <CoverLayers map={d.map} layers={layers.items} d={d.layers} />
             <TextLink href={to('/international-businesses')} className="mt-12 inline-block text-lg">{d.cta.international}</TextLink>
-          </div>
-        </section>
-      )}
-
-      {limits && (
-        <section className="band bg-offwhite">
-          <div className="wrap grid gap-x-14 gap-y-12 lg:grid-cols-12">
-            <h2 className="max-w-[12ch] text-section lg:col-span-4">{limits.heading}</h2>
-            <ul className="space-y-9 lg:col-span-8 lg:space-y-11">
-              {limits.items.map((i) => (
-                <li key={i.title} className="max-w-[32ch] text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)] font-[560] leading-[1.18] tracking-[-0.018em] text-slate [font-stretch:108%]">
-                  <span className="text-ink">{i.title}</span> {i.text}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       )}

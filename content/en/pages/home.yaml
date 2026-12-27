@@ -15,18 +15,6 @@ sections:
   body: Cover is built in layers. Your policy is issued in Baghdad, with international reinsurers behind
     it.
   items: []
-- id: limits
-  heading: What Almaseer Insurance tells you before you buy
-  body: ''
-  items:
-  - title: Cover starts when Almaseer Insurance confirms it in writing.
-    text: Not when you receive a quotation, and not when you ask for cover.
-  - title: Good cover takes time.
-    text: Larger or more complex risks usually need at least 14 days.
-  - title: War and strikes are not standard.
-    text: They can be added for goods in transit, but can also be withdrawn on notice.
-  - title: Almaseer Insurance is your insurer, not your broker.
-    text: It explains its own products, but cannot give independent advice.
 - id: cta
   heading: Bring us the contract
   body: Send the insurance clauses you have been asked to meet. Almaseer Insurance will tell you what

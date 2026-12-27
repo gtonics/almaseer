@@ -256,7 +256,7 @@ export function contentFor<L extends string>(locale: L) {
         },
       }),
       story: singleton({
-        label: 'Homepage story',
+        label: 'Homepage story and example project',
         path: `${base}/story`,
         format: { data: 'yaml' },
         schema: {

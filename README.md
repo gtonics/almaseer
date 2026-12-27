@@ -55,7 +55,7 @@ Headers and sector pictures play short silent films over a still. All of it is r
 
 ## Market share
 
-The two audience panels and the example project on the homepage are edited in the CMS under "Homepage story". The homepage infographic is edited in the CMS under "Market share". Update the figure, the text and the source together
+The two audience panels on the homepage and the example project on Insurance Solutions are edited in the CMS under "Homepage story and example project". The homepage infographic is edited in the CMS under "Market share". Update the figure, the text and the source together
 each time the Diwan publishes new figures, or clear "Show on the website" to hide it. The dots recount themselves.
 
 ## Where things are
