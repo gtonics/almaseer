@@ -11,6 +11,8 @@ import { localePath, type Locale } from '@/i18n/config';
 import { getPage, getPeople } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 
+/** Missing biographies are marked on the test site only. The public site leaves them out. */
+const draft = process.env.VERCEL_ENV !== 'production';
 /** Stands in for a photo until there is one. Letters after a name, such as ACII, are left out. */
 const initials = (name: string) => name.split(' ').filter((w) => w !== w.toUpperCase()).map((w) => w[0]).slice(0, 2).join('');
 
@@ -83,7 +85,7 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
                   <div>
                   <h3 className="text-2xl leading-tight sm:mt-6">{x.name}</h3>
                   <p className="mt-1.5 font-semibold text-blue">{x.role}</p>
-                  <p className="mt-3 max-w-[40ch] text-slate">{x.bio || d.about.bioSoon}</p>
+                  {(x.bio || draft) && <p className="mt-3 max-w-[40ch] text-slate">{x.bio || d.about.bioSoon}</p>}
                   </div>
                 </li>
               ))}
