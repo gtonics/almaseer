@@ -10,7 +10,7 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 | Refinery at dusk | Iraqi Businesses | [Pexels 10386901](https://www.pexels.com/video/10386901/) | Not stated |
 | Gas flare (photograph, 2736 by 3648, shown at half width) | Oil & Gas highlight | [Pexels 13247379](https://www.pexels.com/photo/13247379/) | Arumel, Kirkuk Governorate, Iraq, according to the page |
 | Refinery at sunset | Homepage list, Energy | [Pexels 10407687](https://www.pexels.com/video/10407687/) | Not stated |
-| Doctor | Homepage list, Private Medical | [Pexels 7579843](https://www.pexels.com/video/7579843/) | Not stated |
+| Hospital room (photograph, 3597 by 3448) | Homepage list, Private Medical | [Pexels 4966406](https://www.pexels.com/photo/4966406/) | Not stated |
 | Pumpjack | Energy | [Pexels 41217556](https://www.pexels.com/video/41217556/) | Not stated. The author films in Patagonia, Argentina |
 | Cranes | Homepage project, Liability | [Pexels 32636373](https://www.pexels.com/video/32636373/) | Not stated |
 | Yard | Transportation | [Pexels 6595369](https://www.pexels.com/video/6595369/) | Not stated |
