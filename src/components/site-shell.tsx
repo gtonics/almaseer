@@ -58,11 +58,13 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
             { href: to('/international-businesses'), label: d.nav.international },
             { href: to('/brokers-and-reinsurers'), label: d.nav.brokers },
           ]}
-          claims={{ href: to('/claims'), label: d.nav.claims }}
+          services={[
+            { href: to('/services'), label: d.nav.allServices },
+            { href: to('/corporate-governance'), label: d.nav.governance },
+            { href: to('/claims'), label: d.nav.claims },
+          ]}
           company={[
             { href: to('/about'), label: d.nav.about },
-            { href: to('/services'), label: d.nav.services },
-            { href: to('/corporate-governance'), label: d.nav.governance },
             { href: to('/key-facts'), label: d.nav.keyFacts },
             { href: to('/faqs'), label: d.nav.faqs },
           ]}

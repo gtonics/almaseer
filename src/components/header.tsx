@@ -10,23 +10,23 @@ import { usePath } from '@/lib/use-path';
 
 type NavSector = { href: string; name: string; summary: string; branches: readonly NavItem[] };
 type NavItem = { href: string; label: string };
-type Menu = 'solutions' | 'who' | 'company' | null;
+type Menu = 'solutions' | 'who' | 'services' | 'company' | null;
 
 type Props = {
   d: Pick<Dictionary, 'nav' | 'cta'>;
   home: string;
   contact: string;
   solutions: string;
-  /** The pages under Who We Insure and under About. */
+  /** The pages under Who We Insure, Services and About. */
   who: NavItem[];
-  claims: NavItem;
+  services: NavItem[];
   company: NavItem[];
   sectors: NavSector[];
   phone: string;
   locale: Locale;
 };
 
-export function Header({ d, home, contact, solutions, who, claims, company, sectors, phone, locale }: Props) {
+export function Header({ d, home, contact, solutions, who, services, company, sectors, phone, locale }: Props) {
   const pathname = usePath();
   const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
@@ -89,7 +89,7 @@ export function Header({ d, home, contact, solutions, who, claims, company, sect
       <svg aria-hidden="true" viewBox="0 0 12 8" className={`ms-2 w-2.5 transition-transform duration-300 ${menu === id ? 'rotate-180' : ''}`}><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.75" /></svg>
     </button>
   );
-  const group = (id: 'who' | 'company', label: string, items: NavItem[]) => (
+  const group = (id: 'who' | 'services' | 'company', label: string, items: NavItem[]) => (
     <li className="relative h-full" onPointerEnter={hover(id)} onPointerLeave={hover(null)}>
       {toggle(id, label, items.some((n) => isActive(n.href)))}
       <ul id={`menu-${id}`} hidden={menu !== id} className="absolute start-0 top-full min-w-72 border-t border-mist bg-white py-3 text-ink shadow-[0_24px_40px_-24px_rgb(7_26_51/0.35)]">
@@ -146,7 +146,7 @@ export function Header({ d, home, contact, solutions, who, claims, company, sect
               </div>
             </li>
             {group('who', d.nav.who, who)}
-            <li className="h-full"><Link href={claims.href} aria-current={isActive(claims.href) ? 'page' : undefined} className={item(isActive(claims.href))}>{claims.label}</Link></li>
+            {group('services', d.nav.services, services)}
             {group('company', d.nav.company, company)}
           </ul>
           <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center whitespace-nowrap px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
@@ -176,7 +176,7 @@ export function Header({ d, home, contact, solutions, who, claims, company, sect
                 </ul>
             </MobileGroup>
             <MobileGroup label={d.nav.who} open={who.some((n) => isActive(n.href))}><MobileList items={who} isActive={isActive} /></MobileGroup>
-            <li className="border-b border-mist"><Link href={claims.href} aria-current={isActive(claims.href) ? 'page' : undefined} className="flex min-h-14 items-center aria-[current=page]:text-blue">{claims.label}</Link></li>
+            <MobileGroup label={d.nav.services} open={services.some((n) => isActive(n.href))}><MobileList items={services} isActive={isActive} /></MobileGroup>
             <MobileGroup label={d.nav.company} open={company.some((n) => isActive(n.href))}><MobileList items={company} isActive={isActive} /></MobileGroup>
           </ul>
           <div className="mt-auto grid gap-3 pt-8">
