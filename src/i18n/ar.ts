@@ -9,7 +9,7 @@ export const ar: Translation = {
     skip: 'انتقل إلى المحتوى الرئيسي',
     nav: {
       label: 'القائمة الرئيسية', home: 'الرئيسية', about: 'عن المصير', solutions: 'حلول التأمين', iraqi: 'الشركات العراقية', international: 'الشركات الدولية',
-      keyFacts: 'حقائق أساسية', services: 'خدماتنا', allServices: 'جميع الخدمات', governance: 'حوكمة الشركة', contact: 'اتصل بنا', who: 'من نؤمّن', company: 'الشركة', call: 'اتصل', inquire: 'استفسر', quick: 'تواصل سريع', claims: 'المطالبات',
+      keyFacts: 'حقائق أساسية', services: 'خدماتنا', allServices: 'جميع الخدمات', governance: 'حوكمة الشركة', structure: 'هيكل الشركة', contact: 'اتصل بنا', who: 'من نؤمّن', company: 'الشركة', call: 'اتصل', inquire: 'استفسر', quick: 'تواصل سريع', claims: 'المطالبات',
       faqs: 'الأسئلة الشائعة', legal: 'الشؤون القانونية والتنظيمية', open: 'افتح القائمة', close: 'أغلق القائمة', allSolutions: 'جميع حلول التأمين', findTeam: 'ابحث عن الفريق المناسب',
       language: 'اللغة', english: 'بعض الصفحات متوفرة حالياً باللغة الإنجليزية فقط.', breadcrumb: 'مسار التنقل', brokers: 'الوسطاء ومعيدو التأمين',
     },

@@ -65,6 +65,7 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
           governance={{ href: to('/corporate-governance'), label: d.nav.governance }}
           company={[
             { href: to('/about'), label: d.nav.about },
+            { href: to('/company-structure'), label: d.nav.structure },
             { href: to('/key-facts'), label: d.nav.keyFacts },
             { href: to('/faqs'), label: d.nav.faqs },
           ]}

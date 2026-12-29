@@ -9,12 +9,11 @@ import { Prose, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 import { getPage, getPeople } from '@/lib/content';
+import { initials } from '@/lib/initials';
 import { pageMetadata } from '@/lib/seo';
 
 /** Missing biographies are marked on the test site only. The public site leaves them out. */
 const draft = process.env.VERCEL_ENV !== 'production';
-/** Stands in for a photo until there is one. Letters after a name, such as ACII, are left out. */
-const initials = (name: string) => name.split(' ').filter((w) => w !== w.toUpperCase()).map((w) => w[0]).slice(0, 2).join('');
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/about'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
@@ -90,21 +89,12 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
                 </li>
               ))}
             </ul>
-            {structure && people.teams.length > 0 && (
-              <div id="structure" className="mt-20 scroll-mt-28 border-t border-mist pt-14 lg:mt-28 lg:pt-20">
-                <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-12">
-                  <h2 className="text-section lg:col-span-6">{structure.heading}</h2>
-                  <p className="max-w-[52ch] text-slate lg:col-span-6">{structure.body}</p>
-                </div>
-                <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
-                  {people.teams.map((x) => (
-                    <div key={x.name}>
-                      <h3 className="text-xl">{x.name}</h3>
-                      <ul className="mt-5 space-y-4">
-                        {x.people.map((y) => <li key={y.name}><span className="block font-semibold leading-snug">{y.name}</span><span className="block text-slate">{y.role}</span></li>)}
-                      </ul>
-                    </div>
-                  ))}
+            {structure && (
+              <div id="structure" className="mt-20 grid scroll-mt-28 gap-x-14 gap-y-5 border-t border-mist pt-14 lg:mt-28 lg:grid-cols-12 lg:pt-20">
+                <h2 className="text-section lg:col-span-6">{structure.heading}</h2>
+                <div className="lg:col-span-6">
+                  <p className="max-w-[52ch] text-lead text-slate">{structure.body}</p>
+                  <TextLink href={localePath(lang, '/company-structure')} className="mt-7 inline-block text-lg text-blue">{d.cta.structure}</TextLink>
                 </div>
               </div>
             )}

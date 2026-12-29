@@ -1,0 +1,22 @@
+title: Company Structure
+heading: The people behind every policy
+intro: Who leads Almaseer Insurance, who works in each team, and who reports to whom.
+image: /images/pages/iraqi-businesses/image.jpg
+seoTitle: Company Structure
+seoDescription: 'The company structure of Almaseer Insurance in Baghdad: leadership, underwriting, claims,
+  accounts, customer service, IT and the International Advisory Board.'
+sections:
+- id: chart
+  heading: Company structure
+  body: The General Manager leads accounts, customer service and IT. The Chief Underwriting Officer leads
+    underwriting and claims. Both report to the Executive Vice President.
+  items: []
+- id: advisory
+  heading: International Advisory Board
+  body: Created in 2015, the board advises on compliance, corporate risk management and staff training.
+  items: []
+- id: cta
+  heading: Speak to the right team
+  body: Tell us about your project or your operations, and the team that handles your kind of cover will
+    reply.
+  items: []

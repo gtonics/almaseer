@@ -1,34 +1,48 @@
 leadership:
   - name: Arak Al-Bayati
     role: Chairman and Co-Founder
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/arak.jpeg
+    reportsTo: ''
     photo: /images/pages/about/chairman-portrait.jpg
     bio: ''
   - name: Sarah Safaa
     role: Executive Vice President
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/sarah-safaa.jpeg
+    reportsTo: Arak Al-Bayati
     photo: ''
     bio: ''
   - name: Arjwan Albayati
     role: General Manager
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/arjawan.jpeg
+    reportsTo: Sarah Safaa
     photo: ''
     bio: ''
   - name: Douglas Way ACII
     role: Chief Underwriting Officer
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/douglas.jpeg
+    reportsTo: Sarah Safaa
     photo: ''
     bio: ''
 advisory:
   - name: Barry Hammond ACII
     role: Board member
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/barry.jpeg
+    reportsTo: ''
     bio: >-
       An experienced international insurance manager who has acted as an expert witness adviser to
       the UK courts on broker negligence. He consults on UK compliance and corporate governance, and
       is an expert in business interruption.
   - name: Angela Darling FCII
     role: Board member
+    chartPhoto: ''
+    reportsTo: ''
     bio: >-
       A former Lloyd’s underwriter and broker who wrote the original insurance code of conduct for
       the UK. She advises on regulation, workflow procedures and controls.
   - name: James Cole
     role: Board member
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/02/James-cole.jpeg
+    reportsTo: ''
     bio: >-
       Trained as a reinsurance treaty broker covering the Middle East, including Iraq, and went on
       to specialise in construction. He later managed IT projects in broking, underwriting and risk
@@ -38,37 +52,65 @@ teams:
     people:
       - name: Mohamed Naseer
         role: Underwriter
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/mohamd-nasser.jpeg
+        reportsTo: Douglas Way ACII
       - name: Mohamed Aloush
         role: Underwriter
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/mohamad-aloush-1.jpeg
+        reportsTo: Douglas Way ACII
       - name: Mustafa Mohamed
         role: Underwriting Assistant
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/mustafa-mohamed.jpeg
+        reportsTo: Mohamed Naseer
       - name: Samer Basim
         role: Travel Underwriter
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/samer-basim.jpeg
+        reportsTo: Mohamed Aloush
   - name: Claims
     people:
       - name: Mohamed Ali
         role: Claims Manager
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/mohamd-ali.jpeg
+        reportsTo: Douglas Way ACII
       - name: Yazan Salahalden
         role: Claims Management
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/yazan.jpeg
+        reportsTo: Mohamed Ali
       - name: Saif Rokan
         role: Vehicle Claims Management
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/saif.jpeg
+        reportsTo: Mohamed Ali
   - name: Accounts
     people:
       - name: Azhar Altala
         role: Account Manager
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/azhar-altala.jpeg
+        reportsTo: Arjwan Albayati
       - name: Maha Aldawdi
         role: Account Assistant
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/maha-alwadi.jpeg
+        reportsTo: Azhar Altala
   - name: Customer service
     people:
       - name: Mustafa Basim
         role: Customer Service Manager
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/mustafa-basim.jpeg
+        reportsTo: Arjwan Albayati
       - name: Sama Hatif
         role: Receptionist
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/sama.jpeg
+        reportsTo: Mustafa Basim
       - name: Rafid Raad
         role: Support Staff
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/rafid-saad.jpeg
+        reportsTo: Mustafa Basim
   - name: IT
     people:
       - name: Ahmad Hani
         role: Head of IT
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/ahmad.jpeg
+        reportsTo: Arjwan Albayati
       - name: Ali Alssaied
         role: IT Engineer
+        chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/ali-alssaied.jpeg
+        reportsTo: Ahmad Hani

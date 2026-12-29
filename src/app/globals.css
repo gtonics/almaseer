@@ -168,6 +168,33 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .history-row::after, .history-text, .year b { transition: none; } }
 
+/* Company Structure: an indented list, then a tree once there is room for eight people side by side. */
+.org li { position: relative; }
+.org-card { display: flex; align-items: center; gap: 1rem; padding-block: 0.625rem; }
+.org ul { margin-inline-start: 1.25rem; }
+.org ul > li { padding-inline-start: 1.25rem; }
+.org ul > li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0; width: 1rem; height: 2.625rem; border: solid var(--color-steel); border-width: 0 0 2px; border-inline-start-width: 2px; }
+.org ul > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 0; inset-block: 2.625rem 0; border-inline-start: 2px solid var(--color-steel); }
+@media (max-width: 40rem) {
+  .org ul { margin-inline-start: 0.5rem; }
+  .org ul > li { padding-inline-start: 0.875rem; }
+  .org ul > li::before { width: 0.625rem; }
+  .org-card { gap: 0.75rem; }
+}
+@media (min-width: 72rem) {
+  .org, .org ul { display: flex; justify-content: center; margin: 0; }
+  /* A branch is as wide as the number of people along its foot. */
+  .org li { flex: var(--width) 1 0; min-width: 0; }
+  .org ul > li { padding: 1.75rem 0 0; }
+  .org-card { flex-direction: column; gap: 0.875rem; padding: 0 0.5rem; text-align: center; }
+  /* From each manager down, then across to everyone who reports to them. */
+  .org li:has(> ul) > .org-card::after { content: ''; height: 1.75rem; border-inline-start: 2px solid var(--color-steel); }
+  .org ul > li::before, .org ul > li:not(:last-child)::after { inset: 0 auto auto 0; width: 50%; height: 1.75rem; border: solid var(--color-steel); border-width: 2px 0 0; }
+  .org ul > li:not(:last-child)::after { inset-inline: 50% 0; }
+  .org ul > li:first-child::before { border-top: 0; }
+  .org ul > li::before { width: calc(50% + 1px); border-inline-end-width: 2px; }
+}
+
 /* Arabic and Kurdish. Joined letters must not be spaced or squeezed, and their marks need taller lines than Latin capitals. */
 [dir='rtl'] { --font-sans: var(--font-cairo-arabic), var(--font-cairo-latin), 'Helvetica Neue', Arial, sans-serif; }
 [dir='rtl'] body { line-height: 1.75; }

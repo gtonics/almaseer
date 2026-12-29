@@ -28,7 +28,11 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 80],
     // 4K stills come from Pexels until "npm run fetch:films" has copied them to this site.
-    remotePatterns: ['/videos/**', '/photos/**'].map((pathname) => ({ protocol: 'https' as const, hostname: 'images.pexels.com', pathname })),
+    remotePatterns: [
+      ...['/videos/**', '/photos/**'].map((pathname) => ({ protocol: 'https' as const, hostname: 'images.pexels.com', pathname })),
+      // Staff photos are still on the old website. Copy them to public/images before the domain moves.
+      { protocol: 'https', hostname: 'www.al-maseer.com', pathname: '/wp-content/uploads/2022/**' },
+    ],
   },
   // Content is read from disk, so make sure it ships with server functions.
   outputFileTracingIncludes: { '/**': ['./content/**/*', './public/documents/**/*'] },

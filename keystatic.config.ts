@@ -32,8 +32,9 @@ const faqs = fields.array(
   { label: 'Frequently asked questions', itemLabel: (p) => p.fields.question.value },
 );
 
+const chartPhoto = () => short('Company structure photo', 'Path in the public folder, square, at least 256 pixels. Without one, the initials are shown');
 const people = (label: string) =>
-  fields.array(fields.object({ name: required('Name'), role: required('Role'), photo: short('Photo', 'Path in the public folder. Without one, the initials are shown'), bio: long('Biography') }), {
+  fields.array(fields.object({ name: required('Name'), role: required('Role'), photo: short('Photo', 'Path in the public folder. Without one, the initials are shown'), chartPhoto: chartPhoto(), reportsTo: short('Reports to', 'The exact name of a person above. Used on the Company Structure page'), bio: long('Biography') }), {
     label,
     itemLabel: (p) => p.fields.name.value,
   });
@@ -301,7 +302,7 @@ export function contentFor<L extends string>(locale: L) {
           teams: fields.array(
             fields.object({
               name: required('Team'),
-              people: fields.array(fields.object({ name: required('Name'), role: required('Role') }), { label: 'People', itemLabel: (p) => p.fields.name.value }),
+              people: fields.array(fields.object({ name: required('Name'), role: required('Role'), chartPhoto: chartPhoto(), reportsTo: short('Reports to', 'The exact name of a person above. Used on the Company Structure page') }), { label: 'People', itemLabel: (p) => p.fields.name.value }),
             }),
             { label: 'Teams', itemLabel: (p) => p.fields.name.value },
           ),
