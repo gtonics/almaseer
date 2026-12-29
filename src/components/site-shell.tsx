@@ -60,9 +60,9 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
           ]}
           services={[
             { href: to('/services'), label: d.nav.allServices },
-            { href: to('/corporate-governance'), label: d.nav.governance },
             { href: to('/claims'), label: d.nav.claims },
           ]}
+          governance={{ href: to('/corporate-governance'), label: d.nav.governance }}
           company={[
             { href: to('/about'), label: d.nav.about },
             { href: to('/key-facts'), label: d.nav.keyFacts },

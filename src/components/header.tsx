@@ -20,13 +20,14 @@ type Props = {
   /** The pages under Who We Insure, Services and About. */
   who: NavItem[];
   services: NavItem[];
+  governance: NavItem;
   company: NavItem[];
   sectors: NavSector[];
   phone: string;
   locale: Locale;
 };
 
-export function Header({ d, home, contact, solutions, who, services, company, sectors, phone, locale }: Props) {
+export function Header({ d, home, contact, solutions, who, services, governance, company, sectors, phone, locale }: Props) {
   const pathname = usePath();
   const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
@@ -147,6 +148,7 @@ export function Header({ d, home, contact, solutions, who, services, company, se
             </li>
             {group('who', d.nav.who, who)}
             {group('services', d.nav.services, services)}
+            <li className="h-full"><Link href={governance.href} aria-current={isActive(governance.href) ? 'page' : undefined} className={item(isActive(governance.href))}>{governance.label}</Link></li>
             {group('company', d.nav.company, company)}
           </ul>
           <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center whitespace-nowrap px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
@@ -177,6 +179,7 @@ export function Header({ d, home, contact, solutions, who, services, company, se
             </MobileGroup>
             <MobileGroup label={d.nav.who} open={who.some((n) => isActive(n.href))}><MobileList items={who} isActive={isActive} /></MobileGroup>
             <MobileGroup label={d.nav.services} open={services.some((n) => isActive(n.href))}><MobileList items={services} isActive={isActive} /></MobileGroup>
+            <li className="border-b border-mist"><Link href={governance.href} aria-current={isActive(governance.href) ? 'page' : undefined} className="flex min-h-14 items-center aria-[current=page]:text-blue">{governance.label}</Link></li>
             <MobileGroup label={d.nav.company} open={company.some((n) => isActive(n.href))}><MobileList items={company} isActive={isActive} /></MobileGroup>
           </ul>
           <div className="mt-auto grid gap-3 pt-8">
