@@ -21,13 +21,14 @@ type Props = {
   who: NavItem[];
   services: NavItem[];
   governance: NavItem;
+  faqs: NavItem;
   company: NavItem[];
   sectors: NavSector[];
   phone: string;
   locale: Locale;
 };
 
-export function Header({ d, home, contact, solutions, who, services, governance, company, sectors, phone, locale }: Props) {
+export function Header({ d, home, contact, solutions, who, services, governance, faqs, company, sectors, phone, locale }: Props) {
   const pathname = usePath();
   const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState<Menu>(null);
@@ -82,13 +83,16 @@ export function Header({ d, home, contact, solutions, who, services, governance,
   const light = solid || !!menu || mobile;
   const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href) || (href === solutions && pathname.includes(solutions)));
   const item = (active: boolean) =>
-    `relative flex h-full items-center whitespace-nowrap px-3.5 text-base font-medium after:absolute after:inset-x-3.5 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${active ? 'after:scale-x-100' : 'after:scale-x-0'}`;
+    `relative flex h-full items-center whitespace-nowrap px-2.5 min-[85rem]:px-3.5 text-base font-medium after:absolute after:inset-x-2.5 min-[85rem]:after:inset-x-3.5 after:bottom-0 after:h-[3px] after:origin-left after:transition-transform after:duration-300 rtl:after:origin-right hover:after:scale-x-100 ${light ? 'after:bg-blue' : 'after:bg-lime'} ${active ? 'after:scale-x-100' : 'after:scale-x-0'}`;
   const toggle = (id: Exclude<Menu, null>, label: string, active: boolean) => (
     <button type="button" aria-expanded={menu === id} aria-controls={`menu-${id}`} className={item(active)}
       onClick={(e) => { clearTimeout(timer.current); opener.current = e.currentTarget; setMenu(menu === id ? null : id); }}>
       {label}
       <svg aria-hidden="true" viewBox="0 0 12 8" className={`ms-2 w-2.5 transition-transform duration-300 ${menu === id ? 'rotate-180' : ''}`}><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.75" /></svg>
     </button>
+  );
+  const single = (n: NavItem) => (
+    <li className="h-full"><Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className={item(isActive(n.href))}>{n.label}</Link></li>
   );
   const group = (id: 'who' | 'services' | 'company', label: string, items: NavItem[]) => (
     <li className="relative h-full" onPointerEnter={hover(id)} onPointerLeave={hover(null)}>
@@ -148,8 +152,9 @@ export function Header({ d, home, contact, solutions, who, services, governance,
             </li>
             {group('who', d.nav.who, who)}
             {group('services', d.nav.services, services)}
-            <li className="h-full"><Link href={governance.href} aria-current={isActive(governance.href) ? 'page' : undefined} className={item(isActive(governance.href))}>{governance.label}</Link></li>
+            {single(governance)}
             {group('company', d.nav.company, company)}
+            {single(faqs)}
           </ul>
           <Link href={contact} aria-current={isActive(contact) ? 'page' : undefined} className={`ms-4 inline-flex min-h-11 items-center whitespace-nowrap px-5 text-[0.9375rem] font-semibold transition-colors ${light ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-white text-midnight hover:bg-lime'}`}>{d.nav.contact}</Link>
         </nav>
@@ -179,8 +184,9 @@ export function Header({ d, home, contact, solutions, who, services, governance,
             </MobileGroup>
             <MobileGroup label={d.nav.who} open={who.some((n) => isActive(n.href))}><MobileList items={who} isActive={isActive} /></MobileGroup>
             <MobileGroup label={d.nav.services} open={services.some((n) => isActive(n.href))}><MobileList items={services} isActive={isActive} /></MobileGroup>
-            <li className="border-b border-mist"><Link href={governance.href} aria-current={isActive(governance.href) ? 'page' : undefined} className="flex min-h-14 items-center aria-[current=page]:text-blue">{governance.label}</Link></li>
+            <MobileLink item={governance} isActive={isActive} />
             <MobileGroup label={d.nav.company} open={company.some((n) => isActive(n.href))}><MobileList items={company} isActive={isActive} /></MobileGroup>
+            <MobileLink item={faqs} isActive={isActive} />
           </ul>
           <div className="mt-auto grid gap-3 pt-8">
             <Link href={contact} className="flex min-h-13 items-center justify-center bg-blue font-semibold text-white">{d.nav.contact}</Link>
@@ -208,6 +214,10 @@ function MobileGroup({ label, open, children }: { label: string; open: boolean; 
       </details>
     </li>
   );
+}
+
+function MobileLink({ item, isActive }: { item: NavItem; isActive: (href: string) => boolean }) {
+  return <li className="border-b border-mist"><Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex min-h-14 items-center aria-[current=page]:text-blue">{item.label}</Link></li>;
 }
 
 function MobileList({ items, isActive }: { items: NavItem[]; isActive: (href: string) => boolean }) {

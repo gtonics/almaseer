@@ -28,7 +28,7 @@
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
   --text-lead--line-height: 1.5;
 
-  --breakpoint-nav: 76rem;
+  --breakpoint-nav: 80rem;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 

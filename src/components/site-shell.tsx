@@ -63,11 +63,11 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
             { href: to('/claims'), label: d.nav.claims },
           ]}
           governance={{ href: to('/corporate-governance'), label: d.nav.governance }}
+          faqs={{ href: to('/faqs'), label: d.nav.faqs }}
           company={[
             { href: to('/about'), label: d.nav.about },
             { href: to('/company-structure'), label: d.nav.structure },
             { href: to('/key-facts'), label: d.nav.keyFacts },
-            { href: to('/faqs'), label: d.nav.faqs },
           ]}
           sectors={sectors.map((s) => ({ href: to(`/insurance-solutions/${s.slug}`), name: s.name, summary: s.summary, branches: s.branches.map((b) => ({ href: to(`/insurance-solutions/${b.id}`), label: b.name })) }))}
         />
