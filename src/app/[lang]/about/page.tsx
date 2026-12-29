@@ -5,11 +5,11 @@ import { CtaBand } from '@/components/cta-band';
 import { HistoryTimeline } from '@/components/history-timeline';
 import { MarketMap } from '@/components/live/market-map';
 import { PageHeader } from '@/components/page-header';
+import { StaffPhoto } from '@/components/staff-photo';
 import { Prose, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { localePath, type Locale } from '@/i18n/config';
 import { getPage, getPeople } from '@/lib/content';
-import { initials } from '@/lib/initials';
 import { pageMetadata } from '@/lib/seo';
 
 /** Missing biographies are marked on the test site only. The public site leaves them out. */
@@ -76,15 +76,12 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
             </div>
             <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
               {people.leadership.map((x) => (
-                <li key={x.name} className="max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)] max-sm:gap-x-5">
-                  <div className="relative aspect-4/5 overflow-hidden bg-navy">
-                    {x.photo ? <Image src={x.photo} alt="" fill sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 8rem" quality={80} className="object-cover object-top" />
-                      : <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-5xl font-[560] sm:text-7xl text-steel [font-stretch:112%]">{initials(x.name)}</span>}
-                  </div>
+                <li key={x.name} className="max-sm:flex max-sm:items-center max-sm:gap-x-5">
+                  <StaffPhoto large name={x.name} src={x.photo || x.chartPhoto} />
                   <div>
-                  <h3 className="text-2xl leading-tight sm:mt-6">{x.name}</h3>
-                  <p className="mt-1.5 font-semibold text-blue">{x.role}</p>
-                  {(x.bio || draft) && <p className="mt-3 max-w-[40ch] text-slate">{x.bio || d.about.bioSoon}</p>}
+                    <h3 className="text-2xl leading-tight sm:mt-6">{x.name}</h3>
+                    <p className="mt-1.5 font-semibold text-blue">{x.role}</p>
+                    {(x.bio || draft) && <p className="mt-3 max-w-[40ch] text-slate">{x.bio || d.about.bioSoon}</p>}
                   </div>
                 </li>
               ))}
@@ -107,7 +104,14 @@ export default async function About({ params }: PageProps<'/[lang]/about'>) {
           <div className="wrap">
             <h2 className="max-w-[16ch] text-section">{advisory.heading}</h2>
             <p className="mb-14 mt-5 max-w-[56ch] text-lead text-slate lg:mb-18">{advisory.body}</p>
-            <Ledger items={people.advisory.map((x) => ({ title: x.name, text: x.bio }))} />
+            <ul className="space-y-10 lg:space-y-12">
+              {people.advisory.map((x) => (
+                <li key={x.name} className="grid gap-x-14 gap-y-4 lg:grid-cols-12 lg:items-center">
+                  <div className="flex items-center gap-5 lg:col-span-6"><StaffPhoto large name={x.name} src={x.photo || x.chartPhoto} /><h3 className="text-2xl leading-tight lg:text-3xl">{x.name}</h3></div>
+                  <p className="max-w-[52ch] text-lead text-slate lg:col-span-6">{x.bio}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

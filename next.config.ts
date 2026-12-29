@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       ...['/videos/**', '/photos/**'].map((pathname) => ({ protocol: 'https' as const, hostname: 'images.pexels.com', pathname })),
       // Staff photos are still on the old website. Copy them to public/images before the domain moves.
-      { protocol: 'https', hostname: 'www.al-maseer.com', pathname: '/wp-content/uploads/2022/**' },
+      { protocol: 'https', hostname: 'www.al-maseer.com', pathname: '/wp-content/uploads/**' },
     ],
   },
   // Content is read from disk, so make sure it ships with server functions.

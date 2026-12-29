@@ -44,7 +44,7 @@ sections:
     text: To lead in superior insurance products that protect our clients’ future, while upholding high
       ethical and professional standards.
 - id: message
-  heading: From our Chairman
+  heading: From our Chief Executive Officer
   image: /images/pages/about/chairman-portrait.jpg
   body: |-
     We are the face of the new Iraq, and we are proud to insure many widely recognised names operating in the country.
@@ -56,7 +56,7 @@ sections:
     We have also invested in technology that runs from underwriting and policy production to accounts. Our plans include consultancy and risk management products, and training and lecture programmes. We want to grow, and we will gladly discuss how we can help you.
   items:
   - title: Arak Fadhil Hameed Al-Bayati
-    text: Chairman and Co-Founder
+    text: Chief Executive Officer
 - id: people
   heading: Leadership
   body: Behind the leadership team are in-house specialists in underwriting, claims, motor engineering,

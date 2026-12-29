@@ -1,6 +1,6 @@
 leadership:
   - name: Arak Al-Bayati
-    role: Chairman and Co-Founder
+    role: Chief Executive Officer
     chartPhoto: https://www.al-maseer.com/wp-content/uploads/2022/01/arak.jpeg
     reportsTo: ''
     photo: /images/pages/about/chairman-portrait.jpg
@@ -34,7 +34,7 @@ advisory:
       is an expert in business interruption.
   - name: Angela Darling FCII
     role: Board member
-    chartPhoto: ''
+    chartPhoto: https://www.al-maseer.com/wp-content/uploads/2021/10/woman.png
     reportsTo: ''
     bio: >-
       A former Lloyd’s underwriter and broker who wrote the original insurance code of conduct for
