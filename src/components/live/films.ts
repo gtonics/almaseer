@@ -34,8 +34,8 @@ export const films = {
 
 /** Films made for this site from still pictures, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
 export const madeFilms: Record<'storageTanks' | 'gasCarrier', { name: string; to: number; rate?: number }> = {
-  storageTanks: { name: 'storage-tanks', to: 13.9 },
-  gasCarrier: { name: 'gas-carrier', to: 13.9 },
+  storageTanks: { name: 'storage-tanks', to: 13.9, rate: 1.4 },
+  gasCarrier: { name: 'gas-carrier', to: 13.9, rate: 1.15 },
 };
 const isMade = (name: string): name is keyof typeof madeFilms => name in madeFilms;
 /** How long a film plays before its loop, and how fast. */
