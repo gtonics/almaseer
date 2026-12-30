@@ -17,9 +17,9 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 | Welder | Liability | [Pexels 32243438](https://www.pexels.com/video/32243438/) | Not stated |
 | Towers | Commercial Property, Key Facts | [Pexels 13764227](https://www.pexels.com/video/13764227/) | A city in the United States, according to the tags |
 | Engineers | Services | [Pexels 8964792](https://www.pexels.com/video/8964792/) | Not stated |
-| Building site (film made from a photograph) | Construction | [Pexels 15511799](https://www.pexels.com/photo/15511799/), by Dextar Studio. Clouds, crane and camera movement were added, and company names on the cranes removed | Not stated |
+| Building site (film made from a photograph) | Construction | [Pexels 15511799](https://www.pexels.com/photo/15511799/), by Dextar Studio. Clouds, the turning of three cranes and camera movement were added, and company names on the cranes removed | Not stated |
 | Baghdad at night (photograph) | Contact Us | [Pexels 5693617](https://www.pexels.com/photo/5693617/) | Baghdad |
-| Aircraft | Personal Accident & Travel | [Pexels 36248449](https://www.pexels.com/video/36248449/) | Melbourne |
+| White airliner | Personal Accident & Travel | [Pexels 34247711](https://www.pexels.com/video/34247711/), by Dave Planes | Not stated |
 | Windfarm | Research & Development | [Pexels 9790229](https://www.pexels.com/video/9790229/) | California, according to the file name |
 | Ship | International Businesses | [Pexels 34043267](https://www.pexels.com/video/34043267/) | Not stated |
 | Tanker | Insurance Solutions, Transportation | [Pexels 9654558](https://www.pexels.com/video/9654558/) | At sea |
