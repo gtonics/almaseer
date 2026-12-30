@@ -10,7 +10,7 @@ import { usePath } from '@/lib/use-path';
 
 type NavSector = { href: string; name: string; summary: string; branches: readonly NavItem[] };
 type NavItem = { href: string; label: string };
-type Menu = 'solutions' | 'who' | 'services' | 'company' | null;
+type Menu = 'solutions' | 'who' | 'services' | 'governance' | 'company' | null;
 
 type Props = {
   d: Pick<Dictionary, 'nav' | 'cta'>;
@@ -20,7 +20,7 @@ type Props = {
   /** The pages under Who We Insure, Services and About. */
   who: NavItem[];
   services: NavItem[];
-  governance: NavItem;
+  governance: NavItem[];
   faqs: NavItem;
   company: NavItem[];
   sectors: NavSector[];
@@ -94,12 +94,12 @@ export function Header({ d, home, contact, solutions, who, services, governance,
   const single = (n: NavItem) => (
     <li className="h-full"><Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className={item(isActive(n.href))}>{n.label}</Link></li>
   );
-  const group = (id: 'who' | 'services' | 'company', label: string, items: NavItem[]) => (
+  const group = (id: 'who' | 'services' | 'governance' | 'company', label: string, items: NavItem[]) => (
     <li className="relative h-full" onPointerEnter={hover(id)} onPointerLeave={hover(null)}>
       {toggle(id, label, items.some((n) => isActive(n.href)))}
       <ul id={`menu-${id}`} hidden={menu !== id} className="absolute start-0 top-full min-w-72 border-t border-mist bg-white py-3 text-ink shadow-[0_24px_40px_-24px_rgb(7_26_51/0.35)]">
         {items.map((n) => (
-          <li key={n.href}><Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className="flex min-h-12 items-center px-6 text-[1.0625rem] font-semibold transition-colors hover:bg-offwhite hover:text-blue focus-visible:-outline-offset-3 aria-[current=page]:text-blue">{n.label}</Link></li>
+          <li key={n.href}><Link href={n.href} aria-current={isCurrent(n, items, isActive) ? 'page' : undefined} className="flex min-h-12 items-center px-6 text-[1.0625rem] font-semibold transition-colors hover:bg-offwhite hover:text-blue focus-visible:-outline-offset-3 aria-[current=page]:text-blue">{n.label}</Link></li>
         ))}
       </ul>
     </li>
@@ -152,7 +152,7 @@ export function Header({ d, home, contact, solutions, who, services, governance,
             </li>
             {group('who', d.nav.who, who)}
             {group('services', d.nav.services, services)}
-            {single(governance)}
+            {group('governance', d.nav.governance, governance)}
             {group('company', d.nav.company, company)}
             {single(faqs)}
           </ul>
@@ -184,7 +184,7 @@ export function Header({ d, home, contact, solutions, who, services, governance,
             </MobileGroup>
             <MobileGroup label={d.nav.who} open={who.some((n) => isActive(n.href))}><MobileList items={who} isActive={isActive} /></MobileGroup>
             <MobileGroup label={d.nav.services} open={services.some((n) => isActive(n.href))}><MobileList items={services} isActive={isActive} /></MobileGroup>
-            <MobileLink item={governance} isActive={isActive} />
+            <MobileGroup label={d.nav.governance} open={governance.some((n) => isActive(n.href))}><MobileList items={governance} isActive={isActive} /></MobileGroup>
             <MobileGroup label={d.nav.company} open={company.some((n) => isActive(n.href))}><MobileList items={company} isActive={isActive} /></MobileGroup>
             <MobileLink item={faqs} isActive={isActive} />
           </ul>
@@ -197,6 +197,10 @@ export function Header({ d, home, contact, solutions, who, services, governance,
     </header>
   );
 }
+
+/** An overview shares the start of its address with the pages under it, so only the closest match is marked. */
+const isCurrent = (n: NavItem, items: NavItem[], isActive: (href: string) => boolean) =>
+  isActive(n.href) && !items.some((x) => x.href.length > n.href.length && isActive(x.href));
 
 function TextNav({ href, children }: { href: string; children: React.ReactNode }) {
   return <Link href={href} className="link-line text-[0.9375rem] font-semibold text-blue">{children}</Link>;
@@ -223,7 +227,7 @@ function MobileLink({ item, isActive }: { item: NavItem; isActive: (href: string
 function MobileList({ items, isActive }: { items: NavItem[]; isActive: (href: string) => boolean }) {
   return (
     <ul className="pb-4 text-base font-medium">
-      {items.map((n) => <li key={n.href}><Link href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} className="flex min-h-11 items-center aria-[current=page]:text-blue">{n.label}</Link></li>)}
+      {items.map((n) => <li key={n.href}><Link href={n.href} aria-current={isCurrent(n, items, isActive) ? 'page' : undefined} className="flex min-h-11 items-center aria-[current=page]:text-blue">{n.label}</Link></li>)}
     </ul>
   );
 }

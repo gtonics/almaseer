@@ -19,7 +19,7 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
   const lang = (await params).lang as Locale;
   const [p, c, sectors] = await Promise.all([getPage(lang, 'claims'), getCompany(lang), getSectors(lang)]);
   const d = t(lang);
-  const [local, cover, complex, prepare, report, cta] = ['local', 'cover', 'complex', 'prepare', 'report', 'cta'].map(p.section);
+  const [experience, local, cover, complex, prepare, report, cta] = ['experience', 'local', 'cover', 'complex', 'prepare', 'report', 'cta'].map(p.section);
   const tel = `tel:${c.phonePrimary.replace(/\s/g, '')}`;
   return (
     <>
@@ -52,8 +52,9 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
           </div>
         </section>
       )}
+      {experience && <SplitSection large id="experience" heading={experience.heading}><Prose text={experience.body} className="text-lead text-slate" /></SplitSection>}
       {local && (
-        <section id="local" className="band">
+        <section id="local" className="band bg-offwhite">
           <div className="wrap">
             <div className="mb-14 grid items-end gap-x-14 gap-y-5 lg:mb-20 lg:grid-cols-12"><h2 className="text-title lg:col-span-6">{local.heading}</h2><p className="text-lead text-slate lg:col-span-6">{local.body}</p></div>
             <Ledger items={local.items} />
@@ -61,7 +62,7 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
         </section>
       )}
       {cover && (
-        <section id="cover" className="band scroll-mt-16 bg-offwhite">
+        <section id="cover" className="band scroll-mt-16">
           <div className="wrap">
             <div className="mb-14 grid gap-x-14 gap-y-6 lg:mb-20 lg:grid-cols-12"><h2 className="max-w-[14ch] text-title lg:col-span-6">{cover.heading}</h2><p className="max-w-[52ch] text-lead text-slate lg:col-span-6">{cover.body}</p></div>
             <Ledger items={cover.items} />
@@ -69,7 +70,7 @@ export default async function Claims({ params }: PageProps<'/[lang]/claims'>) {
         </section>
       )}
       {complex && (
-        <SplitSection large id="complex" heading={complex.heading}><Prose text={complex.body} className="text-lead text-slate" /></SplitSection>
+        <SplitSection large id="complex" className="bg-offwhite" heading={complex.heading}><Prose text={complex.body} className="text-lead text-slate" /></SplitSection>
       )}
       <CtaBand locale={lang} section={cta} image={sectors.find((s) => s.slug === 'construction')?.image} href="#report" label={d.claim.report} />
     </>

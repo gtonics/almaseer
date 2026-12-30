@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Ledger } from '@/components/blocks';
 import { CtaBand } from '@/components/cta-band';
 import { DocumentList } from '@/components/document-list';
-import { LiveField } from '@/components/live/live-field';
 import { PageHeader } from '@/components/page-header';
 import { Prose, SplitSection, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
@@ -21,8 +20,8 @@ export default async function Governance({ params }: PageProps<'/[lang]/corporat
   const [p, people, documents, solutions] = await Promise.all([getPage(lang, 'corporate-governance'), getPeople(lang), getDocuments(lang), getPage(lang, 'insurance-solutions')]);
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
-  const [overview, controls, structure, solvency, advisory, policies, cta] =
-    ['overview', 'controls', 'structure', 'solvency', 'advisory', 'policies', 'cta'].map(p.section);
+  const [overview, controls, structure, advisory, policies, cta] =
+    ['overview', 'controls', 'structure', 'advisory', 'policies', 'cta'].map(p.section);
 
   return (
     <>
@@ -37,30 +36,22 @@ export default async function Governance({ params }: PageProps<'/[lang]/corporat
 
       {controls && (
         <section id="controls" className="band bg-offwhite">
-          <div className="wrap"><h2 className="mb-14 max-w-[13ch] text-title lg:mb-20">{controls.heading}</h2><Ledger items={controls.items} /></div>
-        </section>
-      )}
-
-      {structure && (
-        <section id="structure" className="on-dark relative isolate overflow-clip band bg-midnight text-white">
-          <LiveField />
-          <div className="wrap">
-            <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-12">
-              <h2 className="text-title lg:col-span-6">{structure.heading}</h2><p className="text-lead text-steel lg:col-span-6">{structure.body}</p>
-            </div>
-            {/* Three lines, one behind another. */}
-            <ol className="mt-14 space-y-1.5 lg:mt-18">
-              {structure.items.map((i, n) => (
-                <li key={i.title} style={{ '--in': `${n * 12}%` } as React.CSSProperties} className={`grid items-end gap-x-14 gap-y-2 p-6 lg:ms-[var(--in)] lg:min-h-36 lg:grid-cols-2 lg:p-8 ${['bg-blue', 'bg-blue-deep', 'bg-navy'][n]}`}>
-                  <h3 className="text-2xl lg:text-3xl">{i.title}</h3><p className="text-lead text-white/90">{i.text}</p>
-                </li>
-              ))}
-            </ol>
+          <div className="wrap"><h2 className="mb-14 max-w-[13ch] text-title lg:mb-20">{controls.heading}</h2><Ledger items={controls.items} />
+            <p className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-lg text-blue lg:mt-18">
+              <TextLink href={to('/company-structure')}>{d.cta.structure}</TextLink>
+              <TextLink href={to('/corporate-governance/solvency')}>{d.cta.solvency}</TextLink>
+              <TextLink href="#policies">{d.cta.policies}</TextLink>
+            </p>
           </div>
         </section>
       )}
 
-      {solvency && <SplitSection large id="solvency" heading={solvency.heading}><Prose text={solvency.body} className="text-lead text-slate" /></SplitSection>}
+      {structure && (
+        <SplitSection large id="structure" heading={structure.heading}>
+          <Prose text={structure.body} className="text-lead text-slate" />
+          <TextLink href={to('/corporate-governance/risk-management')} className="mt-8 inline-block text-lg text-blue">{d.cta.corporateRisk}</TextLink>
+        </SplitSection>
+      )}
 
       {advisory && (
         <section id="advisory" className="on-dark band bg-blue text-white">

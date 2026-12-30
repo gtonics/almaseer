@@ -9,12 +9,20 @@ seoDescription: 'The services behind an Almaseer Insurance policy: risk manageme
 sections:
 - id: overview
   heading: Every client, the same careful approach
-  body: 'Arranging insurance in Iraq is complicated, and a badly arranged policy usually shows only when
-    there is a claim. Almaseer Insurance assesses risk in the same way for every client, large or small.
+  body: 'Almaseer Insurance understands how to manage the complexities of arranging insurance in Iraq
+    and for risks in Iraq. Our people have built up in-depth international experience over their careers,
+    and have dealt with some of the most complex insurance problems and claims. That means knowing how
+    to price a risk, and the methods and financial risk management behind the price that keep an insurer
+    stable and solvent.
 
 
-    That is why we ask so many questions. The answers let us arrange cover that is correct and follows
-    the rules.'
+    We assess risk in the same way for every client, large or small. We have seen the damage that badly
+    arranged policies do, and have often been called in to resolve problems and find solutions, across
+    all the sectors we work in.
+
+
+    We know we ask a lot of questions. We keep it as simple as possible, because we need the right information
+    about your risk to arrange cover that is correct and compliant.'
   items: []
 - id: risk-management
   heading: Decide what to do with each risk
@@ -29,6 +37,26 @@ sections:
     text: Pay for smaller losses from your own resources, or with bank finance if available.
   - title: Insure it
     text: Pass the rest to an insurer, on the right terms.
+- id: risk-approach
+  heading: Do the analysis first
+  body: Running a business means accepting risk to make a profit, and that profit must be protected. Almaseer
+    Insurance can help you with this exercise, so that what you spend and the risk you control are in
+    balance.
+  items:
+  - title: Three kinds of risk
+    text: We help you identify your risks as financial, business and non-business.
+  - title: The risks everyone knows
+    text: Some are conventional, such as fire, or liabilities you have accepted in a contract and must
+      insure.
+  - title: The risks that are emerging
+    text: Take your supply chain. Is it as reliable as it was before Covid? Can you insure that exposure,
+      or is it one to manage?
+  - title: The risks that are yours alone
+    text: Every business is unique, and conditions in Iraq can change overnight. Many exposures will be
+      specific to you.
+  - title: The right balance
+    text: Weigh up what to avoid, reduce, fund and insure. Whatever you decide, do the analysis first,
+      so that you are not caught unprepared.
 - id: contract-review
   heading: Almaseer Insurance reads the contract first
   body: 'Clauses on liability, indemnity and insurance can commit you to far more than the value of the
@@ -53,14 +81,20 @@ sections:
   body: ''
   items:
   - title: One system for every record
-    text: Almaseer Insurance worked with Microsoft experts for 18 months to build its own software. It keeps
-      policy documents, accounts, claims and compliance records together and up to date.
+    text: Almaseer Insurance worked with Microsoft experts for 18 months to build its own software. It
+      covers document production, accounting, claims management and compliance, so the day-to-day running
+      of your account is smooth. It also gathers the data needed for IFRS 17 reporting quickly.
+  - title: Direct access to your account handler
+    text: Our internal structure is designed so that you can speak to the person who handles your account.
   - title: Staff who keep learning
-    text: Almaseer Insurance’s people take continuing online courses from a training provider in the United
-      Kingdom.
+    text: All staff take courses from online training platforms run in the United Kingdom, matched to
+      their professional qualifications.
   - title: Clients who know insurance
-    text: Many large international companies, brokers and insurers, including Lloyd’s of London, do business
-      with Almaseer Insurance.
+    text: Many of the world’s largest international companies, brokers and insurers, including Lloyd’s
+      of London, do business with Almaseer Insurance.
+  - title: A written Charter
+    text: Almaseer Insurance is confident enough in its approach to put it in writing, in a Charter that
+      you can download.
   - title: Honest limits
     text: Almaseer Insurance is an insurer, not a broker. We can explain our own products and whether
       they suit your risk, but we cannot give independent advice.

@@ -4,52 +4,48 @@ intro: The controls, structure and policies that keep Almaseer Insurance able to
   clients.
 image: /images/pages/corporate-governance/image.jpg
 seoTitle: Corporate Governance
-seoDescription: 'How Almaseer Insurance is governed: internal controls, three lines of defence, solvency
-  and audit, advisory board and company policies.'
+seoDescription: 'How Almaseer Insurance is governed: internal controls, the governance structure, outside
+  audit, the advisory board and company policies.'
 sections:
 - id: overview
-  heading: A promise is only as good as the company behind it
-  body: An insurance policy may be called on years after it is bought. Good governance means having the
-    people, systems and checks to meet the law, accounting standards and regulatory requirements throughout
-    that time.
+  heading: Only strong, well-organised companies last
+  body: 'Business today is complex. A company needs robust systems of control, and procedures that show
+    it meets international standards of corporate law, financial accounting standards and regulatory requirements
+    at all times.
+
+
+    Together, these controls are known as corporate governance. Almaseer Insurance has them in place because
+    an insurer must be secure for its clients at all times.'
   items: []
 - id: controls
   heading: The controls Almaseer Insurance has in place
   body: ''
   items:
   - title: Competent people
-    text: Technically qualified staff, whose work is monitored and whose training continues.
+    text: A strong team of technically competent employees, who are constantly monitored and trained.
   - title: Outside review
     text: An independent international team of insurance, risk and compliance experts audits the company.
+  - title: Three-stage risk management
+    text: Risk is managed, overseen and independently checked, in three separate stages.
   - title: Audited accounts
-    text: A global accounting firm audits Almaseer Insurance’s accounts.
-  - title: Our own systems
-    text: In-house software brings risk and financial data together, so that Almaseer Insurance can track
-      performance and calculate solvency.
+    text: A top 5 global firm of accountants audits our accounts.
+  - title: Our own software
+    text: Almaseer Insurance’s own client management system brings risk and finance data together. It
+      tracks company performance and feeds the IFRS 17 modelling used to calculate solvency.
   - title: Clear standards
-    text: Written policies on money laundering, sanctions, bribery and modern slavery, and a charter for
-      how Almaseer Insurance treats people.
+    text: Regulations and company practices set out our moral, ethical and risk position. Our policies
+      on money laundering, bribery and modern slavery are examples.
 - id: structure
-  heading: Three lines of defence
-  body: The people who take on risk are separate from those who control it and those who check it, so
-    each line can challenge the one before.
-  items:
-  - title: 'First line: operations'
-    text: Staff and managers who own and control risk in the areas they run.
-  - title: 'Second line: risk and compliance'
-    text: Advises the business, and checks that risk policies work, follow the law and stay within the
-      risk appetite set by the Board.
-  - title: 'Third line: assurance'
-    text: Internal and external audit, independent of the first two lines.
-- id: solvency
-  heading: Solvency and accounting
-  body: 'Solvency is an insurer’s ability to pay claims when they fall due. Almaseer Insurance uses a
-    global firm of auditors, and has invested in its own policy, claims and accounting system to support
-    reporting under IFRS 17, the international standard for insurance contracts.
+  heading: Governance structure
+  body: 'Almaseer Insurance uses a “three lines of defence” framework. It sets out who is responsible
+    for managing risk, controlling risk and giving assurance, and keeps those duties apart. Each line
+    is independent of the others and can scrutinise their work.
 
 
-    The same system accounts for government charges in Iraq. Mistakes there can distort prices and leave
-    an insurer short of funds.'
+    The specialist Risk and Compliance Function sits in the second line. It gives advice and support.
+    It also checks, independently, that risk policies and procedures work effectively and efficiently,
+    stay within the risk appetite set by our Board, and meet applicable laws, regulations, guidance and
+    best practice.'
   items: []
 - id: advisory
   heading: International Advisory Board
@@ -57,8 +53,9 @@ sections:
   items: []
 - id: policies
   heading: Company policies
-  body: These reflect the Board’s position at 1 January 2022 and can change without notice. Contact Almaseer
-    Insurance for the current version.
+  body: These policies set out Almaseer Insurance’s position at 1 January 2022, as approved by the Board.
+    They can change without notice to reflect new legislation or our own procedures. Contact us for the
+    current version.
   items: []
 - id: cta
   heading: Carrying out due diligence?

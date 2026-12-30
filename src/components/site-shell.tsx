@@ -59,10 +59,15 @@ export async function SiteShell({ lang, children }: { lang: Locale; children: Re
             { href: to('/brokers-and-reinsurers'), label: d.nav.brokers },
           ]}
           services={[
-            { href: to('/services'), label: d.nav.allServices },
+            { href: to('/services'), label: d.nav.overview },
+            { href: to('/services#risk-management'), label: d.nav.riskManagement },
             { href: to('/claims'), label: d.nav.claims },
           ]}
-          governance={{ href: to('/corporate-governance'), label: d.nav.governance }}
+          governance={[
+            { href: to('/corporate-governance'), label: d.nav.overview },
+            { href: to('/corporate-governance/risk-management'), label: d.nav.corporateRisk },
+            { href: to('/corporate-governance/solvency'), label: d.nav.solvency },
+          ]}
           faqs={{ href: to('/faqs'), label: d.nav.faqs }}
           company={[
             { href: to('/about'), label: d.nav.about },

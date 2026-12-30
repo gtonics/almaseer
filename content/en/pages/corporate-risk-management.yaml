@@ -1,0 +1,71 @@
+title: Corporate Risk Management
+heading: How Almaseer Insurance manages its own risk
+intro: The risks we watch, who manages them, and who checks.
+image: /images/pages/insurance-solutions/image.jpg
+seoTitle: Corporate Risk Management
+seoDescription: 'How Almaseer Insurance identifies and manages its own risks: seven major risk categories
+  and a three lines of defence model with independent audit.'
+sections:
+- id: categories
+  heading: Major risk categories
+  body: Almaseer Insurance has identified the major categories of risk in its business. Within each category,
+    it identifies specific key risks and manages them at that level.
+  items:
+  - title: Underwriting
+    text: ''
+  - title: Catastrophe
+    text: ''
+  - title: Credit
+    text: ''
+  - title: Reserving
+    text: ''
+  - title: Liquidity
+    text: ''
+  - title: Market
+    text: ''
+  - title: Operational
+    text: ''
+- id: matrix
+  heading: Risk matrix
+  body: A clear structure identifies these risks throughout the business. It follows the three lines of
+    defence approach to governance.
+  items:
+  - title: Strategy, risk appetite and policy
+    text: ''
+  - title: First line
+    text: 'Board
+
+      Business departments
+
+      Business units'
+  - title: Second line
+    text: 'Risk management function
+
+      Actuarial and risk modelling function
+
+      Compliance function'
+  - title: Third line
+    text: Risk committee, supported by internal or external audit
+  - title: Risk management systems
+    text: ''
+  - title: Internal control framework
+    text: ''
+- id: model
+  heading: How the three lines work
+  body: The model lets our Board show that the people who monitor and oversee risk are independent of
+    the departments that take it on. It also provides fully independent internal audit. Risk management
+    systems and internal controls support it.
+  items:
+  - title: First line
+    text: Staff and managers who work in or run operational areas are directly responsible for managing
+      and controlling risk.
+  - title: Second line
+    text: Staff coordinate, support and oversee the risk management framework, and check that it is effective
+      and sound.
+  - title: Third line
+    text: Internal and external audit give independent assurance, and challenge every part of the business
+      on how sound and effective the framework is.
+- id: cta
+  heading: Carrying out due diligence?
+  body: Tell us what your compliance team needs to know about how Almaseer Insurance manages risk.
+  items: []

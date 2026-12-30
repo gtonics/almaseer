@@ -7,17 +7,35 @@ seoTitle: Insurance Claims in Iraq
 seoDescription: How Almaseer Insurance handles insurance claims in Iraq, from motor and medical claims
   settled locally to complex losses with international adjusters.
 sections:
+- id: experience
+  heading: Experience behind every claim
+  body: 'When you choose an insurer, you need to be confident that it can deal with minor and major claims
+    efficiently, capably and in an acceptable time.
+
+
+    Almaseer Insurance’s senior management and International Advisory Board members have, during their
+    careers, gained considerable experience of complex losses, from both the direct and the reinsurance
+    side. They know how to work with local principals and state-owned entities, and have relationships
+    with the international adjusting firms that operate in Iraq.'
+  items: []
 - id: local
   heading: Handled in Baghdad
-  body: For everyday claims, Almaseer Insurance’s own team assesses, approves and settles.
+  body: For everyday claims, Almaseer Insurance’s own team assesses, approves and settles. For these claims,
+    clients expect quick and efficient local handling. Almaseer Insurance can deal with most local losses
+    in house.
   items:
   - title: Motor
-    text: Almaseer Insurance’s motor engineer works with dealers and independent repairers across Iraq.
-      We settle authorised repairs directly, less any deductible or uncovered cost. Repairs carry a 12-month
-      guarantee.
+    text: Almaseer Insurance’s motor engineer works with main dealers and independent repairers across
+      Iraq, including certified repairers of armoured vehicles. We settle authorised repairs directly
+      with the repairer, less any deductible or uncovered cost, so you do not have to fund the bill first.
+      Repairs carry a 12-month guarantee and come with a full damage report, with photographs before and
+      after.
   - title: Private medical
-    text: Claims are reviewed by a team that includes medical practitioners. Out-patient treatment below
-      USD 500 normally needs no pre-approval.
+    text: Plans range from Iraq-only cover to global programmes. Authorisation can differ by plan, but
+      every claim is medically reviewed by a team that includes medical practitioners. On most plans,
+      out-patient treatment below USD 500 needs no pre-approval and is reimbursed, less any co-payment.
+      If we need more information, we ask for it quickly and explain why, and where appropriate we contact
+      the medical provider directly. We handle several thousand medical claims a year.
   - title: Accident, travel, smaller property and liability
     text: Most local losses can be dealt with in house.
 - id: cover
@@ -44,16 +62,23 @@ sections:
       be withheld or reduced.
 - id: complex
   heading: Large and complex losses
-  body: 'Almaseer Insurance’s senior team and advisers have handled complex losses from both the direct
-    and the reinsurance side, across property, business interruption, construction and marine.
+  body: 'Almaseer Insurance has a verifiable track record with large losses, both handling them directly
+    and assisting major international loss adjusting firms with multimillion-dollar losses. They span
+    several classes, such as property, business interruption, construction and marine.
 
 
     For these losses Almaseer Insurance and its reinsurers nominate independent loss adjusters, who work
     with you to calculate the loss in line with the policy terms and conditions.
 
 
-    For international programmes we understand how claims cut-through and settlement clauses work in practice.
-    We act as the local link with government entities, ministries and subcontractors.'
+    For international programmes, we understand how claims cut-through and settlement clauses work, on
+    paper and in real situations where local contract, compliance and regulatory rules call for extra
+    steps. As the local insurer, we act as the link with government entities, ministries and subcontractors,
+    and have done so many times.
+
+
+    That is a full service, not just a local policy document, backed by real experience of large, complex
+    and small local claims.'
   items: []
 - id: prepare
   heading: What to have ready
