@@ -79,9 +79,10 @@ export function stillSource(name: FilmName) {
 }
 
 /** Film files to try in order, starting with the one that matches the screen. 4K goes to screens that can show it. */
-export function filmSources(name: MovingName, pixels: number, compact: boolean) {
+export function filmSources(name: MovingName, pixels: number, compact: boolean, light = false) {
   // Phones never need more than 1080 lines, however dense the screen.
-  const best = compact ? Math.min(2, pixels > 1200 ? 2 : pixels > 600 ? 1 : 0) : pixels > 2100 ? 4 : pixels > 1200 ? 3 : pixels > 900 ? 2 : pixels > 600 ? 1 : 0;
+  const ideal = compact ? Math.min(2, pixels > 1200 ? 2 : pixels > 600 ? 1 : 0) : pixels > 2100 ? 4 : pixels > 1200 ? 3 : pixels > 900 ? 2 : pixels > 600 ? 1 : 0;
+  const best = light ? Math.min(1, ideal) : ideal;
   if (isMade(name)) return sizes.slice(1, Math.min(3, Math.max(1, best)) + 1).map((size) => `/motion/${madeFilms[name].name}-${size}.mp4`).reverse();
   const film = films[name];
   const wanted = sizes.slice(0, Math.min(best + 1, film.files.length));
