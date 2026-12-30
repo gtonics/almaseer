@@ -58,14 +58,14 @@ export default async function SectorPage({ params }: Props) {
   const docs = mine.filter((x) => !inKeyFacts(x));
   const related = s.related.map((r) => all.find((x) => x.slug === r)).filter((x) => x !== undefined).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-  // Energy only leads on to Oil & Gas and Renewable Energy. The cover itself is explained on those two pages.
+  // Energy leads on to Oil & Gas and Renewable Energy, which explain the cover itself.
   const split = s.branches.length > 0;
   const parent = all.find((x) => x.slug === s.parent);
 
+  // Every page keeps this order. A page without something to say under a heading leaves that section out.
   const contents = [
-    ...(split
-      ? s.branches.map((b) => ({ id: b.id, label: b.name }))
-      : [{ id: 'covers', label: d.sector.covers }, { id: 'who', label: d.sector.who }, { id: 'risks', label: d.sector.risks }, { id: 'considerations', label: d.sector.considerations }]),
+    { id: 'covers', label: d.sector.covers },
+    ...(split ? [] : [{ id: 'who', label: d.sector.who }, { id: 'risks', label: d.sector.risks }, { id: 'considerations', label: d.sector.considerations }]),
     ...(s.limits.show ? [{ id: 'limits', label: d.sector.limits }] : []),
     { id: 'claims', label: d.sector.claims },
     ...(s.keyFacts.length ? [{ id: 'key-facts', label: d.keyFacts.heading }] : []),
@@ -87,14 +87,16 @@ export default async function SectorPage({ params }: Props) {
         <p className="wrap"><span className="block max-w-[44ch] text-[clamp(1.5rem,1.1rem+1.7vw,2.625rem)] font-medium leading-[1.24] tracking-[-0.015em]">{s.intro}</span></p>
       </section>
 
-      {split ? (
-        <div className="mt-[clamp(4.5rem,3rem+6vw,8.5rem)]"><BranchDoors branches={s.branches} action={d.cta.seeCover} href={(id) => to(`/insurance-solutions/${id}`)} /></div>
-      ) : (
-        <>
-      <section id="covers" className="band">
-        <div className="wrap"><h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2><Ledger items={s.covers} fold /></div>
+      <section id="covers" className={split ? 'pt-[clamp(4.5rem,3rem+6vw,8.5rem)]' : 'band'}>
+        <div className="wrap">
+          <h2 className="mb-12 text-section text-slate lg:mb-16">{d.sector.covers}</h2>
+          {!split && <Ledger items={s.covers} fold />}
+        </div>
+        {split && <BranchDoors branches={s.branches} action={d.cta.seeCover} href={(id) => to(`/insurance-solutions/${id}`)} />}
       </section>
 
+      {!split && (
+        <>
       <section id="who" className="band bg-offwhite">
         <div className="wrap grid gap-x-14 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-5"><h2 className="text-title">{d.sector.who}</h2><p className="mt-6 max-w-[42ch] text-lead text-slate">{s.audienceLead}</p></div>
@@ -140,7 +142,6 @@ export default async function SectorPage({ params }: Props) {
       {s.keyFacts.length > 0 && <KeyFactsIndex locale={lang} sector={[slug, ...s.branches.map((b) => b.id)]} only={s.keyFacts} documents={factDocs} />}
 
       {!split && <SplitSection id="questions" heading={d.sector.faqs}><FaqList faqs={s.faqs} /></SplitSection>}
-      {docs.length > 0 && <SplitSection id="documents" heading={d.sector.documents} className="!pt-0"><DocumentList documents={docs} d={d.documents} /></SplitSection>}
 
       <section id="inquiry" className="band scroll-mt-16 bg-offwhite">
         <div className="wrap grid gap-x-14 gap-y-12 lg:grid-cols-12">
@@ -155,6 +156,7 @@ export default async function SectorPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {docs.length > 0 && <div id="documents" className="mt-10 scroll-mt-28"><h3 className="mb-4 text-2xl">{d.sector.documents}</h3><DocumentList documents={docs} d={d.documents} /></div>}
             <a href={`tel:${company.phonePrimary.replace(/\s/g, '')}`} className="link-line mt-10 inline-block text-2xl font-semibold text-blue"><bdi dir="ltr">{company.phonePrimary}</bdi></a>
             <p className="mt-3 text-slate">{company.hoursDays}, {company.hoursTime}</p>
           </div>

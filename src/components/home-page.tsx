@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { AudienceDoors } from '@/components/audience-doors';
-import { CoverLayers } from '@/components/cover-layers';
 import { GuideSection } from '@/components/guide-section';
 import { Hero } from '@/components/hero';
-import { LiveField } from '@/components/live/live-field';
 import { MarketShare } from '@/components/market-share';
 import { OilGasFeature } from '@/components/oil-gas-feature';
 import { Picture } from '@/components/picture';
@@ -26,18 +24,17 @@ const indexPictures: Record<string, { image: string; position: string }> = {
 };
 
 /**
- * The page moves from who Almaseer Insurance insures, to what it covers with Oil & Gas first, to its place in the market and who
- * stands behind the cover, and ends with help to start.
+ * The page moves from who Almaseer Insurance insures, to what it covers with Oil & Gas first, to its place in the market,
+ * and ends with help to start.
  */
 export async function HomePage({ lang }: { lang: Locale }) {
-  const [p, story, international, claimsPage, sectors, market, company] = await Promise.all([
-    getPage(lang, 'home'), getStory(lang), getPage(lang, 'international-businesses'), getPage(lang, 'claims'), getSectors(lang), getMarket(lang), getCompany(lang),
+  const [p, story, claimsPage, sectors, market, company] = await Promise.all([
+    getPage(lang, 'home'), getStory(lang), getPage(lang, 'claims'), getSectors(lang), getMarket(lang), getCompany(lang),
   ]);
   const d = t(lang);
   const to = (path: string) => localePath(lang, path);
   const sectorPath = (slug: string) => to(`/insurance-solutions/${slug}`);
-  const [solutions, expertise, cta] = ['solutions', 'expertise', 'cta'].map(p.section);
-  const layers = international.section('layers');
+  const [solutions, cta] = ['solutions', 'cta'].map(p.section);
   const first = sectors[0];
   const phone = <a href={`tel:${company.phonePrimary.replace(/\s/g, '')}`} className="link-line text-lg font-semibold"><bdi dir="ltr">{company.phonePrimary}</bdi></a>;
 
@@ -68,18 +65,6 @@ export async function HomePage({ lang }: { lang: Locale }) {
 
       {market.show && (
         <MarketShare share={market.share ?? 0} heading={market.heading} text={market.text} source={market.source} d={d.market} />
-      )}
-
-      {expertise && layers && (
-        <section className="on-dark band relative isolate overflow-clip bg-midnight text-white">
-          <LiveField />
-          <div className="wrap">
-            <h2 className="max-w-[16ch] text-title">{expertise.heading}</h2>
-            <p className="mb-14 mt-6 max-w-[50ch] text-lead text-steel lg:mb-18">{expertise.body}</p>
-            <CoverLayers map={d.map} layers={layers.items} d={d.layers} />
-            <TextLink href={to('/international-businesses')} className="mt-12 inline-block text-lg">{d.cta.international}</TextLink>
-          </div>
-        </section>
       )}
 
       <GuideSection locale={lang} />
