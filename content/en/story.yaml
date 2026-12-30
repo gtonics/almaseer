@@ -10,7 +10,7 @@ doors:
   - Local claims handled in Baghdad
   action: For Iraqi businesses
   path: /iraqi-businesses
-  image: /images/pages/iraqi-businesses/image.jpg
+  image: /images/pages/iraqi-businesses/gas-carrier.jpg
 - name: International businesses
   text: Almaseer Insurance issues the local policy that Iraq requires, and fits it to your global programme.
   points:
@@ -19,7 +19,7 @@ doors:
   - Works with your brokers and reinsurers
   action: For international businesses
   path: /international-businesses
-  image: /images/pages/insurance-solutions/image.jpg
+  image: /images/pages/international-businesses/storage-tanks.jpg
 featureHeading: Iraq runs on Oil & Gas. Almaseer Insurance covers it.
 featureText: Oil & Gas is Almaseer Insurance’s major solution. Cover for operators
   and contractors can include material damage, third-party liability, operators extra expense and goods in

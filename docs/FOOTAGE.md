@@ -1,6 +1,6 @@
 # Footage
 
-Every picture is real, at 4K or more, from Pexels. All are films except the photographs marked below, which drift slowly. The [Pexels licence](https://www.pexels.com/license/) allows free commercial use and editing, and does not require credit. Do not suggest that people, brands or places shown endorse Almaseer Insurance.
+Every picture is real, at 4K or more, from Pexels, except the gas carrier listed below. All are films except the photographs marked below, which drift slowly. The [Pexels licence](https://www.pexels.com/license/) allows free commercial use and editing, and does not require credit. Do not suggest that people, brands or places shown endorse Almaseer Insurance.
 
 The site never says that a film shows Almaseer Insurance's own clients, projects or premises.
 
@@ -26,6 +26,8 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 | River | Claims | [Pexels 35699214](https://www.pexels.com/video/35699214/) | Not stated |
 | City | Iraqi Businesses | [Pexels 33143969](https://www.pexels.com/video/33143969/) | Iraq. The page says Erbil, but the mountains suggest another city in the Kurdistan Region, so the site does not name it |
 | Samarra | About Us | [Pexels 6369279](https://www.pexels.com/video/6369279/) | Samarra, Iraq |
+| Storage tanks (photograph, 6000 by 4000) | International Businesses, homepage | [Pexels 31403876](https://www.pexels.com/photo/31403876/), by Jan van der Wolf | Not stated |
+| Gas carrier (still image, 1344 by 752, enlarged to 3840 by 2149) | Iraqi Businesses, homepage | Supplied for this site on 30 December 2026, not from Pexels. Source and licence to be confirmed | Not stated |
 
 Closing sections and backgrounds reuse these films on other pages.
 

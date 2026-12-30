@@ -32,12 +32,14 @@ export const films = {
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-/** Photographs in high resolution, also from Pexels. They drift slowly instead of playing. */
+/** Photographs in high resolution. They drift slowly instead of playing. They come from Pexels, unless `file` names a copy on this site. */
 export const photos = {
   centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
   flare: { id: 13247379, still: 'pexels-photo-13247379' },
   baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
   hospitalRoom: { id: 4966406, still: 'pexels-photo-4966406' },
+  storageTanks: { id: 31403876, still: 'pexels-photo-31403876' },
+  gasCarrier: { file: '/images/pages/iraqi-businesses/gas-carrier.jpg' },
 } as const;
 
 export type MovingName = keyof typeof films;
@@ -61,7 +63,10 @@ const ownFirst = process.env.NEXT_PUBLIC_OWN_FILMS === '1';
 /** The 4K still, from this site where there is a copy. */
 export function stillSource(name: FilmName) {
   if (copies(name).includes(0)) return `/films/${name}.jpg`;
-  if (isPhoto(name)) return `https://images.pexels.com/photos/${photos[name].id}/${photos[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
+  if (isPhoto(name)) {
+    const photo = photos[name];
+    return 'file' in photo ? photo.file : `https://images.pexels.com/photos/${photo.id}/${photo.still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
+  }
   return `https://images.pexels.com/videos/${films[name].id}/${films[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
 }
 
