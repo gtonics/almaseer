@@ -23,7 +23,7 @@ export const films = {
   welder: { id: 32243438, still: 'pexels-photo-32243438', files: ['13751410_960_540_50fps', '13751411_1280_720_50fps', '13751412_1920_1080_50fps', '13751413_2560_1440_50fps', '13751414_3840_2160_50fps'], to: 6.8 },
   towers: { id: 13764227, still: 'pexels-photo-13764227', files: ['13764227-sd_960_540_24fps', '13764227-hd_1280_720_24fps', '13764227-hd_1920_1080_24fps', '13764227-uhd_2560_1440_24fps', '13764227-uhd_3840_2160_24fps'], to: 14 },
   engineers: { id: 8964792, still: 'adult-analyzing-appoint-architect-8964792', files: ['8964792-sd_960_540_25fps', '8964792-hd_1280_720_25fps', '8964792-hd_1920_1080_25fps', '8964792-uhd_2560_1440_25fps', '8964792-uhd_3840_2160_25fps'], to: 3, rate: 0.55 },
-  aircraft: { id: 34247711, still: 'plane-at-high-altitude-34247711', files: ['14512553_960_540_30fps', '14512554_1280_720_30fps', '14512555_1920_1080_30fps', '14512556_2560_1440_30fps', '14512557_3840_2160_30fps'], to: 14 },
+  whiteAirliner: { id: 34247711, still: 'plane-at-high-altitude-34247711', files: ['14512553_960_540_30fps', '14512554_1280_720_30fps', '14512555_1920_1080_30fps', '14512556_2560_1440_30fps', '14512557_3840_2160_30fps'], to: 14 },
   windfarm: { id: 9790229, still: '4-k-battery-california-clean-9790229', files: ['9790229-sd_960_540_30fps', '9790229-hd_1280_720_30fps', '9790229-hd_1920_1080_30fps', '9790229-uhd_2560_1440_30fps', '9790229-uhd_3840_2160_30fps'], to: 14 },
   ship: { id: 34043267, still: 'pexels-photo-34043267', files: ['14437632_960_540_30fps', '14437633_1280_720_30fps', '14437634_1920_1080_30fps', '14437635_2560_1440_30fps', '14437636_3840_2160_30fps'], to: 14 },
   tanker: { id: 9654558, still: 'above-sea-boat-cargo-ship-life-at-sea-9654558', files: ['9654558-sd_960_540_24fps', '9654558-hd_1280_720_24fps', '9654558-hd_1920_1080_24fps', '9654558-uhd_2560_1440_24fps', '9654558-uhd_3840_2160_24fps'], to: 9.6 },
@@ -36,7 +36,7 @@ export const films = {
 /** Films made for this site from still pictures, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
 export const madeFilms: Record<'storageTanks' | 'buildingSite' | 'hospitalDrip', { name: string; still: string; to: number; rate?: number }> = {
   storageTanks: { name: 'storage-tanks', still: 'scenes/storage-tanks.jpg', to: 13.9, rate: 1.4 },
-  buildingSite: { name: 'building-site-v2', still: 'sectors/construction/building-site.jpg', to: 13.9 },
+  buildingSite: { name: 'building-site-v3', still: 'sectors/construction/building-site.jpg', to: 13.9 },
   hospitalDrip: { name: 'hospital-drip', still: 'sectors/private-medical/hospital-drip.jpg', to: 13.9 },
 };
 const isMade = (name: string): name is keyof typeof madeFilms => name in madeFilms;
@@ -60,7 +60,7 @@ export const framing: Partial<Record<FilmName, string>> = {
   samarra: 'lg:ltr:origin-[0%_30%] lg:ltr:scale-[1.38]',
   engineers: 'lg:ltr:origin-[0%_70%] lg:ltr:scale-[1.35]',
   buildingSite: 'lg:ltr:origin-[0%_15%] lg:ltr:scale-[1.45]',
-  aircraft: 'lg:ltr:origin-[0%_22%] lg:ltr:scale-[1.55]',
+  whiteAirliner: 'lg:ltr:origin-[0%_22%] lg:ltr:scale-[1.55]',
   hospitalDrip: 'lg:ltr:origin-[0%_25%] lg:ltr:scale-[1.4]',
 };
 
