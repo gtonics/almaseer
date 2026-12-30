@@ -33,9 +33,11 @@ export const films = {
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-/** A film made for this site from a still picture, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
-export const madeFilms: Record<'storageTanks', { name: string; to: number; rate?: number }> = {
-  storageTanks: { name: 'storage-tanks', to: 13.9, rate: 1.4 },
+/** Films made for this site from still pictures, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
+export const madeFilms: Record<'storageTanks' | 'buildingSite' | 'hospitalDrip', { name: string; still: string; to: number; rate?: number }> = {
+  storageTanks: { name: 'storage-tanks', still: 'scenes/storage-tanks.jpg', to: 13.9, rate: 1.4 },
+  buildingSite: { name: 'building-site', still: 'sectors/construction/image.jpg', to: 13.9 },
+  hospitalDrip: { name: 'hospital-drip', still: 'sectors/private-medical/room.jpg', to: 13.9 },
 };
 const isMade = (name: string): name is keyof typeof madeFilms => name in madeFilms;
 /** How long a film plays before its loop, and how fast. */
@@ -43,10 +45,8 @@ export const timing = (name: MovingName): { to: number; rate?: number } => (isMa
 
 /** Photographs in high resolution, also from Pexels. They drift slowly instead of playing. */
 export const photos = {
-  centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
   flare: { id: 13247379, still: 'pexels-photo-13247379' },
   baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
-  hospitalRoom: { id: 4966406, still: 'pexels-photo-4966406' },
 } as const;
 
 export type MovingName = keyof typeof films | keyof typeof madeFilms;
@@ -59,7 +59,8 @@ export const framing: Partial<Record<FilmName, string>> = {
   tankerAtSea: 'lg:ltr:origin-[0%_35%] lg:ltr:scale-[1.28]',
   samarra: 'lg:ltr:origin-[0%_30%] lg:ltr:scale-[1.38]',
   engineers: 'lg:ltr:origin-[0%_70%] lg:ltr:scale-[1.35]',
-  centralbank: 'lg:ltr:origin-[0%_0%] lg:ltr:scale-[1.52]',
+  buildingSite: 'lg:ltr:origin-[0%_15%] lg:ltr:scale-[1.45]',
+  hospitalDrip: 'lg:ltr:origin-[0%_25%] lg:ltr:scale-[1.4]',
 };
 
 const sizes = [540, 720, 1080, 1440, 2160] as const;
@@ -71,7 +72,7 @@ const ownFirst = process.env.NEXT_PUBLIC_OWN_FILMS === '1';
 /** The 4K still, from this site where there is a copy. */
 export function stillSource(name: FilmName) {
   if (copies(name).includes(0)) return `/films/${name}.jpg`;
-  if (isMade(name)) return `/images/scenes/${madeFilms[name].name}.jpg`;
+  if (isMade(name)) return `/images/${madeFilms[name].still}`;
   if (isPhoto(name)) return `https://images.pexels.com/photos/${photos[name].id}/${photos[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
   return `https://images.pexels.com/videos/${films[name].id}/${films[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
 }

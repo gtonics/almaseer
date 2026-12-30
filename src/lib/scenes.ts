@@ -16,7 +16,7 @@ const stills: Record<string, FilmName> = {
   'a4ab8f938607aab12cedf5d5822fb40b7806b371': 'welder',
   '566528419c6062cad6ecec08353da7bdc6d130d7': 'towers',
   '5ba6274fce51934b2163d7ec3731b8758c2846f3': 'engineers',
-  'b2ed2fa7632987633d3c101063f8c36530636966': 'centralbank',
+  'ef97b9a2e09aad7f066ae44468e5e7c46c419dc3': 'buildingSite',
   '09e3dd3ad55463541dff6e7eeea6630436ab5ddb': 'flare',
   'cb71206b7ad7f3e4c09e164c2dde04090a97c4f0': 'refineryDusk',
   'a052b965fc2fca25711739122755c4eae0dfc02f': 'baghdad',
@@ -29,7 +29,7 @@ const stills: Record<string, FilmName> = {
   '53de958a4ce4b6e7f819edf61083c04b1b319346': 'samarra',
   '4d1ed15337d91e94c71c18c08969e35e89a72e97': 'pumpjack',
   '21e175eed31f7f066c01d898bb182a82bfbca5eb': 'refineryDay',
-  '87d711e0974c2d2021ec38fd006f9f23bc5deace': 'hospitalRoom',
+  '544cb0356e6371a5f0c2e53a1746c95745cbec33': 'hospitalDrip',
   'd333b59a74ad80535c402afb301a644564da6f76': 'storageTanks',
   '4c1bbbdc27ca18525b4eea53e8550b6679e7fc26': 'tankerAtSea',
 };
