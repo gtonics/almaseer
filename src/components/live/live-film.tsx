@@ -8,9 +8,9 @@ const FADE = 700;
 
 /**
  * Plays a silent film over its still. The still shows first and stays wherever motion is off, the connection is
- * slow or the film cannot load, so nothing depends on the film.
+ * slow or the film cannot load, so nothing depends on the film. A small frame never needs more than 1080 lines.
  */
-export function LiveFilm({ film, position, play = true }: { film: MovingName; position?: string; play?: boolean }) {
+export function LiveFilm({ film, position, play = true, small = false }: { film: MovingName; position?: string; play?: boolean; small?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const wanted = useRef(play);
   const update = useRef(() => {});
@@ -29,12 +29,16 @@ export function LiveFilm({ film, position, play = true }: { film: MovingName; po
     const { to, rate = 1 } = timing(film);
     const start = () => { video.playbackRate = rate; video.play().catch(() => { /* Autoplay may be refused, for example in battery saver. The still remains. */ }); };
     const apply = () => {
-      if (!run || !wanted.current) { video.pause(); return; }
+      if (!run) { video.pause(); return; }
       if (!video.src) {
+        // A film that waits its turn fetches only its opening, so that it can start at once.
+        video.preload = wanted.current ? 'auto' : 'metadata';
         // In a tall frame the film is cropped at the sides, so its height decides the size.
-        queue = filmSources(film, Math.max(video.clientWidth, (video.clientHeight * 16) / 9) * window.devicePixelRatio, window.innerWidth < 768);
+        queue = filmSources(film, Math.max(video.clientWidth, (video.clientHeight * 16) / 9) * window.devicePixelRatio, small || window.innerWidth < 768);
         video.src = queue.shift()!;
       }
+      if (!wanted.current) { video.pause(); return; }
+      video.preload = 'auto';
       start();
     };
     update.current = apply;
@@ -66,7 +70,7 @@ export function LiveFilm({ film, position, play = true }: { film: MovingName; po
       video.removeAttribute('src');
       video.load();
     };
-  }, [film]);
+  }, [film, small]);
 
   return (
     <video ref={ref} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} disablePictureInPicture

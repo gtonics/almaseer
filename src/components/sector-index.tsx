@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FilmName } from './live/films';
 import { Picture } from './picture';
 
@@ -11,6 +11,17 @@ type Entry = { href: string; name: string; summary: string; image: string; posit
 export function SectorIndex({ heading, sectors, id = 'sectors', className = '' }: { heading: string; id?: string; className?: string; sectors: readonly Entry[] }) {
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState<ReadonlySet<number>>(new Set([0]));
+  const panel = useRef<HTMLDivElement>(null);
+  // Get every picture and the opening of every film ready as the list comes near, so that pointing at a name plays it at once.
+  useEffect(() => {
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      setSeen(new Set(sectors.map((_, i) => i)));
+    }, { rootMargin: '300px' });
+    if (panel.current) near.observe(panel.current);
+    return () => near.disconnect();
+  }, [sectors]);
   const show = (i: number) => { setActive(i); setSeen((s) => (s.has(i) ? s : new Set(s).add(i))); };
 
   return (
@@ -35,10 +46,10 @@ export function SectorIndex({ heading, sectors, id = 'sectors', className = '' }
         </div>
         <div className="hidden lg:col-span-5 lg:block">
           <div className="sticky top-28">
-            <div className="relative aspect-4/5 max-h-[calc(100svh-15rem)] w-full overflow-hidden bg-navy">
+            <div ref={panel} className="relative aspect-4/5 max-h-[calc(100svh-15rem)] w-full overflow-hidden bg-navy">
               {sectors.map((s, i) => seen.has(i) && (
                 <div key={s.href} className={`absolute inset-0 transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}>
-                  <Picture src={s.image} film={s.film} position={s.position} play={i === active} sizes="70vw" quality={80} />
+                  <Picture src={s.image} film={s.film} position={s.position} play={i === active} small sizes="70vw" quality={80} />
                 </div>
               ))}
             </div>

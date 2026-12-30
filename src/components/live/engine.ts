@@ -97,12 +97,15 @@ export function watchLive(element: HTMLElement, change: (run: boolean) => void) 
   return () => { seen.disconnect(); document.removeEventListener('visibilitychange', update); off(); };
 }
 
+let quiet = false;
 /** Waits until the page has loaded and gone quiet, so motion never competes with content. Films need no graphics chip. */
 export function whenIdle(run: () => void, drawn = true) {
   let cancelled = false;
+  // Once the page is quiet, whatever appears later starts at once.
+  if (quiet && (!drawn || capable())) { run(); return () => {}; }
   const go = () => {
     const later = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 300));
-    window.setTimeout(() => later(() => { if (!cancelled && (!drawn || capable())) run(); }, { timeout: 2500 }), 500);
+    window.setTimeout(() => later(() => { quiet = true; if (!cancelled && (!drawn || capable())) run(); }, { timeout: 2500 }), 500);
   };
   if (document.readyState === 'complete') go();
   else window.addEventListener('load', go, { once: true });
