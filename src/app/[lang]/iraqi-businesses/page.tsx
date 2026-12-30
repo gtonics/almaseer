@@ -19,7 +19,7 @@ const featured = ['energy', 'construction', 'liability', 'transportation', 'comm
 export async function generateMetadata({ params }: PageProps<'/[lang]/iraqi-businesses'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'iraqi-businesses');
-  return pageMetadata({ locale: lang, path: '/iraqi-businesses', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/iraqi-businesses', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function IraqiBusinesses({ params }: PageProps<'/[lang]/iraqi-businesses'>) {

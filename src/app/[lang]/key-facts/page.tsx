@@ -13,7 +13,7 @@ import { pageMetadata } from '@/lib/seo';
 export async function generateMetadata({ params }: PageProps<'/[lang]/key-facts'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'key-facts');
-  return pageMetadata({ locale: lang, path: '/key-facts', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/key-facts', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function KeyFacts({ params }: PageProps<'/[lang]/key-facts'>) {

@@ -16,7 +16,7 @@ type Props = PageProps<'/[lang]/corporate-governance/risk-management'>;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'corporate-risk-management');
-  return pageMetadata({ locale: lang, path: '/corporate-governance/risk-management', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/corporate-governance/risk-management', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function CorporateRiskManagement({ params }: Props) {

@@ -12,7 +12,7 @@ type Props = PageProps<'/[lang]/corporate-governance/solvency'>;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'solvency');
-  return pageMetadata({ locale: lang, path: '/corporate-governance/solvency', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/corporate-governance/solvency', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function Solvency({ params }: Props) {

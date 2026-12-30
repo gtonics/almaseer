@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
+import shareImages from './share-images.json';
 import { hasPage, languages as all, localePath, type Locale } from '@/i18n/config';
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.al-maseer.com').replace(/\/$/, '');
 export const absolute = (path: string) => (path === '/' ? siteUrl : `${siteUrl}${path}`);
 
-type Input = { locale: Locale; path: string; title: string; description: string; image?: string | null; index?: boolean };
+/**
+ * Where a shared link finds its preview. Until www.al-maseer.com leads to this site, that is the Vercel address, because
+ * the old website does not have these pages or pictures. Vercel changes the value once the domain is added to the project.
+ */
+const host = process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_BRANCH_URL : process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const shareUrl = host ? `https://${host}` : siteUrl;
 
-export function pageMetadata({ locale, path, title, description, image, index = true }: Input): Metadata {
+type Input = { locale: Locale; path: string; title: string; description: string; index?: boolean };
+
+export function pageMetadata({ locale, path, title, description, index = true }: Input): Metadata {
   const url = absolute(localePath(locale, path));
   const languages =
     // Search engines know Kurdish as "ku".
@@ -16,12 +24,14 @@ export function pageMetadata({ locale, path, title, description, image, index = 
   const brand = title.length > 42 ? 'Almaseer' : 'Almaseer Insurance';
   const own = { en: 'Almaseer', ar: 'المصير للتأمين', ku: 'ئەلمەسیر بۆ بیمە' }[locale];
   const full = title.includes(own) ? title : locale !== 'en' ? `${title} | ${own}` : `${title} | ${brand}`;
-  const images = [image ? { url: image, alt: '' } : { url: '/og.jpg', width: 1200, height: 630, alt: 'Almaseer Insurance' }];
+  // Drawn by scripts/share-images.py. A page without its own picture uses the general one.
+  const picture = (shareImages as Record<string, string>)[localePath(locale, path)] ?? '/og.jpg';
+  const images = [{ url: `${shareUrl}${picture}`, type: 'image/jpeg', width: 1200, height: 630, alt: title }];
   return {
     title: { absolute: full },
     description,
     alternates: { canonical: url, languages: alternates },
-    openGraph: { type: 'website', siteName: 'Almaseer Insurance', title: full, description, url, locale, images },
+    openGraph: { type: 'website', siteName: 'Almaseer Insurance', title: full, description, url: `${shareUrl}${localePath(locale, path)}`, locale, images },
     twitter: { card: 'summary_large_image', title: full, description, images: images.map((i) => i.url) },
     robots: index ? undefined : { index: false, follow: true },
   };

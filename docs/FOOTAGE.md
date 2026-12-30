@@ -38,3 +38,7 @@ The dot map of Iraq is drawn from Natural Earth, which is in the public domain.
 Each build on Vercel copies the stills and the 720 and 1080 line films to the site (`scripts/fetch-films.mjs`). Stills come from the copies. Films play from Pexels, and the copies take over if Pexels fails.
 
 To serve every film from the site, in all sizes up to 4K, set `NEXT_PUBLIC_OWN_FILMS=1` on Vercel and deploy again. Films use a lot of data, so do this on a plan with a suitable allowance: the Hobby plan can pause a site that exceeds its limit.
+
+## Pictures for shared links
+
+Each page has its own 1200 x 630 picture in `public/share`, shown when its link is shared. They are drawn from the page's photo and name by `python3 scripts/share-images.py`. Run it again after changing either. The homepage, and any page not in `src/lib/share-images.json`, uses `public/og.jpg`.

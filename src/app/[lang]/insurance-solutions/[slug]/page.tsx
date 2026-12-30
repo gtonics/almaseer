@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const s = await getSector(lang as Locale, slug);
   if (!s) return {};
-  return pageMetadata({ locale: lang as Locale, path: `/insurance-solutions/${slug}`, title: s.seoTitle, description: s.seoDescription, image: s.image });
+  return pageMetadata({ locale: lang as Locale, path: `/insurance-solutions/${slug}`, title: s.seoTitle, description: s.seoDescription });
 }
 
 export default async function SectorPage({ params }: Props) {

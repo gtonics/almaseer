@@ -18,7 +18,7 @@ const draft = process.env.VERCEL_ENV !== 'production';
 export async function generateMetadata({ params }: PageProps<'/[lang]/about'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'about');
-  return pageMetadata({ locale: lang, path: '/about', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/about', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function About({ params }: PageProps<'/[lang]/about'>) {

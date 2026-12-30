@@ -14,7 +14,7 @@ import { pageMetadata } from '@/lib/seo';
 export async function generateMetadata({ params }: PageProps<'/[lang]/insurance-solutions'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'insurance-solutions');
-  return pageMetadata({ locale: lang, path: '/insurance-solutions', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/insurance-solutions', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function Solutions({ params }: PageProps<'/[lang]/insurance-solutions'>) {

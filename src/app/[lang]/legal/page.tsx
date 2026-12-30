@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 export async function generateMetadata({ params }: PageProps<'/[lang]/legal'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'legal');
-  return pageMetadata({ locale: lang, path: '/legal', title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path: '/legal', title: p.seoTitle, description: p.seoDescription });
 }
 
 export default async function Legal({ params }: PageProps<'/[lang]/legal'>) {

@@ -15,7 +15,7 @@ const path = '/brokers-and-reinsurers';
 export async function generateMetadata({ params }: PageProps<'/[lang]/brokers-and-reinsurers'>): Promise<Metadata> {
   const lang = (await params).lang as Locale;
   const p = await getPage(lang, 'brokers-and-reinsurers');
-  return pageMetadata({ locale: lang, path, title: p.seoTitle, description: p.seoDescription, image: p.image });
+  return pageMetadata({ locale: lang, path, title: p.seoTitle, description: p.seoDescription });
 }
 
 /** Everything a broker or reinsurer checks before working with an insurer. Company facts, policies and quotation stages come from their own pages. */
