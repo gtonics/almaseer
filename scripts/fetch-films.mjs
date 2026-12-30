@@ -47,7 +47,7 @@ const jobs = [];
 for (const [, name, id, still, list] of source.matchAll(/^ {2}(\w+): \{ id: (\d+), still: '([^']+)', files: \[([^\]]+)\]/gm)) {
   const files = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
   jobs.push([name, 0, id, `https://images.pexels.com/videos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`]);
-  for (const size of wanted) jobs.push([name, size, id, `https://videos.pexels.com/video-files/${id}/${files[lines.indexOf(size)]}.mp4`]);
+  for (const size of wanted.filter((x) => files[lines.indexOf(x)])) jobs.push([name, size, id, `https://videos.pexels.com/video-files/${id}/${files[lines.indexOf(size)]}.mp4`]);
 }
 for (const [, name, id, still] of source.matchAll(/^ {2}(\w+): \{ id: (\d+), still: '([^']+)' \}/gm)) {
   jobs.push([name, 0, id, `https://images.pexels.com/photos/${id}/${still}.jpeg?auto=compress&cs=tinysrgb&w=3840`]);

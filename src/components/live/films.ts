@@ -4,15 +4,15 @@ type Film = {
   /** Pexels video number. The film's page is https://www.pexels.com/video/<id>/ */
   id: number;
   still: string;
-  /** File names at 540, 720, 1080, 1440 and 2160 lines. */
-  files: readonly [string, string, string, string, string];
+  /** File names at 540, 720, 1080, 1440 and 2160 lines, as far as the film goes. */
+  files: readonly string[];
   /** Seconds that play before the loop. */
   to: number;
   /** Playing speed, for a short film with a fast camera move. */
   rate?: number;
 };
 
-/** Real 4K footage under the Pexels licence: free for commercial use, credit optional. See docs/FOOTAGE.md. */
+/** Real footage, 4K except where a film lists fewer sizes, under the Pexels licence: free for commercial use, credit optional. See docs/FOOTAGE.md. */
 export const films = {
   refinery: { id: 10386895, still: 'business-chemical-energy-fuel-10386895', files: ['10386895-sd_960_540_30fps', '10386895-hd_1280_720_30fps', '10386895-hd_1920_1080_30fps', '10386895-uhd_2560_1440_30fps', '10386895-uhd_3840_2160_30fps'], to: 14 },
   refineryDusk: { id: 10386901, still: 'business-chemical-energy-fuel-10386901', files: ['10386901-sd_960_540_30fps', '10386901-hd_1280_720_30fps', '10386901-hd_1920_1080_30fps', '10386901-hd_2560_1440_30fps', '10386901-uhd_3840_2160_30fps'], to: 14 },
@@ -27,15 +27,15 @@ export const films = {
   windfarm: { id: 9790229, still: '4-k-battery-california-clean-9790229', files: ['9790229-sd_960_540_30fps', '9790229-hd_1280_720_30fps', '9790229-hd_1920_1080_30fps', '9790229-uhd_2560_1440_30fps', '9790229-uhd_3840_2160_30fps'], to: 14 },
   ship: { id: 34043267, still: 'pexels-photo-34043267', files: ['14437632_960_540_30fps', '14437633_1280_720_30fps', '14437634_1920_1080_30fps', '14437635_2560_1440_30fps', '14437636_3840_2160_30fps'], to: 14 },
   tanker: { id: 9654558, still: 'above-sea-boat-cargo-ship-life-at-sea-9654558', files: ['9654558-sd_960_540_24fps', '9654558-hd_1280_720_24fps', '9654558-hd_1920_1080_24fps', '9654558-uhd_2560_1440_24fps', '9654558-uhd_3840_2160_24fps'], to: 9.6 },
+  tankerAtSea: { id: 13752447, still: 'oil-tanker-at-anchor-13752447', files: ['13752447-sd_960_540_30fps', '13752447-hd_1280_720_30fps', '13752447-hd_1920_1080_30fps'], to: 14 },
   river: { id: 35699214, still: 'pexels-photo-35699214', files: ['15130051_960_540_25fps', '15130055_1280_720_25fps', '15130059_1920_1080_25fps', '15130065_2560_1440_25fps', '15130069_3840_2160_25fps'], to: 14 },
   city: { id: 33143969, still: '4k-drone-footage-above-the-city-iraq-kurd-33143969', files: ['14125649_960_540_30fps', '14125650_1280_720_30fps', '14125651_1920_1080_30fps', '14125652_2560_1440_30fps', '14125653_3840_2160_30fps'], to: 14 },
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-/** Films made for this site from still pictures, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
-export const madeFilms: Record<'storageTanks' | 'gasCarrier', { name: string; to: number; rate?: number }> = {
+/** A film made for this site from a still picture, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
+export const madeFilms: Record<'storageTanks', { name: string; to: number; rate?: number }> = {
   storageTanks: { name: 'storage-tanks', to: 13.9, rate: 1.4 },
-  gasCarrier: { name: 'gas-carrier', to: 13.9, rate: 1.15 },
 };
 const isMade = (name: string): name is keyof typeof madeFilms => name in madeFilms;
 /** How long a film plays before its loop, and how fast. */
@@ -56,6 +56,7 @@ export const isPhoto = (name: FilmName): name is keyof typeof photos => name in 
 /** Zooms wide page headers so that the subject sits beside the heading, not behind it. */
 export const framing: Partial<Record<FilmName, string>> = {
   ship: 'lg:ltr:origin-[0%_60%] lg:ltr:scale-[1.32]',
+  tankerAtSea: 'lg:ltr:origin-[0%_35%] lg:ltr:scale-[1.28]',
   samarra: 'lg:ltr:origin-[0%_30%] lg:ltr:scale-[1.38]',
   engineers: 'lg:ltr:origin-[0%_70%] lg:ltr:scale-[1.35]',
   centralbank: 'lg:ltr:origin-[0%_0%] lg:ltr:scale-[1.52]',
@@ -81,7 +82,7 @@ export function filmSources(name: MovingName, pixels: number, compact: boolean) 
   const best = compact ? Math.min(2, pixels > 1200 ? 2 : pixels > 600 ? 1 : 0) : pixels > 2100 ? 4 : pixels > 1200 ? 3 : pixels > 900 ? 2 : pixels > 600 ? 1 : 0;
   if (isMade(name)) return sizes.slice(1, Math.min(3, Math.max(1, best)) + 1).map((size) => `/motion/${madeFilms[name].name}-${size}.mp4`).reverse();
   const film = films[name];
-  const wanted = sizes.slice(0, best + 1);
+  const wanted = sizes.slice(0, Math.min(best + 1, film.files.length));
   const own = wanted.filter((size) => copies(name).includes(size)).map((size) => `/films/${name}-${size}.mp4`).reverse();
   const pexels = wanted.map((_, i) => `https://videos.pexels.com/video-files/${film.id}/${film.files[i]}.mp4`).reverse();
   return ownFirst ? [...own, ...pexels] : [...pexels, ...own];

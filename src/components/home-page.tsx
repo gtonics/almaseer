@@ -49,7 +49,7 @@ export async function HomePage({ lang }: { lang: Locale }) {
         <div className="wrap py-18 lg:py-28">
           <h2 className="max-w-[17ch] text-title">{story.doorsHeading}</h2>
           <p className="mb-12 mt-5 max-w-[60ch] text-lead text-slate lg:mb-16">{story.doorsBody}</p>
-          <AudienceDoors doors={story.doors.map((x) => ({ ...x, href: to(x.path), film: filmFor(x.image) }))} motion={d.motion} />
+          <AudienceDoors doors={story.doors.map((x) => ({ ...x, href: to(x.path), film: filmFor(x.image) }))} />
         </div>
       </section>
 

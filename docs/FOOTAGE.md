@@ -1,6 +1,6 @@
 # Footage
 
-Every picture is real, at 4K or more, from Pexels, except the storage tanks and gas carrier, which are films made from still pictures and served from `public/motion`. All are films except the photographs marked below, which drift slowly. The [Pexels licence](https://www.pexels.com/license/) allows free commercial use and editing, and does not require credit. Do not suggest that people, brands or places shown endorse Almaseer Insurance.
+Every picture is real, from Pexels, at 4K or more except the tanker at sea (1080p). The storage tanks are a film made from a Pexels photograph and served from `public/motion`. All are films except the photographs marked below, which drift slowly. The [Pexels licence](https://www.pexels.com/license/) allows free commercial use and editing, and does not require credit. Do not suggest that people, brands or places shown endorse Almaseer Insurance.
 
 The site never says that a film shows Almaseer Insurance's own clients, projects or premises.
 
@@ -27,7 +27,7 @@ The site never says that a film shows Almaseer Insurance's own clients, projects
 | City | Iraqi Businesses | [Pexels 33143969](https://www.pexels.com/video/33143969/) | Iraq. The page says Erbil, but the mountains suggest another city in the Kurdistan Region, so the site does not name it |
 | Samarra | About Us | [Pexels 6369279](https://www.pexels.com/video/6369279/) | Samarra, Iraq |
 | Storage tanks (film made from a photograph) | Iraqi Businesses, homepage | [Pexels 31403876](https://www.pexels.com/photo/31403876/), by Jan van der Wolf. The camera move, clouds and shadows were added | Not stated |
-| Gas carrier (film made from a still image) | International Businesses, homepage | Supplied for this site on 30 December 2026, not from Pexels. Source and licence to be confirmed. The sea and ship movement were added | Not stated |
+| Tanker at sea (film, 1080p) | International Businesses, homepage | [Pexels 13752447](https://www.pexels.com/video/13752447/), by Punit Singh | At sea |
 
 Closing sections and backgrounds reuse these films on other pages.
 
