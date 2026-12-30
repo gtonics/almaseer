@@ -15,7 +15,7 @@ export const organizationSchema = (c: Company) => ({
       alternateName: ['Al Maseer Insurance', 'Almaseer', 'المصير للتأمين'],
       url: siteUrl,
       logo: absolute('/logo.svg'),
-      image: absolute('/og.jpg'),
+      image: absolute('/share-almaseer.jpg'),
       foundingDate: c.founded,
       email: c.email,
       telephone: [c.phonePrimary, c.phoneSecondary].filter(Boolean),

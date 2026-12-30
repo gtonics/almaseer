@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import shareImages from './share-images.json';
 import { hasPage, languages as all, localePath, type Locale } from '@/i18n/config';
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.al-maseer.com').replace(/\/$/, '');
@@ -24,9 +23,8 @@ export function pageMetadata({ locale, path, title, description, index = true }:
   const brand = title.length > 42 ? 'Almaseer' : 'Almaseer Insurance';
   const own = { en: 'Almaseer', ar: 'المصير للتأمين', ku: 'ئەلمەسیر بۆ بیمە' }[locale];
   const full = title.includes(own) ? title : locale !== 'en' ? `${title} | ${own}` : `${title} | ${brand}`;
-  // Drawn by scripts/share-images.py. A page without its own picture uses the general one.
-  const picture = (shareImages as Record<string, string>)[localePath(locale, path)] ?? '/og.jpg';
-  const images = [{ url: `${shareUrl}${picture}`, type: 'image/jpeg', width: 1200, height: 630, alt: title }];
+  // The homepage's main photo with the logo. Give the file a new name when it changes: apps remember the old one.
+  const images = [{ url: `${shareUrl}/share-almaseer.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt: 'Almaseer Insurance' }];
   return {
     title: { absolute: full },
     description,
