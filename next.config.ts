@@ -47,6 +47,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:path*', headers: base },
       { source: '/films/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
+      { source: '/motion/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
       // The CMS manages its own resources, so the strict policy applies to the public site only.
       {
         source: '/((?!keystatic|api/keystatic).*)',

@@ -30,8 +30,8 @@ const stills: Record<string, FilmName> = {
   '4d1ed15337d91e94c71c18c08969e35e89a72e97': 'pumpjack',
   '21e175eed31f7f066c01d898bb182a82bfbca5eb': 'refineryDay',
   '87d711e0974c2d2021ec38fd006f9f23bc5deace': 'hospitalRoom',
-  '215a27623df3239760e7c2af4467cf8f82bac438': 'storageTanks',
-  'a48af5c22a0601cf622730238164702fb70aeebe': 'gasCarrier',
+  'd333b59a74ad80535c402afb301a644564da6f76': 'storageTanks',
+  '57ef9394292dfa38bc0d253686bfb0f2b9d967b4': 'gasCarrier',
 };
 
 export const filmFor = cache((src?: string | null): FilmName | undefined => {

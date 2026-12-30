@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { watchLive, whenIdle } from './engine';
-import { films, filmSources, type MovingName } from './films';
+import { filmSources, timing, type MovingName } from './films';
 
 const FADE = 700;
 
@@ -26,8 +26,7 @@ export function LiveFilm({ film, position, play = true }: { film: MovingName; po
     let queue: string[] = [];
 
     const show = () => { video.style.opacity = '1'; };
-    const chosen = films[film];
-    const rate = 'rate' in chosen ? chosen.rate : 1;
+    const { to, rate = 1 } = timing(film);
     const start = () => { video.playbackRate = rate; video.play().catch(() => { /* Autoplay may be refused, for example in battery saver. The still remains. */ }); };
     const apply = () => {
       if (!run || !wanted.current) { video.pause(); return; }
@@ -44,7 +43,7 @@ export function LiveFilm({ film, position, play = true }: { film: MovingName; po
     const failed = () => { const next = queue.shift(); if (next) { video.src = next; apply(); } };
     // Fade back to the still just before the end, so the loop never jumps.
     const loop = () => {
-      if (timer || video.currentTime < Math.min(films[film].to, video.duration || Infinity) - FADE / 1000 - 0.15) return;
+      if (timer || video.currentTime < Math.min(to, video.duration || Infinity) - FADE / 1000 - 0.15) return;
       video.style.opacity = '0';
       timer = setTimeout(() => { video.currentTime = 0; timer = undefined; if (run && wanted.current) start(); }, FADE);
     };

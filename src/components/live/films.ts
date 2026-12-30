@@ -32,17 +32,24 @@ export const films = {
   samarra: { id: 6369279, still: 'al-ula-al-ula-saudi-arabia-ancient-arabia-6369279', files: ['6369279-sd_960_540_24fps', '6369279-hd_1280_720_24fps', '6369279-hd_1920_1080_24fps', '6369279-uhd_2560_1440_24fps', '6369279-uhd_3840_2160_24fps'], to: 11.6 },
 } as const satisfies Record<string, Film>;
 
-/** Photographs in high resolution. They drift slowly instead of playing. They come from Pexels, unless `file` names a copy on this site. */
+/** Films made for this site from still pictures, and always served from it: public/motion holds them at 720, 1080 and 1440 lines. */
+export const madeFilms: Record<'storageTanks' | 'gasCarrier', { name: string; to: number; rate?: number }> = {
+  storageTanks: { name: 'storage-tanks', to: 13.9 },
+  gasCarrier: { name: 'gas-carrier', to: 13.9 },
+};
+const isMade = (name: string): name is keyof typeof madeFilms => name in madeFilms;
+/** How long a film plays before its loop, and how fast. */
+export const timing = (name: MovingName): { to: number; rate?: number } => (isMade(name) ? madeFilms[name] : films[name]);
+
+/** Photographs in high resolution, also from Pexels. They drift slowly instead of playing. */
 export const photos = {
   centralbank: { id: 31780931, still: 'pexels-photo-31780931' },
   flare: { id: 13247379, still: 'pexels-photo-13247379' },
   baghdad: { id: 5693617, still: 'pexels-photo-5693617' },
   hospitalRoom: { id: 4966406, still: 'pexels-photo-4966406' },
-  storageTanks: { id: 31403876, still: 'pexels-photo-31403876' },
-  gasCarrier: { file: '/images/pages/iraqi-businesses/gas-carrier.jpg' },
 } as const;
 
-export type MovingName = keyof typeof films;
+export type MovingName = keyof typeof films | keyof typeof madeFilms;
 export type FilmName = MovingName | keyof typeof photos;
 export const isPhoto = (name: FilmName): name is keyof typeof photos => name in photos;
 
@@ -63,10 +70,8 @@ const ownFirst = process.env.NEXT_PUBLIC_OWN_FILMS === '1';
 /** The 4K still, from this site where there is a copy. */
 export function stillSource(name: FilmName) {
   if (copies(name).includes(0)) return `/films/${name}.jpg`;
-  if (isPhoto(name)) {
-    const photo = photos[name];
-    return 'file' in photo ? photo.file : `https://images.pexels.com/photos/${photo.id}/${photo.still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
-  }
+  if (isMade(name)) return `/images/scenes/${madeFilms[name].name}.jpg`;
+  if (isPhoto(name)) return `https://images.pexels.com/photos/${photos[name].id}/${photos[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
   return `https://images.pexels.com/videos/${films[name].id}/${films[name].still}.jpeg?auto=compress&cs=tinysrgb&w=3840`;
 }
 
@@ -74,6 +79,7 @@ export function stillSource(name: FilmName) {
 export function filmSources(name: MovingName, pixels: number, compact: boolean) {
   // Phones never need more than 1080 lines, however dense the screen.
   const best = compact ? Math.min(2, pixels > 1200 ? 2 : pixels > 600 ? 1 : 0) : pixels > 2100 ? 4 : pixels > 1200 ? 3 : pixels > 900 ? 2 : pixels > 600 ? 1 : 0;
+  if (isMade(name)) return sizes.slice(1, Math.min(3, Math.max(1, best)) + 1).map((size) => `/motion/${madeFilms[name].name}-${size}.mp4`).reverse();
   const film = films[name];
   const wanted = sizes.slice(0, best + 1);
   const own = wanted.filter((size) => copies(name).includes(size)).map((size) => `/films/${name}-${size}.mp4`).reverse();
