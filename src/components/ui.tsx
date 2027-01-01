@@ -4,7 +4,7 @@ import type { FilmName } from './live/films';
 import { Picture } from './picture';
 
 const buttonBase =
-  'inline-flex min-h-12 items-center justify-center px-6 py-3 text-base font-semibold transition-colors duration-200';
+  'inline-flex min-h-12 items-center justify-center px-6 py-3 text-base font-semibold transition-colors duration-200 active:opacity-80';
 const buttonTone = {
   primary: 'bg-blue text-white hover:bg-blue-deep',
   accent: 'bg-lime text-midnight hover:bg-white',

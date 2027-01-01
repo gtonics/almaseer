@@ -23,7 +23,9 @@ export function SectionNav({ label, items }: { label: string; items: { id: strin
   useEffect(() => {
     const ul = list.current;
     const a = ul?.querySelector<HTMLElement>('[aria-current]');
+    // With nothing marked, the reader is back above the first section, or past the last one.
     if (ul && a) ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+    else if (ul && ul.getBoundingClientRect().top > 80) ul.scrollTo({ left: 0, behavior: 'smooth' });
   }, [current]);
   return (
     <nav aria-label={label} className="sticky top-18 z-30 bg-white shadow-[0_1px_0_var(--color-mist)]">

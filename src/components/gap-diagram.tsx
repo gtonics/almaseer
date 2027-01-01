@@ -9,10 +9,10 @@ export function GapDiagram({ needs, global, gap, local, without, withLocal, note
   const [closed, setClosed] = useState(true);
   return (
     <figure>
-      <div role="group" aria-label={group} className="mb-8 flex flex-wrap gap-1.5">
+      <div role="group" aria-label={group} className="mb-8 flex gap-1.5">
         {[[without, false], [withLocal, true]].map(([text, value]) => (
           <button key={String(value)} type="button" aria-pressed={closed === value} onClick={() => setClosed(value as boolean)}
-            className={`min-h-12 px-5 text-start font-semibold transition-colors ${closed === value ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-mist'}`}>{text as string}</button>
+            className={`min-h-12 flex-1 px-3 py-2 text-center text-base font-semibold leading-snug sm:flex-none sm:px-5 transition-colors ${closed === value ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-mist'}`}>{text as string}</button>
         ))}
       </div>
       <div className="space-y-1.5 text-lg font-semibold leading-snug sm:text-xl">

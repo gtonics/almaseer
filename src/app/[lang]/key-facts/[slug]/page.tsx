@@ -48,7 +48,7 @@ export default async function KeyFactsPage({ params }: Props) {
             <div className="lg:sticky lg:top-28">
               <h2 className="text-xl">{d.keyFacts.contents}</h2>
               <ul className="mt-4">
-                {f.sections.map((x) => <li key={x.heading}><a href={`#${anchor(x.heading)}`} className="flex min-h-10 items-center text-slate transition-colors hover:text-blue">{x.heading}</a></li>)}
+                {f.sections.map((x) => <li key={x.heading}><a href={`#${anchor(x.heading)}`} className="flex min-h-10 pointer-coarse:min-h-11 items-center text-slate transition-colors hover:text-blue">{x.heading}</a></li>)}
               </ul>
               <p className="mt-8 border-t border-mist pt-6 text-slate">{d.keyFacts.see}<br /><TextLink href={cover} className="mt-2 inline-block text-lg text-blue">{s.name}</TextLink></p>
             </div>

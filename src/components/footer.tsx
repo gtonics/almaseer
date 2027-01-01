@@ -15,15 +15,15 @@ export async function Footer({ locale }: { locale: Locale }) {
     ['/corporate-governance', d.nav.governance], ['/key-facts', d.nav.keyFacts], ['/brokers-and-reinsurers', d.nav.brokers], ['/claims', d.nav.claims], ['/faqs', d.nav.faqs], ['/contact', d.nav.contact],
   ];
   const social = [['LinkedIn', c.linkedin], ['Facebook', c.facebook], ['Instagram', c.instagram], ['X', c.x]].filter(([, url]) => url);
-  const link = 'inline-block py-1.5 text-steel transition-colors hover:text-white';
+  const link = 'inline-block py-1.5 pointer-coarse:py-2.5 text-steel transition-colors hover:text-white';
   return (
     <footer className="on-dark bg-midnight text-white">
       <div className="wrap grid gap-x-10 gap-y-12 pb-14 pt-18 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <Image src="/logo-white.svg" alt="Almaseer Insurance" width={174} height={44} unoptimized />
           <p className="mt-7 max-w-[36ch] text-steel">{d.footer.regulated} {c.regulator}. {d.footer.licence} {c.licenceNumber}.</p>
-          <ul aria-label={d.contact.follow} className="mt-6 flex flex-wrap gap-x-5">
-            {social.map(([name, url]) => <li key={name}><a href={url!} rel="noopener" className={link}>{name}</a></li>)}
+          <ul aria-label={d.contact.follow} className="mt-6 flex flex-wrap gap-x-5 xl:gap-x-3.5">
+            {social.map(([name, url]) => <li key={name}><a href={url!} rel="noopener" className={`${link} pointer-coarse:min-w-11`}>{name}</a></li>)}
           </ul>
         </div>
         <nav aria-label={d.footer.solutions} className="lg:col-span-3">
@@ -52,9 +52,9 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="border-t border-steel/20">
         <div className="wrap grid gap-x-10 gap-y-4 py-8 text-sm text-steel lg:grid-cols-12">
           <p className="max-w-[80ch] lg:col-span-7">{d.nav.english && <span className="mb-2 block text-white">{d.nav.english}</span>}{c.disclaimer}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 self-start leading-6 lg:col-span-5 lg:justify-end">
-            <Link href={to('/legal')} className="hover:text-white">{d.nav.legal}</Link>
-            <MotionToggle d={d.motion} />
+          <div className="flex flex-wrap items-center gap-x-6 self-start leading-6 lg:-mt-2.5 lg:col-span-5 lg:justify-end">
+            <Link href={to('/legal')} className="py-2.5 hover:text-white">{d.nav.legal}</Link>
+            <MotionToggle d={d.motion} className="py-2.5" />
             <span>© {new Date().getFullYear()} {c.legalName}</span>
           </div>
         </div>

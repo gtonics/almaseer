@@ -35,6 +35,8 @@
 @layer base {
   html {
     scroll-padding-block-start: 7rem;
+    /* Phones have the Call and Inquire bar along the foot of the screen. */
+    @media (width < 48rem) { scroll-padding-block-end: 5.5rem; }
     interpolate-size: allow-keywords;
     -webkit-text-size-adjust: 100%;
   }
@@ -87,6 +89,11 @@
   padding-block-end: 0.2em;
   transition: background-size 0.35s var(--ease-out);
   &:hover { background-size: 0 1px; background-position: 100% 100%; }
+  /* A taller area to touch. Nothing looks different. */
+  @media (pointer: coarse) {
+    position: relative;
+    &::after { content: ''; position: absolute; inset: -0.5rem 0; }
+  }
 }
 
 /* Accordion */

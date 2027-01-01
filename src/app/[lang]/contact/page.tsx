@@ -37,7 +37,7 @@ export default async function Contact({ params }: PageProps<'/[lang]/contact'>) 
             <dt className="text-lead">{d.contact.phone}</dt>
             <dd className="mt-3">
               {[c.phonePrimary, c.phoneSecondary].filter(Boolean).map((n, i) => (
-                <a key={n} href={call(n)} className={`block w-fit whitespace-nowrap font-[560] tracking-[-0.03em] [font-stretch:112%] hover:text-lime ${i ? 'mt-3 text-[clamp(1.375rem,1rem+1.4vw,2.25rem)] leading-tight' : 'text-[clamp(1.75rem,0.9rem+4.4vw,4.5rem)] leading-none'}`}><bdi dir="ltr">{n}</bdi></a>
+                <a key={n} href={call(n)} className={`-my-2 block w-fit whitespace-nowrap py-2 font-[560] tracking-[-0.03em] [font-stretch:112%] hover:text-lime ${i ? 'mt-1 text-[clamp(1.375rem,1rem+1.4vw,2.25rem)] leading-tight' : 'text-[clamp(1.75rem,0.9rem+4.4vw,4.5rem)] leading-none'}`}><bdi dir="ltr">{n}</bdi></a>
               ))}
             </dd>
           </dl>

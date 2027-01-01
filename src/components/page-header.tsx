@@ -37,7 +37,7 @@ export function PageHeader({ locale, crumbs, heading, intro, image, position, si
             {trail.map((c, i) => (
               <li key={c.path} className="flex items-center gap-x-2">
                 {i > 0 && <span aria-hidden="true">/</span>}
-                {i === trail.length - 1 ? <span aria-current="page" className="text-white">{c.name}</span> : <Link href={c.path} className="py-1 hover:text-white">{c.name}</Link>}
+                {i === trail.length - 1 ? <span aria-current="page" className="text-white">{c.name}</span> : <Link href={c.path} className="-my-2 py-3 hover:underline">{c.name}</Link>}
               </li>
             ))}
           </ol>

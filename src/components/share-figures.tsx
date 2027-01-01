@@ -41,7 +41,7 @@ export function ShareFigures({ lead, source, figures }: { lead: string; source?:
             <dd>
               <span className="sr-only">{f.value}%</span>
               <span aria-hidden="true">
-                <bdi dir="ltr" className="block text-[clamp(3.25rem,0.4rem+4.6vw,5.75rem)] font-[600] leading-[0.95] tracking-[-0.04em] tabular-nums [font-stretch:112%] rtl:text-right">{Math.round(f.value * progress)}%</bdi>
+                <bdi dir="ltr" className="block text-[clamp(3.25rem,0.4rem+4.6vw,5.75rem)] font-[600] leading-[0.95] tracking-[-0.04em] tabular-nums [font-stretch:112%] rtl:text-right rtl:font-bold">{Math.round(f.value * progress)}%</bdi>
                 <span className="mt-5 block h-1.5 bg-steel/30"><span className="block h-full bg-lime" style={{ width: `${f.value * progress}%` }} /></span>
               </span>
             </dd>
