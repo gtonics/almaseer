@@ -22,7 +22,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="lg:col-span-3">
           <Image src="/logo-white.svg" alt="Almaseer Insurance" width={174} height={44} unoptimized />
           <p className="mt-7 max-w-[36ch] text-steel">{d.footer.regulated} {c.regulator}. {d.footer.licence} {c.licenceNumber}.</p>
-          <ul aria-label={d.contact.follow} className="mt-6 flex flex-wrap gap-x-5 xl:gap-x-3.5">
+          <ul aria-label={d.contact.follow} className="mt-6 flex flex-wrap gap-x-5 xl:gap-x-3 2xl:gap-x-5">
             {social.map(([name, url]) => <li key={name}><a href={url!} rel="noopener" className={`${link} pointer-coarse:min-w-11`}>{name}</a></li>)}
           </ul>
         </div>
